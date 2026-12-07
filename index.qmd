@@ -1,7 +1,53 @@
 ---
-title: "cd bhadra"
+title: "Geometry first, equations follow"
+subtitle: "Exploring nature through geometry, mathematics and the ancient Vedic knowledge tradition."
+toc: false
+page-layout: article
 ---
 
-This is a Quarto website.
+## Our Vision
 
-To learn more about Quarto websites visit <https://quarto.org/docs/websites>.
+Bhadra is an independent research initiative dedicated to exploring the fundamental principles through which nature takes form, moves, transforms and grows.
+
+Inspired by the ancient Vedic knowledge tradition and the wider Indian mathematical and scientific heritage, we seek to understand nature as an interconnected system rather than a collection of isolated phenomena.
+
+Our approach begins with observing nature, discovering its underlying geometrical relationships, and understanding the mathematical principles that emerge from them.
+
+## Our Philosophy
+
+**Nature is the source. Geometry is the language. Mathematics is the expression.**
+
+We begin with fundamental geometrical principles:
+
+- A point as the reference for position.
+- A line as the foundation of distance and measurement.
+- A triangle as the simplest enclosed straight-sided form.
+- A square or rectangle as the framework for measurement.
+- Rotation as a mechanism for directional transformation.
+- Correction as a mechanism for variation and growth.
+
+Through these principles, we investigate how circles, ellipses, spirals, polygons and increasingly complex geometrical systems emerge.
+
+Rather than beginning with equations and interpreting the geometry afterward, we seek to understand the geometry first and allow the equations to emerge from it.
+
+## Ancient Knowledge and Modern Science
+
+Ancient Indian mathematical texts, Vedic literature, architectural structures and geometrical representations provide starting points for our investigations.
+
+Our purpose is not simply to reinterpret ancient knowledge through modern mathematics, but to independently explore the foundational principles underlying these observations.
+
+We distinguish between what is observed, what is mathematically derived, what is inferred, and what remains unknown.
+
+## Our Research Approach
+
+**Nature → Observation → Geometry → Measurement → Mathematical Expression → Verification**
+
+Through visual constructions, interactive mathematical models and independent analysis, we seek to make these relationships accessible and reproducible.
+
+We welcome curiosity, independent verification, alternative interpretations and further exploration.
+
+## Our Purpose
+
+To develop and share a geometry-first approach to understanding mathematics and nature, bringing the inspiration of ancient knowledge into conversation with modern scientific inquiry.
+
+**Observe nature. Discover geometry. Understand the mathematics.**
