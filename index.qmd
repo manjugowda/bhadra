@@ -51,3 +51,14 @@ We welcome curiosity, independent verification, alternative interpretations and 
 To develop and share a geometry-first approach to understanding mathematics and nature, bringing the inspiration of ancient knowledge into conversation with modern scientific inquiry.
 
 **Observe nature. Discover geometry. Understand the mathematics.**
+
+## Research Publications
+
+### Publication 001
+
+[From Triangle to Circle: A Simple Geometrical Derivation of π](triangle-to-circle.qmd)
+
+An exploration of fundamental geometry, arithmetic expansion,
+square rotation and Āryabhaṭa's numerical model, inspired
+by the architectural geometry of the Masrur temples.
+

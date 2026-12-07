@@ -1,0 +1,569 @@
+---
+title: "From Triangle to Circle: A Simple Geometrical Derivation of π"
+subtitle: "Arithmetic expansion, square rotation and an exploration of Āryabhaṭa’s numerical model"
+author: "Manjunath Gowda"
+date: 2026-12-06
+format:
+  html:
+    toc: true
+    toc-depth: 3
+    number-sections: false
+    html-math-method: mathjax
+---
+
+
+```{=html}
+<style>
+.bh-figure,.bh-lab{border:1px solid var(--bs-border-color,#d7dde2);border-radius:12px;padding:clamp(12px,3vw,24px);margin:1.4rem 0 1.8rem;background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#263746)}
+.bh-svg{width:100%;height:auto;display:block;max-height:520px;overflow:visible;font-family:system-ui,sans-serif;color:var(--bs-body-color,#263746)}
+.bh-svg text{fill:currentColor;font-size:12px}.bh-svg .bh-label{font-size:14px;font-weight:600}.bh-svg .bh-small{font-size:12px}.bh-svg .bh-guide{stroke:currentColor;stroke-opacity:.35;stroke-width:1.1;stroke-dasharray:4 4;fill:none}.bh-svg .bh-measure,.bh-svg .bh-axis{stroke:currentColor;stroke-width:1.4;fill:none}.bh-svg .bh-dot{fill:currentColor}.bh-svg .bh-blue{stroke:#477ea6;stroke-width:1.8;fill:none}.bh-svg .bh-green{stroke:#277764;stroke-width:2;fill:none}.bh-svg .bh-square{stroke:#a36d2d;stroke-width:1.6;fill:none}.bh-svg .bh-triangle{stroke:#477ea6;stroke-width:1.5;fill:#86a9d0;fill-opacity:.35}.bh-svg .bh-triangle-alt{stroke:#a36d2d;stroke-width:1.4;fill:#c8a16b;fill-opacity:.4}.bh-svg .bh-green-dot{fill:#277764}.bh-svg .bh-gold-dot{fill:#a36d2d}.bh-svg .bh-circle-inner{stroke:#277764;stroke-width:1.8;fill:none}.bh-svg .bh-circle-outer{stroke:#477ea6;stroke-width:1.3;fill:none;stroke-dasharray:5 3}.bh-svg .bh-inner{stroke:#277764;stroke-width:1.8;fill:none}.bh-svg .bh-outer,.bh-svg .bh-outer-line{stroke:#a36d2d;stroke-width:1.6;fill:none}.bh-svg .bh-rot{fill:none;stroke-width:1.25;stroke-opacity:.75}.bh-svg .bh-rot-0{stroke:#a36d2d}.bh-svg .bh-rot-1{stroke:#477ea6}.bh-svg .bh-rot-2{stroke:#277764}.bh-svg .bh-rot-3{stroke:#8f70a8}
+.bh-figure figcaption,.bh-caption{font-size:.9rem;line-height:1.5;color:var(--bs-secondary-color,#596575);margin:.75rem 0 0}.bh-lab h3{font-size:1.25rem;margin:0 0 .55rem}.bh-controls{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin:.7rem 0 1rem}.bh-control{display:flex;flex-direction:column;gap:.25rem;flex:1 1 10rem}.bh-control select,.bh-control input[type=number]{border:1px solid var(--bs-border-color,#bcc5ce);border-radius:6px;padding:.4rem .65rem;background:var(--bs-body-bg,#fff);color:var(--bs-body-color,#263746)}.bh-check{display:flex;align-items:center;gap:.5rem;font-size:.9rem;flex-wrap:wrap}.bh-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(138px,1fr));gap:.6rem;margin:.7rem 0}.bh-stat{border-top:1px solid var(--bs-border-color,#d7dde2);padding:.7rem 0 .3rem;min-width:0}.bh-stat span{display:block;font-size:.8rem;color:var(--bs-secondary-color,#596575)}.bh-stat strong{display:block;font-size:clamp(1rem,2vw,1.27rem);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.bh-stat-wide{grid-column:1/-1}.bh-equation{font-size:1.08rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.bh-legend{display:flex;flex-wrap:wrap;gap:1rem;font-size:.88rem}.bh-legend i{display:inline-block;width:.75rem;height:.75rem;border-radius:2px;margin-right:.35rem}.bh-lab svg{max-width:490px;margin:0 auto}.bh-lab output{font-weight:600}.bh-kicker{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--bs-secondary-color,#5e6a75);font-weight:600}.bh-em{border-left:3px solid #a36d2d;padding:.25rem 0 .25rem 1rem;margin:1.5rem 0}.bh-figure .bh-svg{max-width:680px;margin:auto}
+@media(max-width:480px){.bh-figure,.bh-lab{padding:10px}.bh-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.bh-svg .bh-label{font-size:14px}}
+</style>
+```
+
+
+::: {.bh-kicker}
+BHADRA · GEOMETRY OF NATURE · PUBLICATION 001
+:::
+
+**Geometry first, equations follow.**
+
+This investigation began with a second look at the rock-cut temples of Masrur in the Himalayan foothills. The central square, its proportional grid, and the turned-square geometries suggested two complementary operations: expansion and rotation. Following them independently leads from the simplest closed form to a system for measuring area and circular boundaries, and ultimately to a practical calculation of $\pi$.
+
+Inspired by the ancient Vedic knowledge tradition and India's wider mathematical and architectural heritage, Bhadra explores nature through geometrical construction before expressing relationships in equations. The purpose here is to make the mathematics visible, understandable and reproducible. The architectural and textual references provide the inspiration; the calculations below can be tested independently of historical interpretation.
+
+## 1. The triangle is the form; the square is the scale
+
+A point establishes a position. Two distinct points establish a straight segment. Three non-collinear points form the simplest enclosed straight-sided figure: the triangle.
+
+Two congruent right triangles, arranged along their common hypotenuse, can form a rectangle. When the perpendicular sides have equal length, the rectangle becomes a square. The square or rectangle provides a measurement framework, not a requirement that the object being measured must have that shape.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 180" role="img" aria-label="A point, line, triangle, and a square made from two triangles" class="bh-svg"><circle cx="65" cy="89" r="5" class="bh-dot"/><text x="65" y="163" text-anchor="middle" class="bh-label">1 · Point</text><line x1="150" y1="89" x2="230" y2="89" class="bh-blue"/><circle cx="150" cy="89" r="3.2" class="bh-dot"/><circle cx="230" cy="89" r="3.2" class="bh-dot"/><text x="190" y="163" text-anchor="middle" class="bh-label">2 · Line</text><polygon points="290.0000000,128.0000000 390.0000000,128.0000000 325.0000000,37.0000000" class="bh-triangle"/><circle cx="290" cy="128" r="3.2" class="bh-dot"/><circle cx="390" cy="128" r="3.2" class="bh-dot"/><circle cx="325" cy="37" r="3.2" class="bh-dot"/><text x="340" y="163" text-anchor="middle" class="bh-label">3 · Triangle</text><polygon points="450.0000000,39.0000000 550.0000000,39.0000000 550.0000000,139.0000000" class="bh-triangle"/><polygon points="450.0000000,39.0000000 450.0000000,139.0000000 550.0000000,139.0000000" class="bh-triangle-alt"/><line x1="450" y1="39" x2="550" y2="139" class="bh-blue"/><text x="500" y="163" text-anchor="middle" class="bh-label">4 · Square</text></svg><figcaption>Three non-collinear points form the first closed straight-sided figure. Two congruent right triangles can form a rectangular measurement frame.</figcaption></figure>
+```
+
+
+The framework supplies horizontal and vertical units, right angles, a diagonal and a center. Triangles convert measurements along these perpendicular directions into measurements of other lengths, angles and areas. A polygon can be subdivided into triangles; a circular or spiral boundary can be approximated with increasingly short straight segments.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 280" role="img" aria-label="Eight directions from the center of a unit square" class="bh-svg"><rect x="75" y="35" width="190" height="190" class="bh-square"/><line x1="75" y1="35" x2="265" y2="225" class="bh-guide"/><line x1="75" y1="225" x2="265" y2="35" class="bh-guide"/><line x1="170" y1="35" x2="170" y2="225" class="bh-guide"/><line x1="75" y1="130" x2="265" y2="130" class="bh-guide"/><circle cx="75" cy="35" r="4" class="bh-gold-dot"/><circle cx="170" cy="35" r="4" class="bh-gold-dot"/><circle cx="265" cy="35" r="4" class="bh-gold-dot"/><circle cx="265" cy="130" r="4" class="bh-gold-dot"/><circle cx="265" cy="225" r="4" class="bh-gold-dot"/><circle cx="170" cy="225" r="4" class="bh-gold-dot"/><circle cx="75" cy="225" r="4" class="bh-gold-dot"/><circle cx="75" cy="130" r="4" class="bh-gold-dot"/><circle cx="170" cy="130" r="4.5" class="bh-dot"/><text x="177" y="123" text-anchor="start" class="bh-label">O</text><line x1="75" y1="245" x2="265" y2="245" class="bh-measure"/><line x1="75" y1="239" x2="75" y2="251" class="bh-measure"/><line x1="265" y1="239" x2="265" y2="251" class="bh-measure"/><text x="170" y="265" text-anchor="middle" class="bh-label">1 unit</text><line x1="170" y1="130" x2="265" y2="35" class="bh-blue"/><text x="223" y="68" text-anchor="middle" class="bh-label">√2/2</text><line x1="170" y1="130" x2="265" y2="130" class="bh-green"/><text x="219" y="148" text-anchor="middle" class="bh-label">1/2</text><text x="300" y="65" text-anchor="start" class="bh-label">Four corner directions</text><text x="300" y="93" text-anchor="start" class="bh-label">Four midpoint directions</text><text x="300" y="133" text-anchor="start" class="bh-label">One invariant center</text><text x="300" y="175" text-anchor="start" class="bh-label">Diagonal = √2</text><text x="300" y="203" text-anchor="start" class="bh-label">Half-side = 1/2</text></svg><figcaption>The square supplies scale, perpendicular axes and eight equally spaced directions. The corners and side midpoints are at different distances from the center.</figcaption></figure>
+```
+
+
+For a unit square, the diagonal is obtained from two perpendicular unit lengths:
+
+$$\sqrt{1^2+1^2}=\sqrt{2}.$$
+
+The four corner directions and four side-midpoint directions divide the space around its center into eight equal angular sectors of 45°. These directions are available by bisecting the right angles of the square. The unit of measurement remains fixed while directions can be subdivided.
+
+## 2. The observation at Masrur
+
+The eighth-century Masrur rock-cut temple complex in Himachal Pradesh is an example of architectural forms carved from a sandstone ridge. In his 2006 study, Michael W. Meister analyzes its central tower using a proportional grid: a $4\times4$ sanctum module, a larger reference square approximating $8\times8$, and projections on the principal sides. His analysis also discusses four turned squares as the generating geometry for certain subsidiary towers (Figures 19 and 20). [1]
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 238" role="img" aria-label="Conceptual 8 by 8 grid and four turned squares" class="bh-svg"><rect x="106" y="20" width="160" height="160" class="bh-square"/><line x1="126" y1="20" x2="126" y2="180" class="bh-guide"/><line x1="106" y1="40" x2="266" y2="40" class="bh-guide"/><line x1="146" y1="20" x2="146" y2="180" class="bh-guide"/><line x1="106" y1="60" x2="266" y2="60" class="bh-guide"/><line x1="166" y1="20" x2="166" y2="180" class="bh-guide"/><line x1="106" y1="80" x2="266" y2="80" class="bh-guide"/><line x1="186" y1="20" x2="186" y2="180" class="bh-guide"/><line x1="106" y1="100" x2="266" y2="100" class="bh-guide"/><line x1="206" y1="20" x2="206" y2="180" class="bh-guide"/><line x1="106" y1="120" x2="266" y2="120" class="bh-guide"/><line x1="226" y1="20" x2="226" y2="180" class="bh-guide"/><line x1="106" y1="140" x2="266" y2="140" class="bh-guide"/><line x1="246" y1="20" x2="246" y2="180" class="bh-guide"/><line x1="106" y1="160" x2="266" y2="160" class="bh-guide"/><rect x="146" y="60" width="80" height="80" class="bh-triangle"/><circle cx="186" cy="100" r="3.2" class="bh-dot"/><text x="186" y="202" text-anchor="middle" class="bh-label">8 × 8 reference grid</text><text x="186" y="220" text-anchor="middle" class="bh-small">4 × 4 inner module</text><polygon points="480.0000000,155.0000000 370.0000000,155.0000000 370.0000000,45.0000000 480.0000000,45.0000000" class="bh-rot bh-rot-0"/><polygon points="454.7657855,171.8609631 353.1390369,129.7657855 395.2342145,28.1390369 496.8609631,70.2342145" class="bh-rot bh-rot-1"/><polygon points="425.0000000,177.7817459 347.2182541,100.0000000 425.0000000,22.2182541 502.7817459,100.0000000" class="bh-rot bh-rot-2"/><polygon points="395.2342145,171.8609631 353.1390369,70.2342145 454.7657855,28.1390369 496.8609631,129.7657855" class="bh-rot bh-rot-3"/><circle cx="425" cy="100" r="3.2" class="bh-dot"/><text x="425" y="202" text-anchor="middle" class="bh-label">Four turned squares</text><text x="425" y="220" text-anchor="middle" class="bh-small">Sixteen outer vertices</text></svg><figcaption>Independent schematics of the two architectural principles discussed by Meister; not a measured plan or reconstruction of the temple.</figcaption></figure>
+```
+
+
+A related architectural principle appears in Varāhamihira's *Bṛhat Saṃhitā*, chapter 56, verses 10 and 12, which prescribe a 64-part temple layout and a sanctum of half the overall breadth. [2] These prescriptions provide context for studying a square-based measurement system. The Bhadra name refers here to the auspicious, directional framework that inspires this inquiry; the mathematical model below is an independent construction, not a claim that every sacred grid or Sarvatobhadra temple represents the same design.
+
+The interesting question is not only what a square-based temple looks like, but what mathematical operations its geometry makes possible.
+
+## 3. Arithmetic expansion: the 64-cell square
+
+Consider an even square, grown outward in successive unit-width layers while its center remains fixed. Begin with a $2\times2$ square. Add one cell-width around each side to obtain $4\times4$, then $6\times6$, then $8\times8$.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 238" role="img" aria-label="8 by 8 square with four concentric layers of 4, 12, 20 and 28 cells" class="bh-svg"><rect x="20" y="12" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="46" y="12" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="72" y="12" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="98" y="12" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="124" y="12" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="150" y="12" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="176" y="12" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="202" y="12" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="20" y="38" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="46" y="38" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="72" y="38" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="98" y="38" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="124" y="38" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="150" y="38" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="176" y="38" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="202" y="38" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="20" y="64" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="46" y="64" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="72" y="64" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="98" y="64" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="124" y="64" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="150" y="64" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="176" y="64" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="202" y="64" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="20" y="90" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="46" y="90" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="72" y="90" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="98" y="90" width="26" height="26" fill="#c8a16b" stroke="#6f7780" stroke-width="0.5"/><rect x="124" y="90" width="26" height="26" fill="#c8a16b" stroke="#6f7780" stroke-width="0.5"/><rect x="150" y="90" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="176" y="90" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="202" y="90" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="20" y="116" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="46" y="116" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="72" y="116" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="98" y="116" width="26" height="26" fill="#c8a16b" stroke="#6f7780" stroke-width="0.5"/><rect x="124" y="116" width="26" height="26" fill="#c8a16b" stroke="#6f7780" stroke-width="0.5"/><rect x="150" y="116" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="176" y="116" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="202" y="116" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="20" y="142" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="46" y="142" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="72" y="142" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="98" y="142" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="124" y="142" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="150" y="142" width="26" height="26" fill="#77b4a0" stroke="#6f7780" stroke-width="0.5"/><rect x="176" y="142" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="202" y="142" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="20" y="168" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="46" y="168" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="72" y="168" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="98" y="168" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="124" y="168" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="150" y="168" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="176" y="168" width="26" height="26" fill="#86a9d0" stroke="#6f7780" stroke-width="0.5"/><rect x="202" y="168" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="20" y="194" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="46" y="194" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="72" y="194" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="98" y="194" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="124" y="194" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="150" y="194" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="176" y="194" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><rect x="202" y="194" width="26" height="26" fill="#a99ac9" stroke="#6f7780" stroke-width="0.5"/><line x1="124" y1="12" x2="124" y2="220" class="bh-axis"/><line x1="20" y1="116" x2="228" y2="116" class="bh-axis"/><circle cx="124" cy="116" r="4" class="bh-dot"/><rect x="267" y="35" width="22" height="22" rx="3" fill="#c8a16b"/><text x="300" y="51" text-anchor="start" class="bh-label">Layer 1 : 4 = 4 × 1</text><rect x="267" y="84" width="22" height="22" rx="3" fill="#77b4a0"/><text x="300" y="100" text-anchor="start" class="bh-label">Layer 2 : 12 = 4 × 3</text><rect x="267" y="133" width="22" height="22" rx="3" fill="#86a9d0"/><text x="300" y="149" text-anchor="start" class="bh-label">Layer 3 : 20 = 4 × 5</text><rect x="267" y="182" width="22" height="22" rx="3" fill="#a99ac9"/><text x="300" y="198" text-anchor="start" class="bh-label">Layer 4 : 28 = 4 × 7</text></svg><figcaption>Each concentric layer contains four equal L-shaped contributions, one in each quadrant.</figcaption></figure>
+```
+
+
+| Layer | Cells in one quadrant | Cells added in all four quadrants | Total cells | Square |
+|---:|---:|---:|---:|:---|
+| 1 | 1 | 4 | 4 | 2 × 2 |
+| 2 | 3 | 12 | 16 | 4 × 4 |
+| 3 | 5 | 20 | 36 | 6 × 6 |
+| 4 | 7 | 28 | 64 | 8 × 8 |
+| 5 | 9 | 36 | 100 | 10 × 10 |
+| 6 | 11 | 44 | 144 | 12 × 12 |
+| 7 | 13 | 52 | 196 | 14 × 14 |
+| 8 | 15 | 60 | 256 | 16 × 16 |
+
+The four quadrants grow identically. In each quadrant, the next L-shaped contribution is the next odd number: $1,3,5,7,\ldots$. Combining the four quadrants gives $4,12,20,28,\ldots$.
+
+For the 64-cell example,
+
+$$4(1+3+5+7)=4+12+20+28=64.$$
+
+This is not limited to eight cells per side. At layer $n$, the new cells are the difference between consecutive even squares:
+
+$$(2n)^2-(2n-2)^2=4(2n-1).$$
+
+Summing these contributions gives the general relationship:
+
+$$\boxed{(2n)^2=4\sum_{k=1}^{n}(2k-1)}.$$
+
+The **layer sizes increase arithmetically**, by eight cells at each step. The cumulative area grows quadratically. The center is an intersection of four cells rather than a cell of its own.
+
+
+```{=html}
+<section class="bh-lab" aria-labelledby="bh-growth-title" id="bh-growth">
+<h3 id="bh-growth-title">Interactive lab 1 · Build the square from its center</h3>
+<div class="bh-control"><label for="bh-layers">Number of layers: <output id="bh-layer-output">4</output></label><input id="bh-layers" type="range" min="1" max="16" step="1" value="4"></div>
+<svg id="bh-growth-svg" class="bh-svg" viewBox="0 0 360 360" role="img" aria-label="Concentric layers of square cells"></svg>
+<div class="bh-stats" aria-live="polite"><div class="bh-stat"><span>Dimensions</span><strong id="bh-dim">8 × 8</strong></div><div class="bh-stat"><span>Total cells</span><strong id="bh-cells">64</strong></div><div class="bh-stat"><span>Outermost layer</span><strong id="bh-ring">28</strong></div></div>
+<p class="bh-equation" id="bh-series">4 × (1 + 3 + 5 + 7) = 64</p><p class="bh-caption">Change the number of layers. The center is fixed while the number of cells grows.</p><noscript>Enable JavaScript for the interactive drawing. The static 8 × 8 diagram above and the table below give the same construction.</noscript></section>
+```
+
+
+This is the first operation of our measurement framework: arithmetic expansion measures the growth of space.
+
+## 4. Rotational refinement: the same scale, more directions
+
+Instead of increasing the size of the square, retain the same size and rotate it around its center. Every square has four side midpoints and four corner vertices. Equally spaced rotations produce increasingly fine directional sets on two concentric circular boundaries.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 278" role="img" aria-label="Inner and outer circles of a unit square" class="bh-svg"><circle cx="160" cy="139" r="118" class="bh-circle-outer"/><rect x="76.561" y="55.561" width="166.878" height="166.878" class="bh-square"/><circle cx="160" cy="139" r="83.439" class="bh-circle-inner"/><line x1="76.561" y1="55.561" x2="243.439" y2="222.439" class="bh-blue"/><line x1="76.561" y1="139" x2="243.439" y2="139" class="bh-green"/><circle cx="160" cy="139" r="4" class="bh-dot"/><circle cx="243.439" cy="139.0" r="3.5" class="bh-green-dot"/><circle cx="160.0" cy="222.439" r="3.5" class="bh-green-dot"/><circle cx="76.561" cy="139.0" r="3.5" class="bh-green-dot"/><circle cx="160.0" cy="55.56100000000001" r="3.5" class="bh-green-dot"/><text x="304" y="70" text-anchor="start" class="bh-label">Outer circle</text><text x="304" y="93" text-anchor="start" class="bh-small">Diameter = √2</text><text x="304" y="139" text-anchor="start" class="bh-label">Inner circle</text><text x="304" y="162" text-anchor="start" class="bh-small">Diameter = 1</text><text x="304" y="208" text-anchor="start" class="bh-label">Circumference / diameter = π</text></svg><figcaption>The circle through the corners has diameter √2. The circle touching the midpoints has diameter 1. Both remain unchanged when the square rotates.</figcaption></figure>
+```
+
+
+| Measurement | Inner circle | Outer circle |
+|:---|:---|:---|
+| Radius | $1/2$ | $\sqrt{2}/2$ |
+| Diameter | $1$ | $\sqrt{2}$ |
+| Area | $\pi/4$ | $\pi/2$ |
+
+The diameter ratio is $1:\sqrt{2}$, and the outer disk has twice the area of the inner disk. Thus the area between the circles equals the area of the inner disk. These properties do not change as more squares are rotated. The number of angular directions increases, but the measurement scale does not.
+
+If there are $m$ equally spaced square orientations within a 90° interval, there are $4m$ side midpoints and $4m$ outer vertices (two different point sets). Their angular spacing is $90^\circ/m$. Angular bisection doubles $m$ and halves the spacing at each step.
+
+## 5. Deriving π using square rotation
+
+The key observation is that the unit square's inner circle has diameter 1. Since $\pi$ is the ratio of the circumference to the diameter, the circumference of this particular circle is numerically equal to $\pi$.
+
+We can therefore obtain $\pi$ by measuring the circular boundary using triangles. We do not need its numerical value in advance. Nor do we need to start with trigonometric functions or a circular-arc formula.
+
+### 5.1 Start with four square orientations
+
+Begin with the unit square. Bisect the 90° interval between adjacent midpoint directions to obtain 45°. Add a square at that orientation. Bisect once more, obtaining two additional orientations at 22.5° and 67.5°.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 220" role="img" aria-label="One, two and four rotated squares with their inner and outer polygons" class="bh-svg"><polygon points="159.0000000,151.0000000 41.0000000,151.0000000 41.0000000,33.0000000 159.0000000,33.0000000" class="bh-rot bh-rot-0"/><polygon points="159.0000000,92.0000000 100.0000000,151.0000000 41.0000000,92.0000000 100.0000000,33.0000000" class="bh-inner"/><polygon points="159.0000000,151.0000000 41.0000000,151.0000000 41.0000000,33.0000000 159.0000000,33.0000000" class="bh-outer"/><circle cx="159.0" cy="92.0" r="2.5" class="bh-green-dot"/><circle cx="100.0" cy="151.0" r="2.5" class="bh-green-dot"/><circle cx="41.0" cy="92.0" r="2.5" class="bh-green-dot"/><circle cx="100.0" cy="33.0" r="2.5" class="bh-green-dot"/><circle cx="100" cy="92" r="3.2" class="bh-dot"/><text x="100" y="184" text-anchor="middle" class="bh-label">1 square</text><text x="100" y="205" text-anchor="middle" class="bh-small">4 midpoint directions</text><polygon points="359.0000000,151.0000000 241.0000000,151.0000000 241.0000000,33.0000000 359.0000000,33.0000000" class="bh-rot bh-rot-0"/><polygon points="300.0000000,175.4386002 216.5613998,92.0000000 300.0000000,8.5613998 383.4386002,92.0000000" class="bh-rot bh-rot-1"/><polygon points="359.0000000,92.0000000 341.7193001,133.7193001 300.0000000,151.0000000 258.2806999,133.7193001 241.0000000,92.0000000 258.2806999,50.2806999 300.0000000,33.0000000 341.7193001,50.2806999" class="bh-inner"/><polygon points="359.0000000,116.4386002 324.4386002,151.0000000 275.5613998,151.0000000 241.0000000,116.4386002 241.0000000,67.5613998 275.5613998,33.0000000 324.4386002,33.0000000 359.0000000,67.5613998" class="bh-outer"/><circle cx="359.0" cy="92.0" r="2.5" class="bh-green-dot"/><circle cx="341.7193000900063" cy="133.7193000900063" r="2.5" class="bh-green-dot"/><circle cx="300.0" cy="151.0" r="2.5" class="bh-green-dot"/><circle cx="258.2806999099937" cy="133.7193000900063" r="2.5" class="bh-green-dot"/><circle cx="241.0" cy="92.0" r="2.5" class="bh-green-dot"/><circle cx="258.2806999099937" cy="50.2806999099937" r="2.5" class="bh-green-dot"/><circle cx="300.0" cy="33.0" r="2.5" class="bh-green-dot"/><circle cx="341.7193000900063" cy="50.2806999099937" r="2.5" class="bh-green-dot"/><circle cx="300" cy="92" r="3.2" class="bh-dot"/><text x="300" y="184" text-anchor="middle" class="bh-label">2 squares</text><text x="300" y="205" text-anchor="middle" class="bh-small">8 midpoint directions</text><polygon points="559.0000000,151.0000000 441.0000000,151.0000000 441.0000000,33.0000000 559.0000000,33.0000000" class="bh-rot bh-rot-0"/><polygon points="531.9305699,169.0872149 422.9127851,123.9305699 468.0694301,14.9127851 577.0872149,60.0694301" class="bh-rot bh-rot-1"/><polygon points="500.0000000,175.4386002 416.5613998,92.0000000 500.0000000,8.5613998 583.4386002,92.0000000" class="bh-rot bh-rot-2"/><polygon points="468.0694301,169.0872149 422.9127851,60.0694301 531.9305699,14.9127851 577.0872149,123.9305699" class="bh-rot bh-rot-3"/><polygon points="559.0000000,92.0000000 554.5088924,114.5783225 541.7193001,133.7193001 522.5783225,146.5088924 500.0000000,151.0000000 477.4216775,146.5088924 458.2806999,133.7193001 445.4911076,114.5783225 441.0000000,92.0000000 445.4911076,69.4216775 458.2806999,50.2806999 477.4216775,37.4911076 500.0000000,33.0000000 522.5783225,37.4911076 541.7193001,50.2806999 554.5088924,69.4216775" class="bh-inner"/><polygon points="559.0000000,103.7358297 550.0177848,125.4208153 533.4208153,142.0177848 511.7358297,151.0000000 488.2641703,151.0000000 466.5791847,142.0177848 449.9822152,125.4208153 441.0000000,103.7358297 441.0000000,80.2641703 449.9822152,58.5791847 466.5791847,41.9822152 488.2641703,33.0000000 511.7358297,33.0000000 533.4208153,41.9822152 550.0177848,58.5791847 559.0000000,80.2641703" class="bh-outer"/><circle cx="559.0" cy="92.0" r="2.5" class="bh-green-dot"/><circle cx="554.5088924181659" cy="114.5783225095403" r="2.5" class="bh-green-dot"/><circle cx="541.7193000900063" cy="133.7193000900063" r="2.5" class="bh-green-dot"/><circle cx="522.5783225095403" cy="146.5088924181659" r="2.5" class="bh-green-dot"/><circle cx="500.0" cy="151.0" r="2.5" class="bh-green-dot"/><circle cx="477.42167749045973" cy="146.5088924181659" r="2.5" class="bh-green-dot"/><circle cx="458.2806999099937" cy="133.7193000900063" r="2.5" class="bh-green-dot"/><circle cx="445.49110758183406" cy="114.5783225095403" r="2.5" class="bh-green-dot"/><circle cx="441.0" cy="92.0" r="2.5" class="bh-green-dot"/><circle cx="445.49110758183406" cy="69.4216774904597" r="2.5" class="bh-green-dot"/><circle cx="458.2806999099937" cy="50.2806999099937" r="2.5" class="bh-green-dot"/><circle cx="477.42167749045973" cy="37.49110758183408" r="2.5" class="bh-green-dot"/><circle cx="500.0" cy="33.0" r="2.5" class="bh-green-dot"/><circle cx="522.5783225095403" cy="37.49110758183408" r="2.5" class="bh-green-dot"/><circle cx="541.7193000900063" cy="50.2806999099937" r="2.5" class="bh-green-dot"/><circle cx="554.5088924181659" cy="69.4216774904597" r="2.5" class="bh-green-dot"/><circle cx="500" cy="92" r="3.2" class="bh-dot"/><text x="500" y="184" text-anchor="middle" class="bh-label">4 squares</text><text x="500" y="205" text-anchor="middle" class="bh-small">16 midpoint directions</text></svg><figcaption>Successive angular bisection: 90°, 45°, 22.5°. The blue and gold square outlines generate the tangent lines; the green polygon connects the midpoints.</figcaption></figure>
+```
+
+
+The resulting four equally spaced squares create 16 midpoints on the inner circular boundary. Connect successive midpoints to obtain a regular 16-sided polygon. Its perimeter is slightly shorter than the circumference because each straight chord is shorter than the corresponding curved arc.
+
+### 5.2 Calculate the next chord using two right triangles
+
+Let $O$ be the fixed center, $A$ and $B$ two consecutive points on the inner circle, and $M$ the midpoint of chord $AB$. Let $N$ be where the bisector $OM$ extended meets the circle. The old chord is $s=AB$, the new chord is $s'=AN$, and the radius is $r$.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 252" role="img" aria-label="Two right triangles showing chord bisection, with tangent intersection" class="bh-svg"><path d="M95.147186 135.147186 A120 120 0 0 1 264.852814 135.147186" class="bh-circle-inner"/><polygon points="180.0000000,220.0000000 95.1471860,135.1471860 180.0000000,135.1471860" class="bh-triangle"/><polygon points="95.1471860,135.1471860 180.0000000,100.0000000 180.0000000,135.1471860" class="bh-triangle-alt"/><line x1="95.147186" y1="135.147186" x2="264.852814" y2="135.147186" class="bh-blue"/><line x1="180" y1="220" x2="180" y2="50.294372" class="bh-guide"/><line x1="95.147186" y1="135.147186" x2="180" y2="50.294372" class="bh-outer-line"/><line x1="180" y1="50.294372" x2="264.852814" y2="135.147186" class="bh-outer-line"/><line x1="95.147186" y1="135.147186" x2="180" y2="100" class="bh-green"/><line x1="180" y1="100" x2="264.852814" y2="135.147186" class="bh-green"/><line x1="180" y1="220" x2="264.852814" y2="135.147186" class="bh-blue"/><path d="M168 135.147 V147.147 H180" class="bh-measure"/><circle cx="180" cy="220" r="3.2" class="bh-dot"/><text x="180" y="238" text-anchor="middle" class="bh-label">O</text><circle cx="95.147186" cy="135.147186" r="3.2" class="bh-dot"/><text x="83.147186" y="139.147186" text-anchor="middle" class="bh-label">A</text><circle cx="264.852814" cy="135.147186" r="3.2" class="bh-dot"/><text x="276.852814" y="139.147186" text-anchor="middle" class="bh-label">B</text><circle cx="180" cy="135.147186" r="3.2" class="bh-dot"/><text x="192" y="151.147186" text-anchor="middle" class="bh-label">M</text><circle cx="180" cy="100" r="3.2" class="bh-dot"/><text x="190" y="94" text-anchor="middle" class="bh-label">N</text><circle cx="180" cy="50.294372" r="3.2" class="bh-dot"/><text x="180" y="40.294372" text-anchor="middle" class="bh-label">T</text><text x="133" y="127" text-anchor="middle" class="bh-small">s/2</text><text x="170" y="182" text-anchor="end" class="bh-label">d</text><text x="220" y="184" text-anchor="middle" class="bh-label">r</text><text x="128" y="104" text-anchor="middle" class="bh-label">s′</text><text x="305" y="68" text-anchor="start" class="bh-label">T: tangent intersection</text><text x="305" y="100" text-anchor="start" class="bh-label">N: new circle point</text><text x="305" y="138" text-anchor="start" class="bh-label">M: chord midpoint</text><text x="305" y="178" text-anchor="start" class="bh-label">O: fixed center</text><text x="305" y="210" text-anchor="start" class="bh-label">MN = r − d</text></svg><figcaption>The first right triangle finds the distance OM. The second finds AN, the new chord after bisection. Similar triangles give the outer tangent length.</figcaption></figure>
+```
+
+
+The first right triangle, $OMA$, gives the distance from the center to the chord:
+
+$$d=OM=\sqrt{r^2-\left(\frac{s}{2}\right)^2}.$$
+
+The second right triangle, $AMN$, has legs $s/2$ and $r-d$. The next chord length is therefore
+
+$$\boxed{s'=\sqrt{\left(\frac{s}{2}\right)^2+(r-d)^2}}.$$
+
+The process uses only arithmetic and square roots. Starting with four side midpoints of the unit square, the first chord is the diagonal of a half-unit by half-unit right triangle:
+
+$$s_4=\sqrt{(1/2)^2+(1/2)^2}=0.707106781\ldots$$
+
+With the first bisection, $d=0.353553391\ldots$ and $s_8=0.382683432\ldots$. With the second bisection, $d=0.461939766\ldots$ and $s_{16}=0.195090322\ldots$.
+
+| Squares | Chords | Chord length | Inner perimeter |
+|---:|---:|---:|---:|
+| 1 | 4 | 0.707106781 | 2.828427125 |
+| 2 | 8 | 0.382683432 | 3.061467459 |
+| 4 | 16 | 0.195090322 | 3.121445152 |
+
+At four squares, there are 16 equal chords. Adding them gives our first useful estimate:
+
+$$P_{16}=16\times0.195090322\ldots=3.121445152\ldots$$
+
+The result is obtained without supplying the numerical value of $\pi$.
+
+### 5.3 The same four squares give a lower and an upper bound
+
+The square sides are tangent to the inner circle at their midpoints. Intersect consecutive tangent lines to form a circumscribed polygon. Its perimeter exceeds the circumference, while the inscribed polygon's perimeter is smaller.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 585 285" role="img" aria-label="Four rotated squares generate inscribed and circumscribed 16-sided polygons" class="bh-svg"><polygon points="250.0000000,237.0000000 60.0000000,237.0000000 60.0000000,47.0000000 250.0000000,47.0000000" class="bh-rot bh-rot-0"/><polygon points="206.4136295,266.1234817 30.8765183,193.4136295 103.5863705,17.8765183 279.1234817,90.5863705" class="bh-rot bh-rot-1"/><polygon points="155.0000000,276.3502884 20.6497116,142.0000000 155.0000000,7.6497116 289.3502884,142.0000000" class="bh-rot bh-rot-2"/><polygon points="103.5863705,266.1234817 30.8765183,90.5863705 206.4136295,17.8765183 279.1234817,193.4136295" class="bh-rot bh-rot-3"/><polygon points="250.0000000,142.0000000 242.7685556,178.3549261 222.1751442,209.1751442 191.3549261,229.7685556 155.0000000,237.0000000 118.6450739,229.7685556 87.8248558,209.1751442 67.2314444,178.3549261 60.0000000,142.0000000 67.2314444,105.6450739 87.8248558,74.8248558 118.6450739,54.2314444 155.0000000,47.0000000 191.3549261,54.2314444 222.1751442,74.8248558 242.7685556,105.6450739" class="bh-inner"/><polygon points="250.0000000,160.8966749 235.5371112,195.8131772 208.8131772,222.5371112 173.8966749,237.0000000 136.1033251,237.0000000 101.1868228,222.5371112 74.4628888,195.8131772 60.0000000,160.8966749 60.0000000,123.1033251 74.4628888,88.1868228 101.1868228,61.4628888 136.1033251,47.0000000 173.8966749,47.0000000 208.8131772,61.4628888 235.5371112,88.1868228 250.0000000,123.1033251" class="bh-outer"/><circle cx="250.0" cy="142.0" r="2.5" class="bh-green-dot"/><circle cx="242.76855558857224" cy="178.35492607468353" r="2.5" class="bh-green-dot"/><circle cx="222.175144212722" cy="209.175144212722" r="2.5" class="bh-green-dot"/><circle cx="191.35492607468353" cy="229.76855558857224" r="2.5" class="bh-green-dot"/><circle cx="155.0" cy="237.0" r="2.5" class="bh-green-dot"/><circle cx="118.64507392531647" cy="229.76855558857224" r="2.5" class="bh-green-dot"/><circle cx="87.824855787278" cy="209.175144212722" r="2.5" class="bh-green-dot"/><circle cx="67.23144441142776" cy="178.35492607468353" r="2.5" class="bh-green-dot"/><circle cx="60.0" cy="142.0" r="2.5" class="bh-green-dot"/><circle cx="67.23144441142776" cy="105.64507392531647" r="2.5" class="bh-green-dot"/><circle cx="87.824855787278" cy="74.824855787278" r="2.5" class="bh-green-dot"/><circle cx="118.64507392531647" cy="54.23144441142776" r="2.5" class="bh-green-dot"/><circle cx="155.0" cy="47.0" r="2.5" class="bh-green-dot"/><circle cx="191.35492607468353" cy="54.23144441142776" r="2.5" class="bh-green-dot"/><circle cx="222.175144212722" cy="74.824855787278" r="2.5" class="bh-green-dot"/><circle cx="242.76855558857224" cy="105.64507392531647" r="2.5" class="bh-green-dot"/><circle cx="155" cy="142" r="3.2" class="bh-dot"/><text x="322" y="80" text-anchor="start" class="bh-label">Inner: 3.121445152</text><text x="322" y="112" text-anchor="start" class="bh-label">Outer: 3.182597878</text><text x="322" y="166" text-anchor="start" class="bh-small">16 sides on each polygon</text><text x="322" y="191" text-anchor="start" class="bh-small">One circle between them</text></svg><figcaption>Green: inscribed polygon. Gold: circumscribed tangent polygon. Both are generated by the same four square orientations.</figcaption></figure>
+```
+
+
+The outer tangent polygon has one side corresponding to each midpoint direction. Let $N_s$ denote the number of sides. The inner perimeter is $L=N_s s$. From similar right triangles, the outer side length is $rs/d$, where $d$ is the center-to-chord distance above. Therefore,
+
+$$L=N_s s,\qquad U=\frac{N_srs}{d}.$$
+
+For a unit diameter, $L<\pi<U$. Four square orientations give
+
+$$3.121445152\ldots<\pi<3.182597878\ldots$$
+
+The finite construction is an approximation, not an exact polygonal representation of the circle. The bounds converge as angular spacing decreases.
+
+### 5.4 Refine the same construction for higher precision
+
+No new geometrical rule is required. Double the number of square orientations, bisect the angles, and apply the same two-triangle calculation. With 64 squares, there are 256 midpoint directions. With 256 squares, there are 1,024.
+
+
+```{=html}
+<section class="bh-lab" aria-labelledby="bh-pi-title" id="bh-pi-lab">
+<h3 id="bh-pi-title">Interactive lab 2 · Measure π through rotation</h3><p>Start with four squares. Increase the number of orientations to refine the two polygon bounds. Change the measurement scale to explore Āryabhaṭa's example.</p>
+<div class="bh-controls"><div class="bh-control"><label for="bh-count">Total square orientations</label><select id="bh-count"><option value="1">1</option><option value="2">2</option><option value="4" selected>4</option><option value="8">8</option><option value="16">16</option><option value="32">32</option><option value="64">64</option><option value="128">128</option><option value="256">256</option></select></div><div class="bh-control"><label for="bh-diameter">Square side / inner diameter</label><select id="bh-diameter"><option value="1">1 — unit square</option><option value="20000">20,000 — Āryabhaṭa scale</option></select></div></div>
+<div class="bh-check"><label><input type="checkbox" id="bh-show-squares" checked> Show generating squares</label><label><input type="checkbox" id="bh-show-bounds" checked> Show perimeter bounds</label></div>
+<svg id="bh-pi-svg" class="bh-svg" viewBox="0 0 360 360" role="img" aria-label="Rotated squares, inner and outer circle polygons"><polygon points="290.0000000,290.0000000 70.0000000,290.0000000 70.0000000,70.0000000 290.0000000,70.0000000" class="bh-rot bh-rot-0"/><polygon points="239.5315710,323.7219261 36.2780739,239.5315710 120.4684290,36.2780739 323.7219261,120.4684290" class="bh-rot bh-rot-1"/><polygon points="180.0000000,335.5634919 24.4365081,180.0000000 180.0000000,24.4365081 335.5634919,180.0000000" class="bh-rot bh-rot-2"/><polygon points="120.4684290,323.7219261 36.2780739,120.4684290 239.5315710,36.2780739 323.7219261,239.5315710" class="bh-rot bh-rot-3"/><polygon points="290.0000000,180.0000000 281.6267486,222.0951776 257.7817459,257.7817459 222.0951776,281.6267486 180.0000000,290.0000000 137.9048224,281.6267486 102.2182541,257.7817459 78.3732514,222.0951776 70.0000000,180.0000000 78.3732514,137.9048224 102.2182541,102.2182541 137.9048224,78.3732514 180.0000000,70.0000000 222.0951776,78.3732514 257.7817459,102.2182541 281.6267486,137.9048224" class="bh-inner"/><polygon points="290.0000000,201.8803604 273.2534972,242.3099947 242.3099947,273.2534972 201.8803604,290.0000000 158.1196396,290.0000000 117.6900053,273.2534972 86.7465028,242.3099947 70.0000000,201.8803604 70.0000000,158.1196396 86.7465028,117.6900053 117.6900053,86.7465028 158.1196396,70.0000000 201.8803604,70.0000000 242.3099947,86.7465028 273.2534972,117.6900053 290.0000000,158.1196396" class="bh-outer"/><circle cx="290.0" cy="180.0" r="2.5" class="bh-green-dot"/><circle cx="281.62674857624154" cy="222.09517756015987" r="2.5" class="bh-green-dot"/><circle cx="257.78174593052023" cy="257.78174593052023" r="2.5" class="bh-green-dot"/><circle cx="222.09517756015987" cy="281.62674857624154" r="2.5" class="bh-green-dot"/><circle cx="180.0" cy="290.0" r="2.5" class="bh-green-dot"/><circle cx="137.90482243984013" cy="281.62674857624154" r="2.5" class="bh-green-dot"/><circle cx="102.21825406947978" cy="257.78174593052023" r="2.5" class="bh-green-dot"/><circle cx="78.37325142375846" cy="222.09517756015987" r="2.5" class="bh-green-dot"/><circle cx="70.0" cy="180.0" r="2.5" class="bh-green-dot"/><circle cx="78.37325142375846" cy="137.90482243984013" r="2.5" class="bh-green-dot"/><circle cx="102.21825406947978" cy="102.21825406947978" r="2.5" class="bh-green-dot"/><circle cx="137.90482243984013" cy="78.37325142375846" r="2.5" class="bh-green-dot"/><circle cx="180.0" cy="70.0" r="2.5" class="bh-green-dot"/><circle cx="222.09517756015987" cy="78.37325142375846" r="2.5" class="bh-green-dot"/><circle cx="257.78174593052023" cy="102.21825406947978" r="2.5" class="bh-green-dot"/><circle cx="281.62674857624154" cy="137.90482243984013" r="2.5" class="bh-green-dot"/><circle cx="180" cy="180" r="3.2" class="bh-dot"/></svg>
+<div class="bh-legend"><span><i style="background:#277764"></i>Inscribed polygon</span><span><i style="background:#a36d2d"></i>Tangent polygon</span></div>
+<div class="bh-stats" aria-live="polite"><div class="bh-stat"><span>Midpoints / outer vertices (each)</span><strong id="bh-points">16</strong></div><div class="bh-stat"><span>Angular interval</span><strong id="bh-angle">22.5°</strong></div><div class="bh-stat"><span>Lower π bound</span><strong id="bh-low">3.121445152258</strong></div><div class="bh-stat"><span>Upper π bound</span><strong id="bh-high">3.182597878075</strong></div><div class="bh-stat"><span>Weighted approximation</span><strong id="bh-weighted">3.141829394197</strong></div><div class="bh-stat"><span>Bound width</span><strong id="bh-gap">0.061152725817</strong></div><div class="bh-stat"><span>Lower circumference</span><strong id="bh-c-low">3.121445152258</strong></div><div class="bh-stat"><span>Upper circumference</span><strong id="bh-c-high">3.182597878075</strong></div><div class="bh-stat bh-stat-wide"><span>One-octant circumference bounds</span><strong id="bh-octant">0.390180644032 – 0.397824734759</strong><div class="bh-caption" id="bh-rounded">Both endpoints round to 0 at this small scale.</div></div></div>
+<p class="bh-caption">The diagram and calculation both use vector bisection, square roots and arithmetic, without calling π or a trigonometric function. Values are calculated in browser floating-point arithmetic and rounded for display. The static tables are independently computed at higher precision.</p><noscript>Enable JavaScript to change the controls; the default four-square diagram and static tables remain available.</noscript></section>
+```
+
+
+| Squares | Directions | Angular interval | Lower bound | Upper bound |
+|---:|---:|---:|---:|---:|
+| 1 | 4 | 90° | 2.828427124746 | 4.000000000000 |
+| 2 | 8 | 45° | 3.061467458921 | 3.313708498985 |
+| 4 | 16 | 22.5° | 3.121445152258 | 3.182597878075 |
+| 8 | 32 | 11.25° | 3.136548490546 | 3.151724907429 |
+| 16 | 64 | 5.625° | 3.140331156955 | 3.144118385246 |
+| 32 | 128 | 2.8125° | 3.141277250933 | 3.142223629942 |
+| 64 | 256 | 1.40625° | 3.141513801144 | 3.141750369169 |
+| 128 | 512 | 0.703125° | 3.141572940367 | 3.141632080703 |
+| 256 | 1024 | 0.3515625° | 3.141587725277 | 3.141602510257 |
+
+The unit square does not grow. What grows is the directional resolution. For sufficiently fine polygons, doubling the number of sides reduces the dominant perimeter error by approximately a factor of four. For example, the lower perimeter error is about $7.8852\times10^{-5}$ at 64 squares and $4.9283\times10^{-6}$ at 256 squares (using the accepted value of $\pi$ only to check the errors).
+
+### 5.5 Improve accuracy without increasing the number of squares
+
+The inner and outer polygon errors have opposite signs. Their leading terms are in the ratio $1:2$. We can therefore combine the two perimeters with twice the weight on the lower bound:
+
+$$\boxed{W=\frac{2L+U}{3}}.$$
+
+This cancels the leading error term. The idea is historically documented in the work of Snell and Huygens [5]; it is not claimed as a new approximation formula here.
+
+With just four squares, the result becomes
+
+$$W=\frac{2(3.121445152\ldots)+3.182597878\ldots}{3}=3.141829394\ldots$$
+
+| Squares | Lower perimeter | Weighted approximation |
+|---:|---:|---:|
+| 4 | 3.121445152258 | 3.141829394197 |
+| 8 | 3.136548490546 | 3.141607296174 |
+| 16 | 3.140331156955 | 3.141593566385 |
+| 32 | 3.141277250933 | 3.141592710603 |
+| 64 | 3.141513801144 | 3.141592657153 |
+| 128 | 3.141572940367 | 3.141592653812 |
+| 256 | 3.141587725277 | 3.141592653604 |
+
+The accepted value, for comparison, is $3.141592653589793\ldots$. At 64 squares, the weighted estimate differs by about $3.56\times10^{-9}$. At 256 squares, the difference is about $1.39\times10^{-11}$. These are numerical errors of the approximation, not guarantees about the precision of a physical construction. The rigorous lower and upper polygon bounds remain useful even without the weighted estimate.
+
+The weighted approximation is not needed for the octant reconstruction in the next section. That calculation uses only the two perimeter bounds and rounding.
+
+## 6. A geometrical reconstruction of Āryabhaṭa’s numerical example
+
+### 6.1 The question hidden in the verse
+
+In the *Āryabhaṭīya* (499 CE), Gaṇitapāda 10, Āryabhaṭa gives this numerical rule [3]:
+
+::: {.bh-em}
+चतुरधिकं शतमष्टगुणं द्वाषष्टिस्तथा सहस्राणाम् ।  
+अयुतद्वयविष्कम्भस्यासन्नो वृत्तपरिणाहः ॥
+
+*caturadhikaṃ śatam aṣṭaguṇaṃ dvāṣaṣṭis tathā sahasrāṇām |*  
+*ayutadvayaviṣkambhasyāsanno vṛttapariṇāhaḥ ||*
+:::
+
+In simple terms, add four to one hundred, multiply that sum by eight, and add sixty-two thousand. The result approximates the circumference of a circle with a diameter of twenty thousand. The word *āsanna* indicates an approximation.
+
+$$62000+8(100+4)=62832,$$
+
+$$\frac{62832}{20000}=3.1416.$$
+
+The verse gives the result but does not state how the individual numbers were obtained. Why $62,000$? Why the correction $100+4$? Why multiply by eight? Why choose a diameter of $20,000$?
+
+Modern historical discussions have proposed polygonal derivations, including a 256-sided construction, but the original derivation is not established [4]. Rather than begin with the known numerical answer, we will test a geometrical reconstruction of those components using the very same square-rotation method.
+
+### 6.2 The measurement scale and eight sectors
+
+Use the diameter specified in the verse, $20,000$, as the side of a square. The center-to-midpoint distance is $10,000$. This is a computational choice for the reconstruction, not an assertion that the square represents an identified planet or physical unit.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 270" role="img" aria-label="A circle of diameter 20,000 divided into eight equal sectors by two square orientations" class="bh-svg"><polygon points="288.0000000,223.0000000 112.0000000,223.0000000 112.0000000,47.0000000 288.0000000,47.0000000" class="bh-rot bh-rot-0"/><polygon points="200.0000000,259.4507935 75.5492065,135.0000000 200.0000000,10.5492065 324.4507935,135.0000000" class="bh-rot bh-rot-1"/><circle cx="200" cy="135" r="3.2" class="bh-dot"/><path d="M200 135 L288 135 A88 88 0 0 1 262.2254 197.2254 Z" fill="#77b4a0" fill-opacity=".4" stroke="#277764" stroke-width="2"/><circle cx="200" cy="135" r="88" class="bh-circle-inner"/><line x1="200" y1="135" x2="288.0" y2="135.0" class="bh-guide"/><text x="255.4327739013545" y="161.96100674990237" text-anchor="middle" class="bh-small">1</text><line x1="200" y1="135" x2="262.2253967444162" y2="197.22539674441617" class="bh-guide"/><text x="222.96100674990237" y="194.4327739013545" text-anchor="middle" class="bh-small">2</text><line x1="200" y1="135" x2="200.0" y2="223.0" class="bh-guide"/><text x="177.03899325009763" y="194.4327739013545" text-anchor="middle" class="bh-small">3</text><line x1="200" y1="135" x2="137.77460325558383" y2="197.22539674441617" class="bh-guide"/><text x="144.5672260986455" y="161.96100674990237" text-anchor="middle" class="bh-small">4</text><line x1="200" y1="135" x2="112.0" y2="135.0" class="bh-guide"/><text x="144.5672260986455" y="116.03899325009763" text-anchor="middle" class="bh-small">5</text><line x1="200" y1="135" x2="137.77460325558383" y2="72.77460325558383" class="bh-guide"/><text x="177.03899325009763" y="83.56722609864552" text-anchor="middle" class="bh-small">6</text><line x1="200" y1="135" x2="200.0" y2="47.0" class="bh-guide"/><text x="222.96100674990237" y="83.56722609864552" text-anchor="middle" class="bh-small">7</text><line x1="200" y1="135" x2="262.2253967444162" y2="72.77460325558383" class="bh-guide"/><text x="255.4327739013545" y="116.03899325009763" text-anchor="middle" class="bh-small">8</text><circle cx="200" cy="135" r="3.2" class="bh-dot"/><text x="330" y="85" text-anchor="start" class="bh-label">Diameter: 20,000</text><text x="330" y="112" text-anchor="start" class="bh-label">Radius: 10,000</text><text x="330" y="159" text-anchor="start" class="bh-label">One sector: 45°</text><text x="330" y="186" text-anchor="start" class="bh-label">Eight equal octants</text></svg><figcaption>Compute one 45° sector and repeat its length eight times. This is the geometrical motivation for the multiplier 8 in our reconstruction.</figcaption></figure>
+```
+
+
+Two square orientations, separated by 45°, give eight identical sectors (octants). Once their symmetry is established, we need calculate only one sector and multiply by eight.
+
+This provides a natural reason for using the multiplier **8** in our model. The diameter is taken from the verse; its original rationale is still an open question.
+
+### 6.3 Calculate circumference bounds without knowing π
+
+The unit-diameter perimeter bounds from Section 5 can be scaled by $20,000$, because similar figures have proportional lengths. Alternatively, start the same chord recursion with $r=10,000$ directly.
+
+| Squares | Directions | Lower circumference | Upper circumference |
+|---:|---:|---:|---:|
+| 2 | 8 | 61,229.349178 | 66,274.169980 |
+| 4 | 16 | 62,428.903045 | 63,651.957561 |
+| 8 | 32 | 62,730.969811 | 63,034.498149 |
+| 16 | 64 | 62,806.623139 | 62,882.367705 |
+| 32 | 128 | 62,825.545019 | 62,844.472599 |
+| 64 | 256 | 62,830.276023 | 62,835.007383 |
+
+The bounds enclose the circumference. We can extract its leading components by gradually refining the construction.
+
+### 6.4 Sixteen squares: identify the 62,000 baseline
+
+At eight squares, the bounds straddle 63,000. At sixteen squares, both lie between 62,000 and 63,000:
+
+$$62,806.623139\ldots<C<62,882.367705\ldots$$
+
+Take their common thousands component, $62,000$. This is a chosen place-value truncation rule, which establishes a baseline below the circumference without knowing the final number. The first stage of the square-doubling sequence that establishes this particular thousands interval is 16 squares.
+
+Divide the baseline evenly across eight sectors:
+
+$$62,000/8=7,750.$$
+
+Each octant has at least this much length. We still need the remaining part of each octant.
+
+### 6.5 Thirty-two squares: identify the 100 correction
+
+Refine to 32 squares, giving 128 directions. The full circumference bounds are now $62,825.545019\ldots$ and $62,844.472599\ldots$.
+
+Subtract the known baseline and divide the residual by eight:
+
+$$\frac{62,825.545019\ldots-62,000}{8}=103.193127\ldots,$$
+
+$$\frac{62,844.472599\ldots-62,000}{8}=105.559075\ldots.$$
+
+Both endpoints are between 100 and 110. Truncating to the tens place gives the common correction of **100** per sector. At 16 squares the corresponding interval is approximately $100.8279$ to $110.2960$, so the same tens-place decision is not yet determined by both bounds.
+
+The improved total baseline is now
+
+$$62,000+8\times100=62,800.$$
+
+### 6.6 Sixty-four squares: identify the final correction of 4
+
+Refine to 64 squares, with 256 directions. The bounds on the full circumference become $62,830.276023\ldots$ and $62,835.007383\ldots$.
+
+Subtract the improved baseline and again divide by eight:
+
+$$\frac{62,830.276023\ldots-62,800}{8}=3.784503\ldots,$$
+
+$$\frac{62,835.007383\ldots-62,800}{8}=4.375923\ldots.$$
+
+Both endpoints lie between 3.5 and 4.5. Rounding to the nearest integer therefore gives the same result, **4**, regardless of the exact circumference within the bounds.
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 145" role="img" aria-label="Final correction bounds between 3.5 and 4.5" class="bh-svg"><rect x="140" y="28" width="260" height="55" rx="4" fill="#77b4a0" fill-opacity=".25"/><line x1="10" y1="76" x2="530" y2="76" class="bh-axis"/><line x1="10" y1="70" x2="10" y2="82" class="bh-measure"/><text x="10" y="103" text-anchor="middle" class="bh-small">3</text><line x1="140.0" y1="70" x2="140.0" y2="82" class="bh-measure"/><text x="140.0" y="103" text-anchor="middle" class="bh-small">3.5</text><line x1="270" y1="70" x2="270" y2="82" class="bh-measure"/><text x="270" y="103" text-anchor="middle" class="bh-small">4</text><line x1="400.0" y1="70" x2="400.0" y2="82" class="bh-measure"/><text x="400.0" y="103" text-anchor="middle" class="bh-small">4.5</text><line x1="530" y1="70" x2="530" y2="82" class="bh-measure"/><text x="530" y="103" text-anchor="middle" class="bh-small">5</text><line x1="213.97074379569958" y1="53" x2="367.7399598281985" y2="53" class="bh-green"/><circle cx="213.97074379569958" cy="53" r="4" class="bh-green-dot"/><circle cx="367.7399598281985" cy="53" r="4" class="bh-green-dot"/><text x="213.97074379569958" y="20" text-anchor="middle" class="bh-label">3.784503</text><text x="367.7399598281985" y="20" text-anchor="middle" class="bh-label">4.375923</text><text x="270" y="130" text-anchor="middle" class="bh-label">Entire interval rounds to 4</text></svg><figcaption>At 64 square orientations, the entire interval lies inside the rounding bin for the integer 4.</figcaption></figure>
+```
+
+
+The completed expression is
+
+$$\boxed{62,000+8(100+4)=62,832}.$$
+
+Dividing by the specified diameter gives
+
+$$\boxed{\pi\approx 3.1416}.$$
+
+### 6.7 Why 64 squares are sufficient
+
+We can also check the octant directly, without the intermediate decimal extraction. At 64 squares, the octant bounds are
+
+$$7,853.784503\ldots<C/8<7,854.375923\ldots.$$
+
+Both round to 7,854. Multiplying by eight yields 62,832. In the doubling sequence from one square, this is the first stage (among those with eight or more directions) where both octant bounds round to that same integer. Rounding the *octant* is essential: rounding the full lower circumference directly does not give 62,832.
+
+| Square orientations | Directions | Extracted quantity | Decision |
+|---:|---:|:---|:---|
+| 2 | 8 | 8 sectors | Equal angular sectors |
+| 16 | 64 | 62,000 | Common thousands component |
+| 32 | 128 | 100 | Common tens-place truncation per octant |
+| 64 | 256 | 4 | Nearest integer per octant |
+| | | **62,832** | **62,000 + 8(100 + 4)** |
+
+This construction gives a mathematical explanation for how the baseline and corrections can arise from successive geometrical measurements. It reproduces the expression in the verse without starting with the numerical value of $\pi$ or the target circumference.
+
+**What remains unknown:** we chose the octant grouping, the place-value truncations and the final integer rounding rule. These are reproducible choices but not uniquely forced by the geometry. There is no claim that Āryabhaṭa followed this precise construction, that the temple builders used it to compute $\pi$, or that we have identified the original reason for the diameter of 20,000.
+
+## 7. Historical context and related mathematical work
+
+The square-based construction sits within a much larger tradition of geometry and approximation.
+
+- The *Bṛhat Saṃhitā* describes the 64-part architectural measurement grid. Meister's research on Masrur identifies proportional and turned-square geometries. [1–2]
+- The *Āryabhaṭīya* records the approximation $3.1416$ in 499 CE. [3–4]
+- Ramasubramanian and Srinivas document successive doubling of circumscribing polygons, beginning with a square, in the *Yuktibhāṣā* and *Kriyākramakarī* of the sixteenth century, with connections to earlier Kerala mathematics. [6] Their presentation uses right-triangle and similar-triangle relationships. It is closely related to the geometric computation demonstrated here.
+- Classical inscribed and circumscribed polygon methods are also associated with Archimedes, and the weighted combination with the later work of Snell and Huygens. [5]
+- In 2023, Luis Teia published a modern construction using rotated squares and circular areas. [7] His method illustrates the same general square-rotation geometry but computes an area through a different procedure.
+
+The contribution of this investigation is the integrated visual framework and the particular octant reconstruction of Āryabhaṭa’s expression. The constituent geometrical identities and polygon methods have established mathematical precedents. The historical relationships remain questions for further research, not assertions of priority.
+
+## 8. Conclusion: two operations within one measurement system
+
+
+```{=html}
+<figure class="bh-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 244" role="img" aria-label="Arithmetic square layers compared with rotational geometry" class="bh-svg"><rect x="30" y="12" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="52" y="12" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="74" y="12" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="96" y="12" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="118" y="12" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="140" y="12" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="162" y="12" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="184" y="12" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="30" y="34" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="52" y="34" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="74" y="34" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="96" y="34" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="118" y="34" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="140" y="34" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="162" y="34" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="184" y="34" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="30" y="56" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="52" y="56" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="74" y="56" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="96" y="56" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="118" y="56" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="140" y="56" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="162" y="56" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="184" y="56" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="30" y="78" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="52" y="78" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="74" y="78" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="96" y="78" width="22" height="22" fill="#c8a16b" stroke="#6f7780" stroke-width=".5"/><rect x="118" y="78" width="22" height="22" fill="#c8a16b" stroke="#6f7780" stroke-width=".5"/><rect x="140" y="78" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="162" y="78" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="184" y="78" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="30" y="100" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="52" y="100" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="74" y="100" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="96" y="100" width="22" height="22" fill="#c8a16b" stroke="#6f7780" stroke-width=".5"/><rect x="118" y="100" width="22" height="22" fill="#c8a16b" stroke="#6f7780" stroke-width=".5"/><rect x="140" y="100" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="162" y="100" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="184" y="100" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="30" y="122" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="52" y="122" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="74" y="122" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="96" y="122" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="118" y="122" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="140" y="122" width="22" height="22" fill="#77b4a0" stroke="#6f7780" stroke-width=".5"/><rect x="162" y="122" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="184" y="122" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="30" y="144" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="52" y="144" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="74" y="144" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="96" y="144" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="118" y="144" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="140" y="144" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="162" y="144" width="22" height="22" fill="#86a9d0" stroke="#6f7780" stroke-width=".5"/><rect x="184" y="144" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="30" y="166" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="52" y="166" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="74" y="166" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="96" y="166" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="118" y="166" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="140" y="166" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="162" y="166" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><rect x="184" y="166" width="22" height="22" fill="#a99ac9" stroke="#6f7780" stroke-width=".5"/><circle cx="118" cy="100" r="3.2" class="bh-dot"/><text x="118" y="212" text-anchor="middle" class="bh-label">Arithmetic expansion</text><text x="118" y="231" text-anchor="middle" class="bh-small">4 + 12 + 20 + 28 = 64</text><polygon points="453.0000000,163.0000000 327.0000000,163.0000000 327.0000000,37.0000000 453.0000000,37.0000000" class="bh-rot bh-rot-0"/><polygon points="446.5215579,168.8717176 321.1282824,156.5215579 333.4784421,31.1282824 458.8717176,43.4784421" class="bh-rot bh-rot-1"/><polygon points="439.4987824,174.0801630 315.9198370,149.4987824 340.5012176,25.9198370 464.0801630,50.5012176" class="bh-rot bh-rot-2"/><polygon points="431.9993065,178.5751758 311.4248242,141.9993065 348.0006935,21.4248242 468.5751758,58.0006935" class="bh-rot bh-rot-3"/><polygon points="424.0953543,182.3134668 307.6865332,134.0953543 355.9046457,17.6865332 472.3134668,65.9046457" class="bh-rot bh-rot-0"/><polygon points="415.8630452,185.2590341 304.7409659,125.8630452 364.1369548,14.7409659 475.2590341,74.1369548" class="bh-rot bh-rot-1"/><polygon points="407.3816609,187.3835103 302.6164897,117.3816609 372.6183391,12.6164897 477.3835103,82.6183391" class="bh-rot bh-rot-2"/><polygon points="398.7328817,188.6664355 301.3335645,108.7328817 381.2671183,11.3335645 478.6664355,91.2671183" class="bh-rot bh-rot-3"/><polygon points="390.0000000,189.0954544 300.9045456,100.0000000 390.0000000,10.9045456 479.0954544,100.0000000" class="bh-rot bh-rot-0"/><polygon points="381.2671183,188.6664355 301.3335645,91.2671183 398.7328817,11.3335645 478.6664355,108.7328817" class="bh-rot bh-rot-1"/><polygon points="372.6183391,187.3835103 302.6164897,82.6183391 407.3816609,12.6164897 477.3835103,117.3816609" class="bh-rot bh-rot-2"/><polygon points="364.1369548,185.2590341 304.7409659,74.1369548 415.8630452,14.7409659 475.2590341,125.8630452" class="bh-rot bh-rot-3"/><polygon points="355.9046457,182.3134668 307.6865332,65.9046457 424.0953543,17.6865332 472.3134668,134.0953543" class="bh-rot bh-rot-0"/><polygon points="348.0006935,178.5751758 311.4248242,58.0006935 431.9993065,21.4248242 468.5751758,141.9993065" class="bh-rot bh-rot-1"/><polygon points="340.5012176,174.0801630 315.9198370,50.5012176 439.4987824,25.9198370 464.0801630,149.4987824" class="bh-rot bh-rot-2"/><polygon points="333.4784421,168.8717176 321.1282824,43.4784421 446.5215579,31.1282824 458.8717176,156.5215579" class="bh-rot bh-rot-3"/><circle cx="390" cy="100" r="3.2" class="bh-dot"/><text x="390" y="212" text-anchor="middle" class="bh-label">Rotational refinement</text><text x="390" y="231" text-anchor="middle" class="bh-small">More directions, same radius</text></svg><figcaption>The same reference square supports two different operations: outward addition and angular subdivision.</figcaption></figure>
+```
+
+
+| Arithmetic expansion | Rotational refinement |
+|:---|:---|
+| Keep the center; increase the side length | Keep the center and side length; add directions |
+| Successive layers of odd multiples of four | Successive doubling of angular resolution |
+| Square numbers and area | Circular boundaries and circumference |
+| $4(1+3+5+7)=64$ | $64\times4=256$ directions |
+
+The triangle provides the fundamental form and the means of computing lengths. The square provides the measurement scale and perpendicular directions. By expanding it, we can generate even-square areas. By rotating it, we can approximate a circular boundary and calculate $\pi$.
+
+In the next investigation, we can retain this measurement framework and introduce corrections to the radius, orientation and center. Such operations lead naturally to investigations of ellipses, conch-shaped figures and spiral growth.
+
+**The equations describe what the geometry has already revealed.**
+
+## Appendix: Reproduce the calculation
+
+The following short Python program computes all the perimeter values using 60-digit decimal arithmetic, without any numerical value of $\pi$ or trigonometric functions. It is included as source code for readers to run independently; it does not require Python on the web server or when viewing this page.
+
+```python
+from decimal import Decimal as D, getcontext
+getcontext().prec = 60
+r = D('0.5')
+s = D('0.5').sqrt()    # chord between adjacent midpoints
+N = 4
+for _ in range(9):
+    d = (r*r - s*s/4).sqrt()
+    L = N*s
+    U = N*r*s/d
+    W = (2*L + U)/3
+    print(N//4, N, L, U, W)
+    # Stable equivalent of r-d, from the right triangle.
+    h = (s*s/4)/(r+d)
+    s = (s*s/4 + h*h).sqrt()
+    N *= 2
+```
+
+For the Āryabhaṭa example, multiply `L` and `U` by 20,000; divide those bounds by eight for one octant. The printed values may differ in the last digit from the interactive browser calculation because of floating-point precision.
+
+## References
+
+[1] Michael W. Meister (2006). [*Mountain Temples and Temple-Mountains: Masrur*](https://doi.org/10.2307/25068237). *Journal of the Society of Architectural Historians*, 65(1), 26–49; especially pp. 38–40, Figures 19–20. [Accessible article text](https://www.academia.edu/783984/Mountain_Temples_and_Temple_Mountains_Masrur).
+
+[2] Varāhamihira. *Bṛhat Saṃhitā*, [chapter 56, Prāsāda-lakṣaṇa](https://www.wisdomlib.org/hinduism/book/brihat-samhita/d/doc229301.html), verses 10, 12 and 27. English translation of N. Chidambaram Iyer.
+
+[3] Āryabhaṭa. *Āryabhaṭīya* (499 CE), Gaṇitapāda 10. [Sanskrit text with Bhāskara I and Someśvara commentaries, GRETIL](https://gretil.sub.uni-goettingen.de/gretil/corpustei/transformations/html/sa_AryabhaTa-AryabhaTIya-comm.htm). See also the critical edition of K. S. Shukla and K. V. Sarma (1976), and [verse 10 with transliteration and explanation](https://pustakalaya-org.github.io/vol11_ganita/chapter03_aryabhata.html).
+
+[4] J. J. O’Connor and E. F. Robertson. [Āryabhaṭa, MacTutor History of Mathematics](https://mathshistory.st-andrews.ac.uk/Biographies/Aryabhata_I/), University of St Andrews.
+
+[5] Gopal Chakrabarti and Richard Hudson (2003). [*An Improvement of Archimedes’ Method of Approximating π*](https://www.ijpam.eu/contents/2003-7-2/4/4.pdf). *International Journal of Pure and Applied Mathematics*, 7(2), 207–212. See discussion of the Snell–Huygens weighted approximation.
+
+[6] K. Ramasubramanian and M. D. Srinivas. [*Development of Calculus in India*](https://iks.iitgn.ac.in/wp-content/uploads/2016/02/Development-of-Calculus-in-India-K-Ramasubramanian-MD-Srinivas-2010.pdf#page=9), especially Section 3.5, pp. 209–210, on polygon doubling.
+
+[7] Luis Teia (2023). [*Area without Radius*](https://relativityofpi.pubpub.org/pub/y6sfes4x/release/1), *Relativity of π*.
+
+---
+
+*Bhadra — Geometry of Nature. Independent mathematical exploration, inspired by the Vedic knowledge tradition. All diagrams on this page are original explanatory constructions and are not reproductions of archaeological drawings.*
+
+[Return to the Bhadra vision page](index.qmd)
+
+
+```{=html}
+<script>
+(function(){
+  "use strict";
+  const byId = id => document.getElementById(id);
+  const colors = ['#c8a16b','#77b4a0','#86a9d0','#a99ac9','#e2bc79','#80b6bd','#cf97a1','#a5b5c6'];
+  const fmt = (x,d=12) => x.toFixed(d);
+  const set = (id,x) => { const el=byId(id); if(el) el.textContent=x; };
+  function growth(){
+    const n=Number(byId('bh-layers').value), count=2*n, step=312/count;
+    let str='';
+    for(let i=0;i<count;i++) for(let j=0;j<count;j++){
+      const layer=Math.max(Math.abs(i-(count-1)/2),Math.abs(j-(count-1)/2))-.5;
+      str+=`<rect x="${24+j*step}" y="${24+i*step}" width="${step}" height="${step}" fill="${colors[layer%colors.length]}" stroke="#75808a" stroke-width=".55"/>`;
+    }
+    str+='<path d="M180 24 V336 M24 180 H336" class="bh-axis"/><circle cx="180" cy="180" r="3.5" class="bh-dot"/>';
+    byId('bh-growth-svg').innerHTML=str;
+    set('bh-layer-output',n);set('bh-dim',`${count} × ${count}`);set('bh-cells',count*count);set('bh-ring',4*(2*n-1));
+    set('bh-series',`4 × (${Array.from({length:n},(_,i)=>2*i+1).join(' + ')}) = ${count*count}`);
+  }
+  // No pi, sine, cosine or tangent enters the numerical algorithm.
+  function bounds(m){
+    const r=.5;let s=Math.sqrt(.5),N=4;
+    while(N<4*m){
+      const d=Math.sqrt(r*r-s*s/4);
+      // r-d = (s/2)^2/(r+d): avoids subtracting nearly equal numbers.
+      const h=(s*s/4)/(r+d);
+      s=Math.sqrt(s*s/4+h*h);N*=2;
+    }
+    const d=Math.sqrt(r*r-s*s/4),L=N*s,U=N*r*s/d;
+    return {N,s,L,U,W:(2*L+U)/3};
+  }
+  function vectors(m){
+    let v=[[1,0],[0,1],[-1,0],[0,-1]];
+    while(v.length<4*m){
+      const next=[];
+      for(let i=0;i<v.length;i++){
+        const a=v[i],b=v[(i+1)%v.length],x=a[0]+b[0],y=a[1]+b[1],h=Math.sqrt(x*x+y*y);
+        next.push(a,[x/h,y/h]);
+      }
+      v=next;
+    }
+    return v;
+  }
+  function updatePi(){
+    const m=Number(byId('bh-count').value),D=Number(byId('bh-diameter').value),b=bounds(m),v=vectors(m);
+    const pos=(x,y)=>`${180+112*x},${180+112*y}`;
+    const polygon=(points,cls)=>`<polygon class="${cls}" points="${points.join(' ')}"/>`;
+    let str='';
+    if(byId('bh-show-squares').checked){
+      for(let i=0;i<m;i++){
+        const [x,y]=v[i],vx=-y,vy=x;
+        str+=polygon([[1,1],[-1,1],[-1,-1],[1,-1]].map(([a,c])=>pos(a*x+c*vx,a*y+c*vy)),`bh-rot bh-rot-${i%4}`);
+      }
+    }
+    if(byId('bh-show-bounds').checked){
+      str+=polygon(v.map(([x,y])=>pos(x,y)),'bh-inner');
+      str+=polygon(v.map((a,i)=>{const c=v[(i+1)%v.length],den=1+a[0]*c[0]+a[1]*c[1];return pos((a[0]+c[0])/den,(a[1]+c[1])/den);}), 'bh-outer');
+    }
+    str+=v.map(([x,y])=>`<circle cx="${180+112*x}" cy="${180+112*y}" r="${m>64?.55:m>16?1.1:2.5}" class="bh-green-dot"/>`).join('');
+    str+='<circle cx="180" cy="180" r="3.8" class="bh-dot"/>';
+    const target=byId('bh-pi-svg');target.innerHTML=str;
+    target.querySelectorAll('.bh-rot').forEach(e=>{e.style.strokeWidth=m>=128?'.25':m>=32?'.55':'1.25';});
+    set('bh-points',b.N);set('bh-angle',`${90/m}°`);set('bh-low',fmt(b.L));set('bh-high',fmt(b.U));set('bh-weighted',fmt(b.W));set('bh-gap',fmt(b.U-b.L));
+    const f=D===1?12:6;
+    set('bh-c-low',fmt(D*b.L,f));set('bh-c-high',fmt(D*b.U,f));
+    const lo=D*b.L/8,hi=D*b.U/8;
+    set('bh-octant',`${fmt(lo,f)} – ${fmt(hi,f)}`);
+    if(m<2){set('bh-rounded','Divide the circle into eight directions first (select at least 2 squares).');}
+    else if(D===1){set('bh-rounded','Use diameter 20,000 to study integer octant rounding.');}
+    else if(Math.round(lo)===Math.round(hi)){set('bh-rounded',`Both bounds round to ${Math.round(lo).toLocaleString('en-US')}; eight times this = ${(8*Math.round(lo)).toLocaleString('en-US')}.`);}
+    else{set('bh-rounded',`Rounded endpoints differ (${Math.round(lo).toLocaleString('en-US')} and ${Math.round(hi).toLocaleString('en-US')}); refine the rotation.`);}
+  }
+  function start(){
+    if(!byId('bh-count')||!byId('bh-layers'))return;
+    byId('bh-layers').addEventListener('input',growth);
+    ['bh-count','bh-diameter','bh-show-squares','bh-show-bounds'].forEach(id=>byId(id).addEventListener('change',updatePi));
+    growth();updatePi();
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start);else start();
+})();
+</script>
+```
+

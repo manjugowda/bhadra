@@ -3,11 +3,17 @@ project:
 
 website:
   title: "Bhadra - Geometry of Nature"
-  navbar:
+
+navbar:
     left:
       - href: index.qmd
         text: Home
-      - about.qmd
+      - text: Research
+        menu:
+          - href: triangle-to-circle.qmd
+            text: "001 - From Triangle to Circle"
+      - href: about.qmd
+        text: About
 
 format:
   html:
