@@ -1,0 +1,173 @@
+---
+title: "From Triangle to Circle: Proportionality, Transformation and Intersection"
+subtitle: "Bhadra 002 — From elementary measurement to planetary geometry"
+author: "Manjunath Gowda"
+date: 2026-12-07
+toc: true
+number-sections: true
+---
+
+## Introduction
+
+Bhadra 001 explored the emergence of circular measurement from elementary geometry. Here we develop a second principle: a triangle is not merely a shape but a structure for transferring measurements between scales, connecting linear and circular geometry, and determining unknown positions from known directions.
+
+Our approach is **geometry first, equations follow**. We begin with constructions and then express their relationships numerically. The historical examples illustrate a common mathematical foundation; a continuous historical lineage between every example remains a research hypothesis.
+
+## Proportionality: measurement across scales
+
+Draw two intersecting lines through a point L. Choose two points A and B on one line, and drop perpendiculars AD and BC onto the other line. The resulting right triangles share an acute angle (or its vertically opposite angle). Their corresponding lengths are proportional:
+
+$$\frac{AD}{BC}=\frac{AL}{BL}=\frac{DL}{CL}.$$
+
+For example, right triangles with sides 3, 4, 5 and 6, 8, 10 preserve the same angular structure even though every length doubles. The ratio transfers a known measurement to an unknown scale.
+
+![Two right triangles constructed from the same two lines.](bhadra-002-figures/01-proportion.svg)
+
+Āryabhaṭa's *Gaṇitapāda* 26 gives the computational rule of three (*trairāśika*). The construction above is a geometric expression of proportionality, not a claim that the verse itself specifies this diagram.
+
+## Transformation: from triangle to circle
+
+Keep the same two lines. Draw a circle centred at A with radius AD, and another centred at B with radius BC. Because the radii are perpendicular to the second line, that line becomes a common tangent. The hypotenuses lie along the line joining the centres.
+
+The circles do not create the proportional relationship: the triangles already establish it. Conversely, starting with two circles and their common tangent recovers the triangles.
+
+![The same right triangles expressed through circles.](bhadra-002-figures/02-circles.svg)
+
+For a fixed angle, any positive radius can be used if its centre is placed at the corresponding distance from L. Thus this construction extends beyond two circles.
+
+### Same and opposite directions
+
+For two circles of radii R and r, with centre separation d, the common tangent intersects the centre line at L. In both arrangements the ratio of distances from L equals the ratio of radii.
+
+![External and internal common tangents.](bhadra-002-figures/03-directions.svg)
+
+| Arrangement | Centre distance | Distance from smaller centre to L |
+|---|---|---|
+| External tangent, same side of L | $AL-BL=d$ | $dr/(R-r)$ |
+| Internal tangent, opposite sides of L | $AL+BL=d$ | $dr/(R+r)$ |
+
+The external formula assumes R > r; equal radii give parallel external tangents. The internal construction requires d ≥ R+r, with a degenerate triangle at equality. The sum or difference arises from orientation, not from two unrelated rules.
+
+## Three circles: a ratio that determines direction
+
+Place three successively touching circles along one centre line, with radii 9, 3 and 1. The centre separations are 12 and 4. Their ratio is 3, the same as the successive radius ratio.
+
+![Three touching circles with radii 9, 3 and 1 and a common external tangent.](bhadra-002-figures/04-three.svg)
+
+Extend the centre line to L, the common external tangent intersection. The distances from L are 18, 6 and 2. Therefore:
+
+$$9:3:1=18:6:2,\qquad \sin\theta=\frac{9}{18}=\frac12.$$
+
+The common tangent makes an angle of 30° with the centre line. For any succession of touching circles with decreasing radii in a constant ratio k > 1,
+
+$$\sin\theta=\frac{k-1}{k+1}.$$
+
+This follows directly from the difference of radii divided by the centre separation (the sum of radii). A constant circular ratio generates an invariant angle. This is a static construction; it does not by itself determine rotational speeds.
+
+## Shadow and reflection: measuring what cannot be reached
+
+A vertical staff and a distant vertical object illuminated by parallel rays produce similar right triangles. The ratio of heights equals the ratio of shadow lengths. The same principle applies to a line of sight and a measuring staff.
+
+![Shadow measurement with parallel rays.](bhadra-002-figures/05-shadow.svg)
+
+Bhāskarācārya's *Siddhānta Śiromaṇi*, Golādhyāya, instrument chapter (XI.47–49 in the Wilkinson translation), describes measuring a bamboo's unknown height and distance by observing it while standing and sitting, including observations of its reflection in water. The change in eye height supplies a known measurement, and two distinct directions supply two constraints.
+
+In a simplified direct-observation model, let the two eye heights be h₁ and h₂, the signed slopes toward the top be m₁ and m₂, the horizontal distance be D and the object height be H. Then H=h₁+m₁D=h₂+m₂D, so D=(h₂−h₁)/(m₁−m₂). The height follows by substitution. These modern equations express the geometric logic, not a transcription of the Sanskrit procedure.
+
+## Intersection: determining unknown positions
+
+A single observed direction from a known station does not determine distance. A second direction from another known station can close a triangle, locating the object at their intersection. A third independently positioned station can check the result, or help estimate a position when measurements are imperfect.
+
+![Three surveying stations observing the same unknown point.](bhadra-002-figures/06-survey.svg)
+
+In a planar example, stations A and B are separated by 100 units. Observations make angles of 45° from A and 45° from B toward the interior of the triangle. The target lies 50 units perpendicular to the baseline, with distances of 50√2 units from each station.
+
+The nineteenth-century *Manual of Surveying for India* illustrates this method through intersecting directions. The example on printed page 99 in the supplied historical material is attributed to Simms, not specifically to Radhanath Sikdar. Actual long-distance mountain surveys also require station elevations, curvature and atmospheric refraction corrections.
+
+Sikdar's 1831 paper, *To Draw a Tangent to Two Circles*, presents a proportional construction of a common tangent. Its significance here is its use of the same elementary structure, not an assertion that he originated the general principle or borrowed it from a particular Sanskrit text.
+
+## Āryabhaṭa: the same geometry applied to eclipses
+
+The *Āryabhaṭīya* (499 CE), Golapāda 39–40, describes the length and width of Earth's shadow. In the idealized axial section, the Sun and Earth are circles whose external common tangents meet beyond Earth.
+
+![Solar and terrestrial discs and their shadow cone.](bhadra-002-figures/07-eclipse.svg)
+
+Let R be the solar radius, r the terrestrial radius, d their centre separation and s the distance from Earth's centre to the shadow tip. The two right triangles give
+
+$$\frac{R}{d+s}=\frac{r}{s},\qquad s=\frac{dr}{R-r}.$$
+
+The same external-tangent geometry applies to arbitrary circular scales. The ancient astronomical application predates Sikdar by more than thirteen centuries. This does not establish a direct line of transmission to his paper.
+
+## Sūrya Siddhānta: proportional circular geometry in planetary calculations
+
+The Sūrya Siddhānta represents an older astronomical tradition, although its surviving text contains later revisions. Chapter II describes planetary corrections through angular differences, jyā and koṭijyā projections, and circular proportions.
+
+Verses 34–38 specify varying epicycle circumferences; verse 39 scales both perpendicular projections by the corrected circumference divided by 360. Verses 40–42 use the resulting components to construct a variable hypotenuse (*cala-karṇa*) and derive an angular correction. Verses 43 onward combine successive corrections.
+
+For a reference circle of radius R and an epicycle of circumference p relative to 360, the geometric scaling is
+
+$$\frac{r}{R}=\frac{p}{360},\qquad \frac{j}{J}=\frac{k}{K}=\frac{r}{R}.$$
+
+![Proportional projections on two circular scales.](bhadra-002-figures/08-projection.svg)
+
+A modern illustrative representation of one displaced-circle operation is x=R+r cos θ, y=r sin θ, with resultant length √(x²+y²). This is not a full implementation of the historical correction algorithm. The central observation is that the text transfers measurements between circular scales using perpendicular triangular projections.
+
+## Venus and Earth: deriving a circular ratio from an observed direction
+
+The Sūrya Siddhānta specifies Venus's śīghra epicycle circumference as 260–262 relative to 360. The midpoint, used here as a convenient representative value, gives
+
+$$\frac{261}{360}=\frac{29}{40}=0.725.$$
+
+This proportion has a natural geometric interpretation. In an idealized model of concentric circular orbits, at greatest elongation the observer's line of sight from Earth touches Venus's orbit. The radius to the tangent point is perpendicular to the line of sight.
+
+![Venus at greatest elongation in an ideal circular model.](bhadra-002-figures/09-venus.svg)
+
+Thus the radius of Venus's orbit and the Sun–Earth distance are two sides of a right triangle. If the observed elongation is θ,
+
+$$\frac{r_V}{R_E}=\sin\theta.$$
+
+| Reference circumference | Circular ratio | Equivalent elongation |
+|---:|---:|---:|
+| 260 | 0.722222 | 46.24° |
+| 261 | 0.725000 | 46.47° |
+| 262 | 0.727778 | 46.70° |
+
+This is an inverse use of the radius–tangent–centre-line principle: rather than calculating the intersection from known radii, we infer an unknown radius from a known direction and reference length. No fractional exponent is necessary. The reconstruction demonstrates geometric feasibility; it does not prove the historical origin of the constants 260 and 262. The ancient geocentric computational model and the modern heliocentric interpretation must also be distinguished.
+
+## Venus and Earth: ratios of revolutions
+
+Chapter I of the Sūrya Siddhānta records 7,022,376 Venus revolutions and 4,320,000 solar annual revolutions over a Mahāyuga. Their ratio is 1.62555, close to 13/8=1.625. In an idealized eight-year cycle, Earth makes eight revolutions while Venus makes thirteen.
+
+The difference is five relative revolutions. The conjunction directions form a five-point arrangement, separated by 72° when sorted around the circle (successive events advance by 216° in this ideal model).
+
+![Five conjunction directions in the ideal 13:8 cycle.](bhadra-002-figures/10-conjunction.svg)
+
+The sum 13+8=21 is another mathematical combination, but it is not a count of physical conjunctions. Both 5 and 21 occur when perpendicular projections are multiplied:
+
+$$\cos(13t)\cos(8t)=\tfrac12[\cos(5t)+\cos(21t)].$$
+
+Our earlier experimental three-component model was $z(t)=A+B e^{i5t}+C e^{i21t}$. It is a proposed harmonic representation, not an established reconstruction of the Sanskrit planetary procedure. The original 9:3:1 static construction does not independently determine these frequencies. Demonstrating frequency 21 in the historical algorithm would require implementing the actual correction sequence and analysing its output.
+
+## Preservation of geometric knowledge
+
+The same mathematical structure appears in different contexts: shadow and reflection, surveying, eclipses and planetary corrections. Our Bhadra hypothesis is that fundamental constructions and invariant proportions were preserved through verses, commentaries, tables and practical teaching, then applied across disciplines.
+
+A ratio may survive in another numerical scale rather than as the same literal number. The representative Venus proportion 261:360, for instance, is equally 29:40. Searching earlier manuscripts for equivalent ratios and their geometric explanations is more informative than searching only for the numeral 261.
+
+The proposed connection between solar measurement units in the Bhāgavata Purāṇa and Āryabhaṭa's reference diameter of 20,000 is another research lead, not established provenance. Likewise, the relationship between Sikdar's education and specific Sanskrit manuscripts remains open.
+
+## Conclusion
+
+**Triangle establishes structure. Ratio transfers measurement. Direction determines position. Rotation connects linear and circular geometry.**
+
+The same simple geometric principles make it possible to compare circles of arbitrary scales, determine inaccessible positions, estimate mountain heights and construct astronomical measurements. The mathematical unity is demonstrable; the historical transmission of the underlying knowledge is an ongoing investigation.
+
+## Sources and further reading
+
+- Āryabhaṭa, *Āryabhaṭīya*, Gaṇitapāda 26, Golapāda 39–40; Walter Eugene Clark translation (1930), [digitized edition](https://energyenhancement.org/Holy-Books/www.holybooks.com/wp-content/uploads/The-Aryabhatiya-of-Aryabhata.pdf).
+- *Sūrya Siddhānta*, Chapters I and II; Ebenezer Burgess translation (1860), [digitized edition](https://upload.wikimedia.org/wikipedia/commons/2/2b/Translation_of_the_S%C3%BBrya-Siddh%C3%A2nta%2C_A_Text-Book_of_Hindu_Astronomy%3B_With_Notes%2C_and_an_Appendix_%28IA_jstor-592174%29.pdf); [searchable Chapter II](https://www.swaveda.com/texts/surya-siddhanta/2/).
+- Bhāskarācārya, *Siddhānta Śiromaṇi*, Golādhyāya XI.47–49, Wilkinson translation, [searchable text](https://pustakalaya-org.github.io/rare-texts/surya-siddhanta-wilkinson-text/part-ii-the-siddhanta-siromani-goladhyaya.html).
+- Radhanath Sikdar, “To Draw a Tangent to Two Circles,” *Gleanings in Science*, vol. III (1831), p. 326; [historical account, Dream 2047, July 2013](https://www.indiascienceandtechnology.gov.in/sites/all/themes/vigyan/pdf_file/newsletter_dreams_2047/2013/DreamJuly2013Eng.pdf).
+- R. Smyth and H. L. Thuillier, *A Manual of Surveying for India*, second edition (London, 1855), [digitized British Library copy](https://books.google.com/books?id=DmfvhaQ1MvkC).
+
+All diagrams are newly constructed geometric illustrations, not facsimiles of historical manuscripts. Historical editions and verse numbering should be checked against the original scans before a formal scholarly submission.

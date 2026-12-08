@@ -14,6 +14,8 @@ navbar:
             text: "001 - From Triangle to Circle"
       - href: about.qmd
         text: About
+      - href: bhadra-002.qmd
+        text: "002 - Proportionality and Transformation"
 
 format:
   html:
