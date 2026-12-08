@@ -62,3 +62,16 @@ An exploration of fundamental geometry, arithmetic expansion,
 square rotation and Āryabhaṭa's numerical model, inspired
 by the architectural geometry of the Masrur temples.
 
+
+### Publication 002
+
+**[From Triangle to Circle: Proportionality, Transformation and Intersection](bhadra-002.qmd)**
+
+Exploring the fundamental geometric principles of proportionality
+across scales, transformation between linear and circular geometry,
+and determination of unknown positions from known directions.
+
+From shadow measurements and mountain surveying to Āryabhaṭa,
+Sūrya Siddhānta and the Venus–Earth astronomical ratios.
+
+*Published: December 7, 2026*

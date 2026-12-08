@@ -4,7 +4,7 @@ project:
 website:
   title: "Bhadra - Geometry of Nature"
 
-navbar:
+  navbar:
     left:
       - href: index.qmd
         text: Home
@@ -12,10 +12,10 @@ navbar:
         menu:
           - href: triangle-to-circle.qmd
             text: "001 - From Triangle to Circle"
+          - href: bhadra-002.qmd
+            text: "002 - Proportionality and Transformation"
       - href: about.qmd
         text: About
-      - href: bhadra-002.qmd
-        text: "002 - Proportionality and Transformation"
 
 format:
   html:
@@ -24,6 +24,3 @@ format:
       - brand
     css: styles.css
     toc: true
-
-
-

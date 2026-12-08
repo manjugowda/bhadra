@@ -110,7 +110,15 @@ $$\frac{r}{R}=\frac{p}{360},\qquad \frac{j}{J}=\frac{k}{K}=\frac{r}{R}.$$
 
 ![Proportional projections on two circular scales.](bhadra-002-figures/08-projection.svg)
 
-A modern illustrative representation of one displaced-circle operation is x=R+r cos θ, y=r sin θ, with resultant length √(x²+y²). This is not a full implementation of the historical correction algorithm. The central observation is that the text transfers measurements between circular scales using perpendicular triangular projections.
+The geometric principle used here is the same principle previously demonstrated through shadow measurement. Two similar right triangles preserve the proportional relationship between their corresponding sides, irrespective of their absolute dimensions.
+
+In shadow measurement, the small and large triangles transfer a known height or distance to another scale. In circular geometry, the hypotenuses of the two triangles become the radii of the two circles. Their corresponding perpendicular sides retain the same ratio. The circles do not introduce a new mathematical principle; they express the proportionality already established by the triangles.
+
+The *Sūrya Siddhānta*, Chapter II, verses 38–42, applies this fundamental geometry to astronomical measurement. The circular proportions determine the corresponding *jyā* and *koṭijyā* projections. These measurements are then used to construct another right triangle, obtain its variable hypotenuse (*cala-karṇa*) and determine the angular correction.
+
+The application has changed from terrestrial measurement to planetary geometry, but the underlying geometric principle remains unchanged.
+
+**One geometric principle, many applications.**
 
 ## Venus and Earth: deriving a circular ratio from an observed direction
 
@@ -134,6 +142,66 @@ $$\frac{r_V}{R_E}=\sin\theta.$$
 
 This is an inverse use of the radius–tangent–centre-line principle: rather than calculating the intersection from known radii, we infer an unknown radius from a known direction and reference length. No fractional exponent is necessary. The reconstruction demonstrates geometric feasibility; it does not prove the historical origin of the constants 260 and 262. The ancient geocentric computational model and the modern heliocentric interpretation must also be distinguished.
 
+### Two approaches to determining planetary proportions
+
+The same relative dimensions of the Venus and Earth orbits can be investigated in two different ways: from an observed direction using elementary geometry, or from their orbital periods using Kepler's third law.
+
+#### Geometry-first approach — from observed direction to circular proportion
+
+The construction in the preceding diagram is the same radius–tangent–centre-line geometry we encountered in Āryabhaṭa's eclipse measurement. We reverse the measurement: instead of using known circular radii to find a tangent intersection, we use a known tangent direction and a reference distance to determine an unknown radius.
+
+For example, suppose the measured greatest elongation of Venus is 46.5°. In the idealized circular model, the corresponding right triangle gives
+
+$$\frac{r_V}{R_E}=\sin(46.5^\circ)\approx 0.725374.$$
+
+On the reference circular scale of 360, this is approximately 261.13. This illustrative angle is not a claimed historical observation. The representative circular proportion preserved in the *Sūrya Siddhānta* is
+
+$$\frac{261}{360}=\frac{29}{40}=0.725.$$
+
+A right triangle with a hypotenuse of 40 units and a perpendicular radius of 29 units expresses this relationship directly. The tangent segment has length $\sqrt{40^2-29^2}=\sqrt{759}$ units, and the angle at Earth is approximately 46.47°.
+
+No orbital period ratio or fractional exponent is necessary for this geometric measurement.
+
+#### Kepler's approach — from orbital periods to orbital dimensions
+
+In 1619, Johannes Kepler published his third law in *Harmonices Mundi*. The square of a planet's orbital period is proportional to the cube of the semi-major axis of its orbit (the radius in a circular model):
+
+$$T^2\propto a^3.$$
+
+Venus completes approximately thirteen revolutions while Earth completes eight. Its orbital period relative to Earth's is therefore approximately
+
+$$\frac{T_V}{T_E}=\frac{8}{13}.$$
+
+For two planets orbiting the Sun, using Kepler's third law,
+
+$$\left(\frac{T_V}{T_E}\right)^2=\left(\frac{a_V}{a_E}\right)^3.$$
+
+Taking the cube root gives
+
+$$\frac{a_V}{a_E}=\left(\frac{8}{13}\right)^{2/3}=\sqrt[3]{\frac{64}{169}}\approx 0.723488.$$
+
+On the same reference scale of 360, this is approximately 260.46.
+
+#### Comparing the two approaches
+
+| Property | Geometry-first approach | Kepler's approach |
+|---|---|---|
+| Starting measurement | Observed angular direction | Orbital periods |
+| Fundamental relationship | Right triangle, radius and tangent | Square of period and cube of semi-major axis |
+| Mathematical operation | Proportional triangular measurement | Power of 2/3 |
+| Illustrative input | Greatest elongation of 46.5° | Period ratio of 8:13 |
+| Relative orbital dimension | 0.725374 | 0.723488 |
+| Equivalent circular scale | 261.13 / 360 | 260.46 / 360 |
+| Historical representative proportion | 261 / 360 = 0.725 | Not a Keplerian parameter |
+
+The Kepler-derived value of 0.723488 lies within the *Sūrya Siddhānta*'s Venus Śīghra circular ratio range of 260/360 to 262/360. The representative value of 261/360 differs from it by about 0.21% relative to the Kepler-derived value. Both approaches give very similar relative dimensions, even though they begin with different measurements.
+
+**Kepler uses time to determine relative distance. The geometry-first method uses direction to determine relative distance.** Kepler's law describes orbital motion and applies to elliptical orbits through their semi-major axes; the simple tangent measurement assumes circular, coplanar orbits. It is not a replacement for Kepler's full orbital laws.
+
+Our purpose is not to suggest that the ancient astronomers used Kepler's law. The geometric construction instead demonstrates how their preserved circular proportions could be understood through the same elementary geometry already used for shadows, eclipses and terrestrial measurement. The precise historical derivation of the Venus parameters, and whether a prior text preserves the equivalent proportion in another numerical scale, remain open research questions.
+
+**The application changes, but the fundamental geometry remains unchanged.**
+
 ## Venus and Earth: ratios of revolutions
 
 Chapter I of the Sūrya Siddhānta records 7,022,376 Venus revolutions and 4,320,000 solar annual revolutions over a Mahāyuga. Their ratio is 1.62555, close to 13/8=1.625. In an idealized eight-year cycle, Earth makes eight revolutions while Venus makes thirteen.
@@ -142,7 +210,7 @@ The difference is five relative revolutions. The conjunction directions form a f
 
 ![Five conjunction directions in the ideal 13:8 cycle.](bhadra-002-figures/10-conjunction.svg)
 
-The sum 13+8=21 is another mathematical combination, but it is not a count of physical conjunctions. Both 5 and 21 occur when perpendicular projections are multiplied:
+The sum 13+8=21 is another mathematical combination, but it is not a count of physical conjunctions. Both 5 and 21 occur when the cosine projections of the two rotating directions are multiplied:
 
 $$\cos(13t)\cos(8t)=\tfrac12[\cos(5t)+\cos(21t)].$$
 
@@ -170,4 +238,10 @@ The same simple geometric principles make it possible to compare circles of arbi
 - Radhanath Sikdar, “To Draw a Tangent to Two Circles,” *Gleanings in Science*, vol. III (1831), p. 326; [historical account, Dream 2047, July 2013](https://www.indiascienceandtechnology.gov.in/sites/all/themes/vigyan/pdf_file/newsletter_dreams_2047/2013/DreamJuly2013Eng.pdf).
 - R. Smyth and H. L. Thuillier, *A Manual of Surveying for India*, second edition (London, 1855), [digitized British Library copy](https://books.google.com/books?id=DmfvhaQ1MvkC).
 
+- Johannes Kepler, *Harmonices Mundi* (1619), third law; [NASA Science, Orbits and Kepler’s Laws](https://science.nasa.gov/solar-system/orbits-and-keplers-laws/).
+
 All diagrams are newly constructed geometric illustrations, not facsimiles of historical manuscripts. Historical editions and verse numbering should be checked against the original scans before a formal scholarly submission.
+
+---
+
+[Return to the Bhadra vision page](index.qmd)
