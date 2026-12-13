@@ -1,5 +1,21 @@
 ---
 title: "About"
+subtitle: "The person and purpose behind Bhadra"
+toc: false
 ---
 
-About this site
+## About Me
+
+I am **Manjunath Gowda**, an engineering leader working in cloud computing and systems software, with a longstanding interest in mathematics, science, and the history of Indian knowledge traditions.
+
+Through **Bhadra — Geometry of Nature**, I explore mathematical ideas found in Vedic and other classical Indian texts, including the Śulba Sūtras, Jain mathematics, Āryabhaṭa, and the Bakhshālī manuscript. I am especially interested in understanding *how* earlier scholars arrived at their results: through geometry, measurement, proportionality, repeated operations, and computational methods.
+
+My approach is **geometry first, equations follow**. I aim to reconstruct methods clearly, test them through examples, and distinguish what the historical texts document from our modern interpretations and open questions.
+
+## An Invitation to Explore
+
+If you are interested in **Vedic mathematics, ancient Indian science and mathematics, or understanding the ideas behind these methods**, I would be happy to hear from you. I welcome questions, independent investigations, corrections, and opportunities to learn together.
+
+**Email:** [manjugowda@gmail.com](mailto:manjugowda@gmail.com)
+
+*Observe nature. Discover geometry. Understand the mathematics.*
