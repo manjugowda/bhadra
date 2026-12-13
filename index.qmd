@@ -75,3 +75,18 @@ From shadow measurements and mountain surveying to Āryabhaṭa,
 Sūrya Siddhānta and the Venus–Earth astronomical ratios.
 
 *Published: December 7, 2026*
+
+### Publication 003
+
+**[Rotational Square Geometry and the Toeplitz Conjecture](bhadra-rotational-square-toeplitz.qmd)**
+
+*How two points give us a square, and how the opposite side brings us back.*
+
+Beginning with the triangle as a fundamental geometric form and the square as a measuring instrument, this investigation explores how two points, rotation and reversibility can be used to construct inscribed squares on closed boundaries.
+
+Through interactive geometric models, we independently recover seven inscribed squares on an irregular five-sided outline, investigate simultaneous intersection, and examine the relationship between rotational geometry and the Toeplitz conjecture.
+
+**The rotational construction is universal. It recovers every inscribed square that a boundary contains. The Toeplitz conjecture is the assertion that this collection can never be empty.**
+
+*December 12, 2026*
+

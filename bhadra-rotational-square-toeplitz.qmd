@@ -1,0 +1,1459 @@
+---
+title: "Rotational Square Geometry and the Toeplitz Conjecture"
+subtitle: "How two points give us a square, and how the opposite side brings us back"
+author: "Manjunath Gowda"
+date: 2026-12-12
+date-format: "D MMMM YYYY"
+lang: en
+description: "A Bhadra investigation of two-point measurement, quarter-turns and reversibility. Two independent constructions find the same seven squares on a five-sided outline."
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    number-sections: false
+    code-copy: true
+---
+
+```{=html}
+<style>
+.bh-kicker,.bh-kicker p{margin:1.55rem 0 1.1rem;color:var(--bs-secondary-color,#50656e);font:600 .78rem/1.4 system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase}
+.bh-plate,#bhadra-two-points,.bh-method{--bh-blue:#2b6895;--bh-green:#19705b;--bh-gold:#ab5917;--bh-ink:var(--bs-body-color,#213540);--bh-paper:var(--bs-body-bg,#fffefb);--bh-fine:var(--bs-border-color,#cfdbdd);--bh-muted:var(--bs-secondary-color,#50656e);color:var(--bh-ink);font:normal .94rem/1.45 system-ui,sans-serif}
+.bh-plate{margin:1.55rem 0;break-inside:avoid}
+.bh-plates{display:grid;gap:1.05rem .9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));align-items:end}
+.bh-plate svg{display:block;width:100%;max-width:380px;margin:0 auto;height:auto;overflow:visible}
+.bh-plate .bh-tile {text-align:center}
+.bh-plate .bh-label{font-size:.88rem;font-weight:600;display:block;margin-top:.2rem;line-height:1.38}
+.bh-plate .bh-label small{font-weight:400;display:block;color:var(--bh-muted);font-size:.83rem}
+.bh-plate figcaption{color:var(--bh-muted);font-size:.86rem;line-height:1.56;border-top:1px solid var(--bh-fine);padding-top:.75rem;margin:.95rem 0 .2rem}
+.bh-plate .bh-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))}
+.bh-plate .bh-gallery{grid-template-columns:repeat(auto-fit,minmax(min(100%,164px),1fr));justify-content:center}
+.bh-plate .bh-gallery .bh-tile{text-align:left;border-top:1px solid var(--bh-fine);padding-top:.4rem}
+.bh-plate .bh-gallery .bh-label{font-variant-numeric:tabular-nums;font-size:.85rem}
+.bh-plate .bh-gallery small{font-variant-numeric:tabular-nums;display:inline}
+.bh-plate text{font:600 12px system-ui,sans-serif;fill:var(--bh-ink);paint-order:stroke;stroke:var(--bh-paper);stroke-width:3px;stroke-linejoin:round}
+#bhadra-two-points {--font-size-base:16px;--viz-series-1:var(--bh-blue);--viz-series-2:var(--bh-gold);--background:var(--bh-paper);--foreground:var(--bh-ink);border:1px solid var(--bh-fine);padding:clamp(.75rem,2.4vw,1.35rem);border-radius:.65rem;margin:1.2rem 0;break-inside:avoid}
+#bhadra-two-points .viz-row{display:flex;gap:.36rem;flex-wrap:wrap;align-items:center}
+#bhadra-two-points .btn{background:var(--bh-paper);color:var(--bh-ink);border:1px solid var(--bh-fine);border-radius:.38rem;padding:.48em .77em;font:500 .88rem/1.45 system-ui,sans-serif;display:inline-block;cursor:pointer;min-width:2.25rem;min-height:2.3rem}
+#bhadra-two-points .btn:hover{border-color:var(--bh-green)}
+#bhadra-two-points .btn[aria-pressed="true"],#bhadra-two-points .btn-primary{background:var(--bh-green);color:var(--bh-paper);border-color:var(--bh-green)}
+#bhadra-two-points input[type=range]{width:100%;accent-color:var(--bh-green);appearance:auto;cursor:pointer;height:1.5rem;padding:0;margin:0;background:transparent}
+#bhadra-two-points .tabular-nums{font-variant-numeric:tabular-nums}
+#bhadra-two-points .between{font-size:.92rem}
+#bhadra-two-points #pair-switch{justify-self:start;align-self:center}
+#bhadra-two-points .pair-legend{margin:.05rem 0 .28rem;color:var(--bh-muted);font-size:.82rem;line-height:1.45}
+#bhadra-two-points .pair-legend span{font-weight:650}
+.bh-method{border-top:1px solid var(--bh-fine);border-bottom:1px solid var(--bh-fine);padding:.9rem 0;margin:1.5rem 0}
+.bh-method summary{color:var(--bh-green);font-weight:600;cursor:pointer}
+.bh-method pre{overflow-wrap:anywhere;white-space:pre-wrap;padding:1rem;font-size:.82rem;line-height:1.45;background:color-mix(in srgb,var(--bh-ink) 5%,var(--bh-paper))}
+.bh-method a{color:var(--bh-green)}
+@media(max-width:690px){.bh-plate .bh-steps{grid-template-columns:1fr}.bh-plate .bh-steps svg{max-width:320px}}
+@media(max-width:410px){#bhadra-two-points .btn{min-height:2.5rem}.bh-plate .bh-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-color-scheme:dark){.bh-plate,#bhadra-two-points,.bh-method{--bh-blue:#7fb8e5;--bh-green:#8cd7b6;--bh-gold:#ffc280}}
+[data-bs-theme="light"] .bh-plate,[data-bs-theme="light"] #bhadra-two-points,[data-bs-theme="light"] .bh-method{--bh-blue:#2b6895;--bh-green:#19705b;--bh-gold:#ab5917}
+[data-bs-theme="dark"] .bh-plate,[data-bs-theme="dark"] #bhadra-two-points,[data-bs-theme="dark"] .bh-method{--bh-blue:#7fb8e5;--bh-green:#8cd7b6;--bh-gold:#ffc280}
+@media print{.bh-plate,#bhadra-two-points,.bh-method{--bh-blue:#2b6895;--bh-green:#19705b;--bh-gold:#ab5917;color:#213540}.bh-plate .bh-steps{grid-template-columns:repeat(3,minmax(0,1fr))}#bhadra-two-points button,#bhadra-two-points input,#bhadra-two-points .pair-legend,#bhadra-two-points [data-area]{display:none!important}#bhadra-two-points{padding:0;border:0}.bh-method{display:none}}
+</style>
+<style>
+.br-card, .br-exact{--r-bg:var(--bs-body-bg,#fffefb);--r-ink:var(--bs-body-color,#213540);--r-muted:var(--bs-secondary-color,#50656e);--r-line:var(--bs-border-color,#cadad8);--r-blue:#2b6895;--r-green:#176c59;--r-gold:#a65415;font:normal .94rem/1.5 system-ui,sans-serif;color:var(--r-ink);margin:1.6rem 0}
+.br-card{border:1px solid var(--r-line);border-radius:.7rem;padding:clamp(.7rem,2.4vw,1.25rem);break-inside:avoid}
+.br-card svg{display:block;width:100%;height:auto;overflow:visible;margin:.25rem auto .6rem}
+.br-card text{fill:var(--r-ink);font:650 16px system-ui,sans-serif;text-anchor:middle;dominant-baseline:central;paint-order:stroke;stroke:var(--r-bg);stroke-linejoin:round;stroke-width:4px}
+.br-card .br-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.br-card .br-btns{display:flex;flex-wrap:wrap;gap:.38rem}
+.br-card button{cursor:pointer;color:var(--r-ink);background:var(--r-bg);border:1px solid var(--r-line);border-radius:.42rem;font:550 .88rem/1.4 system-ui,sans-serif;padding:.45em .8em;min-width:2.2rem;min-height:2.2rem}
+.br-card button:hover{border-color:var(--r-green)}
+.br-card button[aria-pressed=true],.br-card button.br-primary{color:var(--r-bg);background:var(--r-green);border-color:var(--r-green)}
+.br-card input[type=range]{width:100%;margin:.35rem 0 .55rem;appearance:auto;cursor:pointer;accent-color:var(--r-green);height:1.55rem;background:transparent}
+.br-card .br-instr,.br-card figcaption{font-size:.85rem;color:var(--r-muted);line-height:1.5}
+.br-card figcaption{border-top:1px solid var(--r-line);padding-top:.75rem;margin-top:1rem}
+.br-card [role=status],.br-card output{color:var(--r-green);font-weight:600;font-variant-numeric:tabular-nums}
+.br-card .br-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:1rem;text-align:center}
+.br-card .br-grid svg{max-width:240px}
+.br-card .br-three svg text{font-size:13px}
+.br-card .br-key{display:flex;flex-wrap:wrap;gap:.5rem 1.25rem;font:550 .87rem/1.4 system-ui,sans-serif;margin-top:.75rem}
+.br-exact{border-block:1px solid var(--r-line);padding:.9rem 0}
+.br-exact summary{font-weight:600;cursor:pointer;color:var(--r-green)}
+.br-exact pre{word-wrap:break-word;white-space:pre-wrap;font-size:.8rem;background:color-mix(in srgb,var(--r-ink) 5%,var(--r-bg));padding:1rem}
+@media(prefers-color-scheme:dark){.br-card,.br-exact{--r-blue:#83bfe7;--r-green:#91e1c8;--r-gold:#ffc68a}}
+[data-bs-theme=dark] .br-card,[data-bs-theme=dark] .br-exact{--r-blue:#83bfe7;--r-green:#91e1c8;--r-gold:#ffc68a}
+[data-bs-theme=light] .br-card,[data-bs-theme=light] .br-exact{--r-blue:#2b6895;--r-green:#176c59;--r-gold:#a65415}
+@media print{.br-card .br-act{display:none}.br-card .br-grid{grid-template-columns:repeat(3,1fr)}.br-card,.br-exact{--r-blue:#2b6895;--r-green:#176c59;--r-gold:#a65415}}
+</style>
+<style>
+.bh-plate,.br-card,#bhadra-two-points,.bh-method,.br-exact{box-sizing:border-box;max-width:100%}
+.br-card svg,.bh-plate svg,#bhadra-two-points svg{max-inline-size:100%}
+.bh-method,.br-exact{overflow-wrap:anywhere}
+.br-exact pre,.bh-method pre{max-width:100%;overflow:auto;max-height:34rem;tab-size:4}
+.br-exact pre code,.bh-method pre code{background:transparent;white-space:pre;color:inherit;font-size:inherit;padding:0}
+.bh-method summary,.br-exact summary{padding:.15rem 0}
+.bh-method[open] summary,.br-exact[open] summary{margin-bottom:.75rem}
+.br-card .br-btns{min-width:0}
+.bh-plate .bh-plates{align-items:start}
+.bh-plate .bh-label,.br-card figcaption{line-height:1.48}
+.bh-plate button:focus-visible,.br-card button:focus-visible,#bhadra-two-points button:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+#bh-opposite-sides svg{max-width:340px}
+#bh-opposite-sides .bh-label{margin-top:.5rem}
+.bh-close{font-size:1.07em;font-weight:500;line-height:1.56;padding:1.05rem 1.15rem 1.05rem 1.25rem;border-inline-start:.25rem solid #2c836c;background:rgba(47,135,113,.075);margin:1.55rem 0 2rem;break-inside:avoid}
+.bh-close p{margin:0}
+.bh-notes,.bh-notes li{font-size:.93rem;line-height:1.58}
+@media (max-width:480px){.br-card .br-btns{gap:.3rem}.br-card .br-btns button{min-width:1.9rem;padding-inline:.56rem}.br-card .br-row>strong{width:100%}.bh-close{padding:.85rem .85rem .85rem 1rem}}
+@media print{.br-exact:not([open]){display:none}.bh-method[open],.br-exact[open]{display:block}.bh-method pre,.br-exact pre{max-height:none}.bh-plate .bh-gallery{grid-template-columns:repeat(3,1fr)}}
+</style>
+```
+
+::: {.bh-kicker}
+Bhadra · Geometry of Nature
+:::
+
+In our earlier investigation of π, we turned a square around a fixed center to measure a circle. Here we begin with a carved outline of any shape and size. We mark two points on its edge and let the distance between them become our unit of measurement.
+
+Two quarter-turns give us a square. **When do the other two corners land on the same outline?**
+
+Follow the upper right corner C in the three drawings below. At each step A moves one unit to the right along the base. B stays directly above A on the outline. The distance AB changes, so the measuring square changes size as it moves.
+
+```{=html}
+<figure class="bh-plate"><div class="bh-plates bh-steps"><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 133" role="img" aria-label="A at 5. C is inside. Side length 2."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="79.00,104.00 79.00,78.00 105.00,78.00 105.00,104.00" fill="var(--bh-blue)" fill-opacity=".12" stroke="var(--bh-blue)" stroke-width="2" stroke-linejoin="round" /><circle cx="79.00" cy="104.00" r="4" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="73.00" y="117.00" text-anchor="middle" dominant-baseline="central">A</text><circle cx="79.00" cy="78.00" r="4" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="74.00" y="65.00" text-anchor="middle" dominant-baseline="central">B</text><circle cx="105.00" cy="78.00" r="4" fill="var(--bh-paper)" stroke="var(--bh-gold)" stroke-width="1.6"/><text x="113.00" y="66.00" text-anchor="middle" dominant-baseline="central">C</text><circle cx="105.00" cy="104.00" r="4" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="111.00" y="117.00" text-anchor="middle" dominant-baseline="central">D</text></svg><span class="bh-label">A at 5 · side 2<small>C is inside</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 133" role="img" aria-label="A at 6. C meets the edge. Side length 4."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="92.00,104.00 92.00,52.00 144.00,52.00 144.00,104.00" fill="var(--bh-green)" fill-opacity=".12" stroke="var(--bh-green)" stroke-width="2" stroke-linejoin="round" /><circle cx="92.00" cy="104.00" r="4" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="86.00" y="117.00" text-anchor="middle" dominant-baseline="central">A</text><circle cx="92.00" cy="52.00" r="4" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="87.00" y="39.00" text-anchor="middle" dominant-baseline="central">B</text><circle cx="144.00" cy="52.00" r="4" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="152.00" y="40.00" text-anchor="middle" dominant-baseline="central">C</text><circle cx="144.00" cy="104.00" r="4" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="150.00" y="117.00" text-anchor="middle" dominant-baseline="central">D</text></svg><span class="bh-label">A at 6 · side 4<small>C meets the edge</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 133" role="img" aria-label="A at 7. C is outside. Side length 6."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="105.00,104.00 105.00,26.00 183.00,26.00 183.00,104.00" fill="var(--bh-blue)" fill-opacity=".12" stroke="var(--bh-blue)" stroke-width="2" stroke-linejoin="round" /><circle cx="105.00" cy="104.00" r="4" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="99.00" y="117.00" text-anchor="middle" dominant-baseline="central">A</text><circle cx="105.00" cy="26.00" r="4" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="100.00" y="13.00" text-anchor="middle" dominant-baseline="central">B</text><circle cx="183.00" cy="26.00" r="4" fill="var(--bh-paper)" stroke="var(--bh-gold)" stroke-width="1.6"/><text x="191.00" y="14.00" text-anchor="middle" dominant-baseline="central">C</text><circle cx="183.00" cy="104.00" r="4" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="189.00" y="117.00" text-anchor="middle" dominant-baseline="central">D</text></svg><span class="bh-label">A at 7 · side 6<small>C is outside</small></span></div></div><figcaption>Figure 1. The same two turns give three different outcomes. A, B and D stay on the edge. The open circle marks a corner that misses it.</figcaption></figure>
+```
+
+At the fifth unit, C lies inside the carving. At the sixth, it touches the edge. At the seventh, it lies outside. In the middle drawing all four corners touch, and each side measures four units.
+
+In 1911 Otto Toeplitz asked whether **every simple closed curve in the plane contains the four vertices of at least one square of positive size**. Such a curve, called a *Jordan curve*, is a continuous loop that never crosses or touches itself except where it closes. Only the four corners of the square must lie on the curve. A side may span a hollow and pass outside the enclosed region.
+
+We will construct a square from one side, then [begin again from its opposite side](#reversibility). On this five-sided outline the two methods recover the same seven squares.
+
+## The square as a measuring tool
+
+A right triangle supplies two perpendicular directions. Turn a copy of it through half a revolution about the midpoint of its longest side. The two triangles together make a rectangle. When the perpendicular legs are equal, they make a square.
+
+Hold a rectangular frame against a carving with the two ends of its shorter side, A and B, on the edge. The long sides of the frame may extend far beyond the carving. Measure off one length AB along each of them. The two marks complete a square.
+
+We can transfer that length using rotation alone.
+
+1. At A, turn AB clockwise through 90°. The moving end B lands at D.
+2. At B, turn BA counterclockwise through 90°. The moving end A lands at C.
+3. Join C to D. Each new side has the length AB.
+
+The four corners now run clockwise in the order A, B, C, D. **Swapping A and B** and repeating the same rule builds the other square on AB. This is why the order of the two points matters.
+
+### Reading the first three positions
+
+We can reproduce the carving with five marks. From left to right, join (0, 0), (2, 4), (5, 2), (7, 6) and (16, 0) with straight segments. Return along the base to the starting point.
+
+At A = (5, 0) and B = (5, 2), the square to the right puts C at (7, 2). The outline rises to height 6 there. The square to the left places its other upper corner at (3, 2), where the outline reaches 3⅓. Both positions fall inside.
+
+Move A one unit to the right. Now A = (6, 0) and B = (6, 4). The same two turns give C = (10, 4) and D = (10, 0). All four corners touch.
+
+## The measuring circle
+
+Bisect AB at M. Draw a perpendicular through M and carry half the length of AB along it toward the square. Mark the endpoint O. The two small right triangles at M show that OA and OB are equal and meet at a right angle. The circle centered at O through A therefore passes through all four corners.
+
+In our successful position, M = (6, 2) and O = (8, 2). We found O from the measuring side AB alone. The carving itself need have no center of symmetry.
+
+Starting at A and counting clockwise from zero, a quarter-turn takes us to B. Another quarter-turn takes us to C, then another to D.
+
+| Equal divisions | A | B | C | D | Distinct squares |
+|---:|---:|---:|---:|---:|---:|
+| 16 | 0 | 4 | 8 | 12 | 4 |
+| 64 | 0 | 16 | 32 | 48 | 16 |
+| 256 | 0 | 64 | 128 | 192 | 64 |
+| 1,024 | 0 | 256 | 512 | 768 | 256 |
+
+On the 256-division circle each step is 1.40625°. On the 1,024-division circle each step is 0.3515625°. At either resolution the half-turn carries A to C and B to D exactly.
+
+Shift all four marks forward one position at a time. With 256 divisions, after 64 shifts we recover the first square with its corners relabeled. This gives 64 distinct squares on the measuring circle. To count one as inscribed in the carving, its four marks must also lie on the carved outline.
+
+### Try the two rotations
+
+Choose **Trace** to follow the half-turn about O. Choose **Pivots A and B** and trace the two quarter-turns about the endpoints. Change the number of divisions and compare where the marks land.
+
+```{=html}
+<div id="bhadra-two-points">
+  <style>
+
+    #bhadra-two-points {display:grid;grid-template-columns:minmax(0,1fr);gap:calc(var(--font-size-base)*.7)}
+    #bhadra-two-points [hidden] {display:none!important}
+    #bhadra-two-points .geometry {display:block;width:100%}
+    #bhadra-two-points .geometry text {font-size:12px;fill:var(--foreground);font-weight:500;text-anchor:middle;dominant-baseline:central;stroke:var(--background);stroke-width:4px;stroke-linejoin:round;paint-order:stroke}
+    #bhadra-two-points .between {display:flex;align-items:center;justify-content:space-between;gap:calc(var(--font-size-base)*.45);flex-wrap:wrap}
+    #bhadra-two-points .readout {font-weight:500}
+    #bhadra-two-points .field {min-width:0;display:grid;gap:calc(var(--font-size-base)*.25)}
+    #bhadra-two-points .twopair {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:var(--font-size-base)}
+    #bhadra-two-points .rotation {display:grid;gap:calc(var(--font-size-base)*.5)}
+    #bhadra-two-points .spinrow {display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--font-size-base)}
+  </style>
+  <div class="viz-row" role="group" aria-label="Construction">
+    <button type="button" class="btn" data-mode="rotate" aria-pressed="true">Rotation</button>
+    <button type="button" class="btn" data-mode="slide" aria-pressed="false">Slide the pair</button>
+    <button type="button" class="btn" data-mode="free" aria-pressed="false">Any pair</button>
+    <button type="button" class="btn" data-mode="seven" aria-pressed="false">7 squares</button>
+  </div>
+  <svg class="geometry" role="img" aria-label="A square made by turning AB through a right angle at each endpoint."></svg>
+  <div class="pair-legend"><span style="color:var(--bh-blue)">A and B</span> are the chosen points. <span style="color:var(--bh-gold)">C and D</span> are the constructed corners. An open marker indicates a miss.</div>
+  <div class="between">
+    <span class="readout" aria-live="polite"></span>
+    <span class="side tabular-nums"></span>
+  </div>
+  <div class="rotation" data-area="rotate">
+    <div class="between">
+      <div class="viz-row" role="group" aria-label="Rotation center">
+        <button type="button" class="btn" data-pivots="1" aria-pressed="true">Center O</button>
+        <button type="button" class="btn" data-pivots="2" aria-pressed="false">Pivots A and B</button>
+      </div>
+      <div class="viz-row" role="group" aria-label="Positions in one full turn">
+        <button type="button" class="btn" data-count="256" aria-pressed="true">256</button>
+        <button type="button" class="btn" data-count="1024" aria-pressed="false">1,024</button>
+      </div>
+    </div>
+    <div class="spinrow">
+      <div class="field">
+        <label for="pair-step" class="between tabular-nums"><span class="numberstep"></span><span class="degrees"></span></label>
+        <input type="range" class="form-range" id="pair-step" min="0" max="256" step="1" value="128">
+      </div>
+      <button class="btn btn-primary" type="button" id="pair-trace">Trace</button>
+    </div>
+  </div>
+  <div class="field" data-area="slide" hidden>
+    <label for="pair-slide" class="between"><span>Position of A on the base</span><span class="tabular-nums" id="pair-x"></span></label>
+    <input type="range" class="form-range" id="pair-slide" min="5" max="7" step="0.01" value="5">
+  </div>
+  <div data-area="free" hidden class="twopair">
+    <div class="field">
+      <label for="pair-a" class="between"><span>A along the boundary</span><span class="tabular-nums" id="pair-av"></span></label>
+      <input class="form-range" type="range" id="pair-a" min="0" max="100" step="0.1" value="21">
+    </div>
+    <div class="field">
+      <label for="pair-b" class="between"><span>B along the boundary</span><span class="tabular-nums" id="pair-bv"></span></label>
+      <input class="form-range" type="range" id="pair-b" min="0" max="100" step="0.1" value="75">
+    </div>
+    <button type="button" id="pair-switch" class="btn">Swap A and B</button>
+  </div>
+  <div data-area="seven" class="viz-row" role="group" aria-label="Choose an inscribed square" hidden>
+    <button type="button" class="btn" data-idx="0" aria-pressed="true">1</button>
+    <button type="button" class="btn" data-idx="1" aria-pressed="false">2</button>
+    <button type="button" class="btn" data-idx="2" aria-pressed="false">3</button>
+    <button type="button" class="btn" data-idx="3" aria-pressed="false">4</button>
+    <button type="button" class="btn" data-idx="4" aria-pressed="false">5</button>
+    <button type="button" class="btn" data-idx="5" aria-pressed="false">6</button>
+    <button type="button" class="btn" data-idx="6" aria-pressed="false">7</button>
+  </div>
+  <noscript>Enable JavaScript for the rotation controls. Figures 1 and 3 show the constructions without animation.</noscript>
+  <script>
+  (function(){
+    const root=document.getElementById('bhadra-two-points');
+    const el=q=>root.querySelector(q),all=q=>Array.from(root.querySelectorAll(q));
+    const slider=el('#pair-slide'),a=el('#pair-a'),b=el('#pair-b'),svg=el('.geometry');
+    const poly=[[0,0],[16,0],[7,6],[5,2],[2,4]];
+    const solutions=[
+      [[6,0],[6,4]],[[2,0],[2,4]],[[4/3,0],[4/3,8/3]],
+      [[60/7,0],[36/7,16/7]],[[92/11,0],[52/11,24/11]],
+      [[64/21,0],[16/21,32/21]],[[40/13,0],[8/13,16/13]]
+    ];
+    const distance=(p,q)=>Math.hypot(p[0]-q[0],p[1]-q[1]);
+    const lens=poly.map((p,i)=>distance(p,poly[(i+1)%5]));
+    const perimeter=lens.reduce((p,q)=>p+q);
+    const add=(p,d,k=1)=>[p[0]+d[0]*k,p[1]+d[1]*k];
+    const top=x=>x<2?2*x:x<5?(16-2*x)/3:x<7?2*x-8:(32-2*x)/3;
+    const eps=1e-7;
+    function location(p){
+      const [x,y]=p;
+      if(x < -eps||x>16+eps||y < -eps||y>top(x)+eps)return 'outside';
+      return Math.abs(y)<eps||Math.abs(y-top(x))<eps?'on edge':'inside';
+    }
+    function pointAt(f){
+      let rest=perimeter*Number(f)/100;
+      for(let i=0;i<5;i++){
+        if(rest<=lens[i])return add(poly[i],add(poly[(i+1)%5],poly[i],-1),rest/lens[i]);
+        rest-=lens[i];
+      }
+      return [0,0];
+    }
+    let chosen=solutions[0];
+    let mode='rotate',number=0,count=256,pivots=1,motion=0;
+    const step=el('#pair-step');
+    const endpoint=()=>count/(pivots===1?2:4);
+    const ink='var(--foreground)',blue='var(--viz-series-1)',orange='var(--viz-series-2)',bg='var(--background)';
+    function draw(){
+      const w=Math.max(0,Math.floor(svg.getBoundingClientRect().width));
+      if(!w)return;
+      const x=Number(slider.value);
+      const rotating=mode==='rotate',twin=rotating&&pivots===2;
+      if(!rotating)chosen=mode==='slide'?[[x,0],[x,top(x)]]:mode==='free'?[pointAt(a.value),pointAt(b.value)]:solutions[number];
+      const [A,B]=chosen;
+      const along=add(B,A,-1),across=[along[1],-along[0]];
+      const D=add(A,across),C=add(B,across);
+      const pts=[A,B,C,D],L=distance(A,B),valid=L>eps;
+      const atC=location(C),atD=location(D),fit=valid&&atC==='on edge'&&atD==='on edge';
+      const center=add(A,add(along,across),.5);
+      const radius=L/Math.SQRT2;
+      const extent=poly.concat(pts);
+      if(twin)for(const pivot of [A,B])extent.push(add(pivot,[-L,-L]),add(pivot,[L,L]));
+      else if(valid)extent.push(add(center,[-radius,-radius]),add(center,[radius,radius]));
+      const xs=extent.map(p=>p[0]),ys=extent.map(p=>p[1]);
+      let left=Math.min(...xs),bottom=Math.min(...ys),right=Math.max(...xs),up=Math.max(...ys);
+      if (mode==='slide'){bottom=3-3*Math.SQRT2;up=3+3*Math.SQRT2}
+      const h=Math.round(Math.min(twin?405:355,Math.max(twin?265:204,w*(twin ? .72 : mode==='free' ? .58 : .44)+25)));
+      const scale=Math.min((w-(rotating&&!twin?104:54))/(right-left),(h-56)/(up-bottom));
+      const map=([x,y])=>[w/2+(x-(left+right)/2)*scale,h/2-(y-(bottom+up)/2)*scale];
+      const polygon=(ps,attrs)=>'<polygon points="'+ps.map(map).join(' ')+'" '+attrs+'/>';
+      function segment(p,q,c,width,attr=''){
+        const [x1,y1]=map(p),[x2,y2]=map(q);
+        return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+width+'" '+attr+'/>';
+      }
+      function label(p,t){
+        const [x,y]=map(p);
+        return '<text x="'+x+'" y="'+y+'">'+t+'</text>';
+      }
+      function dot(p,c,solid){
+        const [x,y]=map(p);
+        return '<circle cx="'+x+'" cy="'+y+'" r="5.8" fill="'+bg+'"/><circle cx="'+x+'" cy="'+y+'" r="3.8" fill="'+(solid?c:bg)+'" stroke="'+c+'" stroke-width="1.9"/>';
+      }
+      svg.setAttribute('height',h);svg.setAttribute('viewBox','0 0 '+w+' '+h);
+      function spin(p,o,phi){
+        const [dx,dy]=add(p,o,-1),co=Math.cos(phi),si=Math.sin(phi);
+        return add(o,[dx*co-dy*si,dx*si+dy*co]);
+      }
+      function ring(o,start,sign){
+        const [cx,cy]=map(o),R=distance(o,start)*scale;
+        if(R<5)return '';
+        let out='<circle cx="'+cx+'" cy="'+cy+'" r="'+R+'" fill="none" stroke="'+blue+'" stroke-opacity=".44" stroke-width="1.2"/>';
+        if(!rotating)return out;
+        let d='',m='';
+        for(let i=0;i<count;i++){
+          const q=spin(start,o,sign*i*2*Math.PI/count);
+          const k=add(q,o,-1);
+          const end=add(o,k,1+(i%(count/16)===0?6:i%(count/64)===0?3.6:2.1)/R);
+          const cmd='M'+map(q).map(n=>n.toFixed(2)).join(' ')+'L'+map(end).map(n=>n.toFixed(2)).join(' ');
+          if(i%(count/16)===0)m+=cmd;else d+=cmd;
+        }
+        return out+'<path d="'+d+'" stroke="'+blue+'" stroke-opacity=".65" stroke-width="'+Math.min(.85,3.6*R/count)+'"/><path d="'+m+'" stroke="'+blue+'" stroke-width="1.4"/>';
+      }
+      let g=polygon(poly,'fill="'+ink+'" fill-opacity=".055" stroke="'+ink+'" stroke-width="1.9" stroke-linejoin="round"');
+      if(valid)g+=twin?ring(A,B,-1)+ring(B,A,1):ring(center,A,-1);
+      if(mode==='slide')g+=segment([7,2],[13,6],orange,1.8,'stroke-dasharray="4 4"');
+      if(valid){
+        g+=polygon(pts,'stroke="'+blue+'" stroke-width="2.2" fill="'+blue+'" fill-opacity="'+(fit ? .13 : .07)+'" stroke-linejoin="round"');
+        g+=segment(A,B,blue,3.6);
+        if(L*scale>30){
+          for(const [p,sign] of [[A,1],[B,-1]]){
+            const m=Math.min(10/scale/L,.2);
+            const p1=add(p,along,sign*m),p2=add(p,across,m),p3=add(p1,across,m);
+            g+=segment(p1,p3,ink,1.25)+segment(p2,p3,ink,1.25);
+          }
+        }
+      }
+      const phi=Number(step.value)*2*Math.PI/count;
+      if(rotating&&valid&&L*scale>=15){
+        const orbit=(from,o,sign)=>{
+          const current=spin(from,o,sign*phi);
+          let arc='M'+map(from).join(' ');
+          const n=Math.ceil(120*phi/(2*Math.PI));
+          for(let i=1;i<=n;i++)arc+='L'+map(spin(from,o,sign*phi*i/n)).join(' ');
+          return '<path d="'+arc+'" fill="none" stroke="'+orange+'" stroke-width="2.3"/>'+segment(o,current,ink,1.4)+dot(current,orange,true);
+        };
+        if(twin)g+=orbit(B,A,-1)+orbit(A,B,1);
+        else{
+          g+=segment(A,center,ink,1.1,'stroke-dasharray="3 3"')+segment(B,center,ink,1.1,'stroke-dasharray="3 3"');
+          g+=orbit(A,center,-1)+orbit(B,center,-1);
+          g+=dot(center,ink,true)+label(add(center,[0,1],14/scale),'O');
+        }
+      }
+      if(!valid||L*scale<10)g+=dot(A,blue,true);
+      else pts.forEach((p,i)=>{
+        g+=dot(p,i<2?blue:orange,i<2||location(p)==='on edge');
+        if(L*scale>=17){
+          const idx=rotating&&!twin&&L*scale>=62;
+          const dir=add(p,center,-1),norm=distance(p,center);
+          const offset=idx?[32*dir[0]/norm,21*dir[1]/norm]:[0,0];
+          const where=idx?add(p,offset,1/scale):add(p,add(p,center,-1),17/scale/distance(p,center));
+          g+=label(where,'ABCD'[i]+(idx?' · '+(count*i/4):''));
+        }
+      });
+      svg.innerHTML=g;
+      const status=!valid?'A and B coincide':fit?'All four corners on the boundary':'C '+atC+' · D '+atD;
+      el('.readout').textContent=status;
+      el('.numberstep').textContent='Step '+step.value+' of '+count;
+      el('.degrees').textContent=Number((360*Number(step.value)/count).toFixed(6))+'°';
+      el('.side').textContent='Side '+(L>0&&L<.005?'< 0.005':L.toFixed(2));
+      el('#pair-x').textContent=x.toFixed(2);
+      el('#pair-av').textContent=Number(a.value).toFixed(1)+'%';
+      el('#pair-bv').textContent=Number(b.value).toFixed(1)+'%';
+      svg.setAttribute('aria-label','The boundary has a straight base and two peaks. A and B are the starting points. '+(rotating&&!twin?'A, B, C and D are one quarter-turn apart around O. ':'Turning AB through 90 degrees gives D, and turning BA the other way gives C. ')+status+'. Side '+L.toFixed(2)+'.');
+    }
+    all('[data-mode]').forEach(btn=>btn.addEventListener('click',()=>{
+      cancelAnimationFrame(motion);
+      mode=btn.dataset.mode;
+      all('[data-mode]').forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
+      all('[data-area]').forEach(area=>{area.hidden=area.dataset.area!==mode});
+      draw();
+    }));
+    all('[data-idx]').forEach(btn=>btn.addEventListener('click',()=>{
+      number=Number(btn.dataset.idx);
+      all('[data-idx]').forEach(other=>other.setAttribute('aria-pressed',String(other===btn)));
+      draw();
+    }));
+    el('#pair-switch').addEventListener('click',()=>{const t=a.value;a.value=b.value;b.value=t;draw()});
+    all('[data-pivots]').forEach(btn=>btn.addEventListener('click',()=>{
+      cancelAnimationFrame(motion);pivots=Number(btn.dataset.pivots);
+      all('[data-pivots]').forEach(q=>q.setAttribute('aria-pressed',String(q===btn)));
+      step.value=endpoint();draw();
+    }));
+    all('[data-count]').forEach(btn=>btn.addEventListener('click',()=>{
+      cancelAnimationFrame(motion);
+      const f=Number(step.value)/count;
+      count=Number(btn.dataset.count);step.max=count;step.value=Math.round(f*count);
+      all('[data-count]').forEach(q=>q.setAttribute('aria-pressed',String(q===btn)));
+      draw();
+    }));
+    step.addEventListener('input',()=>{cancelAnimationFrame(motion);draw()});
+    el('#pair-trace').addEventListener('click',()=>{
+      cancelAnimationFrame(motion);
+      const start=performance.now();
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches){step.value=endpoint();draw();return}
+      function tick(t){
+        const f=Math.min(1,Math.max(0,(t-start)/2000));
+        step.value=Math.round(endpoint()*f);draw();
+        if(f<1)motion=requestAnimationFrame(tick);
+      }
+      tick(start);
+    });
+    [slider,a,b].forEach(field=>field.addEventListener('input',draw));
+    if (typeof ResizeObserver !== 'undefined') new ResizeObserver(draw).observe(root);
+    else window.addEventListener('resize',draw);
+    draw();
+  })();
+  </script>
+</div>
+```
+
+In **Slide the pair**, move A from 5 to 7. The dotted line follows C. Return to **Rotation** at any position. The model retains your pair, so you can compare the same square at both resolutions.
+
+In **Any pair**, move A and B independently around the boundary. Select **Swap A and B** to test the other side. In **7 squares**, select any of the seven exact solutions pictured in Figure 3.
+
+## Two ways to guarantee a square
+
+### A straight base and a continuous upper edge
+
+Take any straight base and a continuous upper edge that gives one height at each position. It meets the base at both ends and stays strictly above it in between. It may have many peaks and hollows.
+
+There is always an inscribed square with its lower side on that base. We can see why by following one corner. This construction adapts Byron Schmuland and Peter Hooper’s solution to Doru Cătălin Bărboianu’s *Squares on Graphs* problem.
+
+**Choose a highest point P.** Place A on the base and B directly above it on the upper edge. Turn AB to the right to give AD. Corner C is directly above D, level with B.
+
+**Bring D below P.** Start A at the left endpoint and slide it toward the foot of P. At the starting point all four corners coincide. By the time A is below P, D has passed the foot of P. Somewhere in between, D must have been directly below P. At that moment the square has positive size, and C is at or below P because B cannot be higher than P.
+
+**Continue toward the peak.** Stop when B reaches P or D first reaches the right endpoint of the base, whichever happens first. If B reaches P, C has the maximum height and lies on or above the outline at D. If D reaches the right endpoint, the outline there has height zero and C is above it.
+
+**Follow the gap.** The height of C minus the height of the outline over D varies continuously from zero or less to zero or more. Somewhere the gap is zero. A and D lie on the base, B and C on the upper edge. All four are distinct because A remains strictly between the endpoints throughout this last part of the movement.
+
+### A boundary with half-turn symmetry
+
+Now take any simple closed outline with an interior point O about which a half-turn returns the outline to itself. The boundary may have indentations, and a ray from O may meet it several times.
+
+```{=html}
+<figure class="bh-plate"><div class="bh-plates bh-pair"><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 284" role="img" aria-label="A half-turn symmetric loop and its rotated copy."><polygon points="259.94,142.00 260.69,140.07 261.40,138.11 262.05,136.13 262.65,134.12 263.20,132.10 263.68,130.05 264.09,127.99 264.44,125.92 264.71,123.83 264.90,121.74 265.01,119.64 265.04,117.55 264.97,115.46 264.82,113.37 264.57,111.30 264.23,109.25 263.79,107.21 263.26,105.20 262.62,103.22 261.89,101.28 261.05,99.37 260.12,97.51 259.09,95.69 257.97,93.93 256.75,92.22 255.44,90.58 254.03,88.99 252.54,87.48 250.96,86.03 249.31,84.66 247.57,83.37 245.77,82.16 243.89,81.02 241.96,79.98 239.96,79.01 237.91,78.13 235.81,77.34 233.67,76.63 231.49,76.01 229.29,75.47 227.05,75.02 224.80,74.65 222.53,74.36 220.26,74.15 217.98,74.02 215.71,73.96 213.44,73.97 211.19,74.04 208.96,74.18 206.75,74.37 204.56,74.62 202.41,74.92 200.30,75.25 198.22,75.63 196.19,76.04 194.20,76.47 192.26,76.93 190.36,77.40 188.52,77.89 186.73,78.37 185.00,78.86 183.32,79.34 181.69,79.81 180.11,80.26 178.59,80.68 177.12,81.09 175.70,81.46 174.33,81.79 173.00,82.08 171.72,82.33 170.47,82.54 169.27,82.69 168.10,82.80 166.96,82.85 165.85,82.84 164.77,82.78 163.70,82.65 162.65,82.48 161.62,82.24 160.59,81.94 159.57,81.59 158.55,81.18 157.52,80.72 156.49,80.21 155.46,79.65 154.40,79.04 153.33,78.39 152.25,77.70 151.13,76.98 150.00,76.22 148.84,75.44 147.65,74.63 146.43,73.81 145.17,72.97 143.89,72.13 142.57,71.28 141.21,70.43 139.82,69.60 138.40,68.77 136.95,67.97 135.46,67.18 133.94,66.43 132.39,65.70 130.81,65.01 129.20,64.37 127.57,63.77 125.91,63.22 124.24,62.72 122.55,62.28 120.85,61.90 119.13,61.58 117.41,61.33 115.68,61.14 113.95,61.03 112.22,60.98 110.49,61.00 108.78,61.10 107.07,61.26 105.38,61.50 103.70,61.81 102.05,62.20 100.42,62.65 98.81,63.17 97.23,63.76 95.67,64.41 94.15,65.13 92.66,65.91 91.21,66.75 89.79,67.64 88.40,68.59 87.05,69.59 85.74,70.63 84.46,71.72 83.22,72.85 82.02,74.02 80.85,75.22 79.71,76.46 78.61,77.72 77.54,79.01 76.50,80.33 75.49,81.66 74.50,83.01 73.53,84.38 72.59,85.76 71.67,87.15 70.76,88.55 69.87,89.96 68.99,91.38 68.12,92.80 67.25,94.23 66.39,95.66 65.54,97.09 64.68,98.53 63.82,99.97 62.96,101.41 62.09,102.86 61.22,104.31 60.34,105.77 59.45,107.24 58.55,108.71 57.64,110.20 56.72,111.69 55.79,113.20 54.85,114.72 53.90,116.25 52.94,117.80 51.98,119.37 51.01,120.96 50.05,122.57 49.08,124.20 48.11,125.86 47.15,127.55 46.19,129.25 45.25,130.99 44.33,132.75 43.42,134.55 42.53,136.37 41.68,138.22 40.85,140.09 40.06,142.00 39.31,143.93 38.60,145.89 37.95,147.87 37.35,149.88 36.80,151.90 36.32,153.95 35.91,156.01 35.56,158.08 35.29,160.17 35.10,162.26 34.99,164.36 34.96,166.45 35.03,168.54 35.18,170.63 35.43,172.70 35.77,174.75 36.21,176.79 36.74,178.80 37.38,180.78 38.11,182.72 38.95,184.63 39.88,186.49 40.91,188.31 42.03,190.07 43.25,191.78 44.56,193.42 45.97,195.01 47.46,196.52 49.04,197.97 50.69,199.34 52.43,200.63 54.23,201.84 56.11,202.98 58.04,204.02 60.04,204.99 62.09,205.87 64.19,206.66 66.33,207.37 68.51,207.99 70.71,208.53 72.95,208.98 75.20,209.35 77.47,209.64 79.74,209.85 82.02,209.98 84.29,210.04 86.56,210.03 88.81,209.96 91.04,209.82 93.25,209.63 95.44,209.38 97.59,209.08 99.70,208.75 101.78,208.37 103.81,207.96 105.80,207.53 107.74,207.07 109.64,206.60 111.48,206.11 113.27,205.63 115.00,205.14 116.68,204.66 118.31,204.19 119.89,203.74 121.41,203.32 122.88,202.91 124.30,202.54 125.67,202.21 127.00,201.92 128.28,201.67 129.53,201.46 130.73,201.31 131.90,201.20 133.04,201.15 134.15,201.16 135.23,201.22 136.30,201.35 137.35,201.52 138.38,201.76 139.41,202.06 140.43,202.41 141.45,202.82 142.48,203.28 143.51,203.79 144.54,204.35 145.60,204.96 146.67,205.61 147.75,206.30 148.87,207.02 150.00,207.78 151.16,208.56 152.35,209.37 153.57,210.19 154.83,211.03 156.11,211.87 157.43,212.72 158.79,213.57 160.18,214.40 161.60,215.23 163.05,216.03 164.54,216.82 166.06,217.57 167.61,218.30 169.19,218.99 170.80,219.63 172.43,220.23 174.09,220.78 175.76,221.28 177.45,221.72 179.15,222.10 180.87,222.42 182.59,222.67 184.32,222.86 186.05,222.97 187.78,223.02 189.51,223.00 191.22,222.90 192.93,222.74 194.62,222.50 196.30,222.19 197.95,221.80 199.58,221.35 201.19,220.83 202.77,220.24 204.33,219.59 205.85,218.87 207.34,218.09 208.79,217.25 210.21,216.36 211.60,215.41 212.95,214.41 214.26,213.37 215.54,212.28 216.78,211.15 217.98,209.98 219.15,208.78 220.29,207.54 221.39,206.28 222.46,204.99 223.50,203.67 224.51,202.34 225.50,200.99 226.47,199.62 227.41,198.24 228.33,196.85 229.24,195.45 230.13,194.04 231.01,192.62 231.88,191.20 232.75,189.77 233.61,188.34 234.46,186.91 235.32,185.47 236.18,184.03 237.04,182.59 237.91,181.14 238.78,179.69 239.66,178.23 240.55,176.76 241.45,175.29 242.36,173.80 243.28,172.31 244.21,170.80 245.15,169.28 246.10,167.75 247.06,166.20 248.02,164.63 248.99,163.04 249.95,161.43 250.92,159.80 251.89,158.14 252.85,156.45 253.81,154.75 254.75,153.01 255.67,151.25 256.58,149.45 257.47,147.63 258.32,145.78 259.15,143.91" fill="var(--bh-ink)" fill-opacity="0.035" stroke="var(--bh-ink)" stroke-width="1.85" stroke-linejoin="round" /><polygon points="215.78,142.00 216.56,140.84 217.37,139.65 218.19,138.43 219.03,137.17 219.87,135.89 220.72,134.57 221.57,133.21 222.40,131.82 223.23,130.40 224.03,128.95 224.82,127.46 225.57,125.94 226.30,124.39 226.99,122.81 227.63,121.20 228.23,119.57 228.78,117.91 229.28,116.24 229.72,114.55 230.10,112.85 230.42,111.13 230.67,109.41 230.86,107.68 230.97,105.95 231.02,104.22 231.00,102.49 230.90,100.78 230.74,99.07 230.50,97.38 230.19,95.70 229.80,94.05 229.35,92.42 228.83,90.81 228.24,89.23 227.59,87.67 226.87,86.15 226.09,84.66 225.25,83.21 224.36,81.79 223.41,80.40 222.41,79.05 221.37,77.74 220.28,76.46 219.15,75.22 217.98,74.02 216.78,72.85 215.54,71.71 214.28,70.61 212.99,69.54 211.67,68.50 210.34,67.49 208.99,66.50 207.62,65.53 206.24,64.59 204.85,63.67 203.45,62.76 202.04,61.87 200.62,60.99 199.20,60.12 197.77,59.25 196.34,58.39 194.91,57.54 193.47,56.68 192.03,55.82 190.59,54.96 189.14,54.09 187.69,53.22 186.23,52.34 184.76,51.45 183.29,50.55 181.80,49.64 180.31,48.72 178.80,47.79 177.28,46.85 175.75,45.90 174.20,44.94 172.63,43.98 171.04,43.01 169.43,42.05 167.80,41.08 166.14,40.11 164.45,39.15 162.75,38.19 161.01,37.25 159.25,36.33 157.45,35.42 155.63,34.53 153.78,33.68 151.91,32.85 150.00,32.06 148.07,31.31 146.11,30.60 144.13,29.95 142.12,29.35 140.10,28.80 138.05,28.32 135.99,27.91 133.92,27.56 131.83,27.29 129.74,27.10 127.64,26.99 125.55,26.96 123.46,27.03 121.37,27.18 119.30,27.43 117.25,27.77 115.21,28.21 113.20,28.74 111.22,29.38 109.28,30.11 107.37,30.95 105.51,31.88 103.69,32.91 101.93,34.03 100.22,35.25 98.58,36.56 96.99,37.97 95.48,39.46 94.03,41.04 92.66,42.69 91.37,44.43 90.16,46.23 89.02,48.11 87.98,50.04 87.01,52.04 86.13,54.09 85.34,56.19 84.63,58.33 84.01,60.51 83.47,62.71 83.02,64.95 82.65,67.20 82.36,69.47 82.15,71.74 82.02,74.02 81.96,76.29 81.97,78.56 82.04,80.81 82.18,83.04 82.37,85.25 82.62,87.44 82.92,89.59 83.25,91.70 83.63,93.78 84.04,95.81 84.47,97.80 84.93,99.74 85.40,101.64 85.89,103.48 86.37,105.27 86.86,107.00 87.34,108.68 87.81,110.31 88.26,111.89 88.68,113.41 89.09,114.88 89.46,116.30 89.79,117.67 90.08,119.00 90.33,120.28 90.54,121.53 90.69,122.73 90.80,123.90 90.85,125.04 90.84,126.15 90.78,127.23 90.65,128.30 90.48,129.35 90.24,130.38 89.94,131.41 89.59,132.43 89.18,133.45 88.72,134.48 88.21,135.51 87.65,136.54 87.04,137.60 86.39,138.67 85.70,139.75 84.98,140.87 84.22,142.00 83.44,143.16 82.63,144.35 81.81,145.57 80.97,146.83 80.13,148.11 79.28,149.43 78.43,150.79 77.60,152.18 76.77,153.60 75.97,155.05 75.18,156.54 74.43,158.06 73.70,159.61 73.01,161.19 72.37,162.80 71.77,164.43 71.22,166.09 70.72,167.76 70.28,169.45 69.90,171.15 69.58,172.87 69.33,174.59 69.14,176.32 69.03,178.05 68.98,179.78 69.00,181.51 69.10,183.22 69.26,184.93 69.50,186.62 69.81,188.30 70.20,189.95 70.65,191.58 71.17,193.19 71.76,194.77 72.41,196.33 73.13,197.85 73.91,199.34 74.75,200.79 75.64,202.21 76.59,203.60 77.59,204.95 78.63,206.26 79.72,207.54 80.85,208.78 82.02,209.98 83.22,211.15 84.46,212.29 85.72,213.39 87.01,214.46 88.33,215.50 89.66,216.51 91.01,217.50 92.38,218.47 93.76,219.41 95.15,220.33 96.55,221.24 97.96,222.13 99.38,223.01 100.80,223.88 102.23,224.75 103.66,225.61 105.09,226.46 106.53,227.32 107.97,228.18 109.41,229.04 110.86,229.91 112.31,230.78 113.77,231.66 115.24,232.55 116.71,233.45 118.20,234.36 119.69,235.28 121.20,236.21 122.72,237.15 124.25,238.10 125.80,239.06 127.37,240.02 128.96,240.99 130.57,241.95 132.20,242.92 133.86,243.89 135.55,244.85 137.25,245.81 138.99,246.75 140.75,247.67 142.55,248.58 144.37,249.47 146.22,250.32 148.09,251.15 150.00,251.94 151.93,252.69 153.89,253.40 155.87,254.05 157.88,254.65 159.90,255.20 161.95,255.68 164.01,256.09 166.08,256.44 168.17,256.71 170.26,256.90 172.36,257.01 174.45,257.04 176.54,256.97 178.63,256.82 180.70,256.57 182.75,256.23 184.79,255.79 186.80,255.26 188.78,254.62 190.72,253.89 192.63,253.05 194.49,252.12 196.31,251.09 198.07,249.97 199.78,248.75 201.42,247.44 203.01,246.03 204.52,244.54 205.97,242.96 207.34,241.31 208.63,239.57 209.84,237.77 210.98,235.89 212.02,233.96 212.99,231.96 213.87,229.91 214.66,227.81 215.37,225.67 215.99,223.49 216.53,221.29 216.98,219.05 217.35,216.80 217.64,214.53 217.85,212.26 217.98,209.98 218.04,207.71 218.03,205.44 217.96,203.19 217.82,200.96 217.63,198.75 217.38,196.56 217.08,194.41 216.75,192.30 216.37,190.22 215.96,188.19 215.53,186.20 215.07,184.26 214.60,182.36 214.11,180.52 213.63,178.73 213.14,177.00 212.66,175.32 212.19,173.69 211.74,172.11 211.32,170.59 210.91,169.12 210.54,167.70 210.21,166.33 209.92,165.00 209.67,163.72 209.46,162.47 209.31,161.27 209.20,160.10 209.15,158.96 209.16,157.85 209.22,156.77 209.35,155.70 209.52,154.65 209.76,153.62 210.06,152.59 210.41,151.57 210.82,150.55 211.28,149.52 211.79,148.49 212.35,147.46 212.96,146.40 213.61,145.33 214.30,144.25 215.02,143.13" fill="var(--bh-blue)" fill-opacity="0" stroke="var(--bh-blue)" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="5 4"/><circle cx="82.02" cy="209.98" r="4.6" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="68.02" y="216.98" text-anchor="middle" dominant-baseline="central">A</text><circle cx="82.02" cy="74.02" r="4.6" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="68.02" y="67.02" text-anchor="middle" dominant-baseline="central">B</text><circle cx="150.00" cy="142.00" r="3.8" fill="var(--bh-ink)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="150.00" y="128.00" text-anchor="middle" dominant-baseline="central">O</text></svg><span class="bh-label">Turn the outline by 90°<small>B lies on both outlines</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 284" role="img" aria-label="The four equally distant points form a square."><polygon points="259.94,142.00 260.69,140.07 261.40,138.11 262.05,136.13 262.65,134.12 263.20,132.10 263.68,130.05 264.09,127.99 264.44,125.92 264.71,123.83 264.90,121.74 265.01,119.64 265.04,117.55 264.97,115.46 264.82,113.37 264.57,111.30 264.23,109.25 263.79,107.21 263.26,105.20 262.62,103.22 261.89,101.28 261.05,99.37 260.12,97.51 259.09,95.69 257.97,93.93 256.75,92.22 255.44,90.58 254.03,88.99 252.54,87.48 250.96,86.03 249.31,84.66 247.57,83.37 245.77,82.16 243.89,81.02 241.96,79.98 239.96,79.01 237.91,78.13 235.81,77.34 233.67,76.63 231.49,76.01 229.29,75.47 227.05,75.02 224.80,74.65 222.53,74.36 220.26,74.15 217.98,74.02 215.71,73.96 213.44,73.97 211.19,74.04 208.96,74.18 206.75,74.37 204.56,74.62 202.41,74.92 200.30,75.25 198.22,75.63 196.19,76.04 194.20,76.47 192.26,76.93 190.36,77.40 188.52,77.89 186.73,78.37 185.00,78.86 183.32,79.34 181.69,79.81 180.11,80.26 178.59,80.68 177.12,81.09 175.70,81.46 174.33,81.79 173.00,82.08 171.72,82.33 170.47,82.54 169.27,82.69 168.10,82.80 166.96,82.85 165.85,82.84 164.77,82.78 163.70,82.65 162.65,82.48 161.62,82.24 160.59,81.94 159.57,81.59 158.55,81.18 157.52,80.72 156.49,80.21 155.46,79.65 154.40,79.04 153.33,78.39 152.25,77.70 151.13,76.98 150.00,76.22 148.84,75.44 147.65,74.63 146.43,73.81 145.17,72.97 143.89,72.13 142.57,71.28 141.21,70.43 139.82,69.60 138.40,68.77 136.95,67.97 135.46,67.18 133.94,66.43 132.39,65.70 130.81,65.01 129.20,64.37 127.57,63.77 125.91,63.22 124.24,62.72 122.55,62.28 120.85,61.90 119.13,61.58 117.41,61.33 115.68,61.14 113.95,61.03 112.22,60.98 110.49,61.00 108.78,61.10 107.07,61.26 105.38,61.50 103.70,61.81 102.05,62.20 100.42,62.65 98.81,63.17 97.23,63.76 95.67,64.41 94.15,65.13 92.66,65.91 91.21,66.75 89.79,67.64 88.40,68.59 87.05,69.59 85.74,70.63 84.46,71.72 83.22,72.85 82.02,74.02 80.85,75.22 79.71,76.46 78.61,77.72 77.54,79.01 76.50,80.33 75.49,81.66 74.50,83.01 73.53,84.38 72.59,85.76 71.67,87.15 70.76,88.55 69.87,89.96 68.99,91.38 68.12,92.80 67.25,94.23 66.39,95.66 65.54,97.09 64.68,98.53 63.82,99.97 62.96,101.41 62.09,102.86 61.22,104.31 60.34,105.77 59.45,107.24 58.55,108.71 57.64,110.20 56.72,111.69 55.79,113.20 54.85,114.72 53.90,116.25 52.94,117.80 51.98,119.37 51.01,120.96 50.05,122.57 49.08,124.20 48.11,125.86 47.15,127.55 46.19,129.25 45.25,130.99 44.33,132.75 43.42,134.55 42.53,136.37 41.68,138.22 40.85,140.09 40.06,142.00 39.31,143.93 38.60,145.89 37.95,147.87 37.35,149.88 36.80,151.90 36.32,153.95 35.91,156.01 35.56,158.08 35.29,160.17 35.10,162.26 34.99,164.36 34.96,166.45 35.03,168.54 35.18,170.63 35.43,172.70 35.77,174.75 36.21,176.79 36.74,178.80 37.38,180.78 38.11,182.72 38.95,184.63 39.88,186.49 40.91,188.31 42.03,190.07 43.25,191.78 44.56,193.42 45.97,195.01 47.46,196.52 49.04,197.97 50.69,199.34 52.43,200.63 54.23,201.84 56.11,202.98 58.04,204.02 60.04,204.99 62.09,205.87 64.19,206.66 66.33,207.37 68.51,207.99 70.71,208.53 72.95,208.98 75.20,209.35 77.47,209.64 79.74,209.85 82.02,209.98 84.29,210.04 86.56,210.03 88.81,209.96 91.04,209.82 93.25,209.63 95.44,209.38 97.59,209.08 99.70,208.75 101.78,208.37 103.81,207.96 105.80,207.53 107.74,207.07 109.64,206.60 111.48,206.11 113.27,205.63 115.00,205.14 116.68,204.66 118.31,204.19 119.89,203.74 121.41,203.32 122.88,202.91 124.30,202.54 125.67,202.21 127.00,201.92 128.28,201.67 129.53,201.46 130.73,201.31 131.90,201.20 133.04,201.15 134.15,201.16 135.23,201.22 136.30,201.35 137.35,201.52 138.38,201.76 139.41,202.06 140.43,202.41 141.45,202.82 142.48,203.28 143.51,203.79 144.54,204.35 145.60,204.96 146.67,205.61 147.75,206.30 148.87,207.02 150.00,207.78 151.16,208.56 152.35,209.37 153.57,210.19 154.83,211.03 156.11,211.87 157.43,212.72 158.79,213.57 160.18,214.40 161.60,215.23 163.05,216.03 164.54,216.82 166.06,217.57 167.61,218.30 169.19,218.99 170.80,219.63 172.43,220.23 174.09,220.78 175.76,221.28 177.45,221.72 179.15,222.10 180.87,222.42 182.59,222.67 184.32,222.86 186.05,222.97 187.78,223.02 189.51,223.00 191.22,222.90 192.93,222.74 194.62,222.50 196.30,222.19 197.95,221.80 199.58,221.35 201.19,220.83 202.77,220.24 204.33,219.59 205.85,218.87 207.34,218.09 208.79,217.25 210.21,216.36 211.60,215.41 212.95,214.41 214.26,213.37 215.54,212.28 216.78,211.15 217.98,209.98 219.15,208.78 220.29,207.54 221.39,206.28 222.46,204.99 223.50,203.67 224.51,202.34 225.50,200.99 226.47,199.62 227.41,198.24 228.33,196.85 229.24,195.45 230.13,194.04 231.01,192.62 231.88,191.20 232.75,189.77 233.61,188.34 234.46,186.91 235.32,185.47 236.18,184.03 237.04,182.59 237.91,181.14 238.78,179.69 239.66,178.23 240.55,176.76 241.45,175.29 242.36,173.80 243.28,172.31 244.21,170.80 245.15,169.28 246.10,167.75 247.06,166.20 248.02,164.63 248.99,163.04 249.95,161.43 250.92,159.80 251.89,158.14 252.85,156.45 253.81,154.75 254.75,153.01 255.67,151.25 256.58,149.45 257.47,147.63 258.32,145.78 259.15,143.91" fill="var(--bh-ink)" fill-opacity="0.035" stroke="var(--bh-ink)" stroke-width="1.85" stroke-linejoin="round" /><polygon points="215.78,142.00 216.56,140.84 217.37,139.65 218.19,138.43 219.03,137.17 219.87,135.89 220.72,134.57 221.57,133.21 222.40,131.82 223.23,130.40 224.03,128.95 224.82,127.46 225.57,125.94 226.30,124.39 226.99,122.81 227.63,121.20 228.23,119.57 228.78,117.91 229.28,116.24 229.72,114.55 230.10,112.85 230.42,111.13 230.67,109.41 230.86,107.68 230.97,105.95 231.02,104.22 231.00,102.49 230.90,100.78 230.74,99.07 230.50,97.38 230.19,95.70 229.80,94.05 229.35,92.42 228.83,90.81 228.24,89.23 227.59,87.67 226.87,86.15 226.09,84.66 225.25,83.21 224.36,81.79 223.41,80.40 222.41,79.05 221.37,77.74 220.28,76.46 219.15,75.22 217.98,74.02 216.78,72.85 215.54,71.71 214.28,70.61 212.99,69.54 211.67,68.50 210.34,67.49 208.99,66.50 207.62,65.53 206.24,64.59 204.85,63.67 203.45,62.76 202.04,61.87 200.62,60.99 199.20,60.12 197.77,59.25 196.34,58.39 194.91,57.54 193.47,56.68 192.03,55.82 190.59,54.96 189.14,54.09 187.69,53.22 186.23,52.34 184.76,51.45 183.29,50.55 181.80,49.64 180.31,48.72 178.80,47.79 177.28,46.85 175.75,45.90 174.20,44.94 172.63,43.98 171.04,43.01 169.43,42.05 167.80,41.08 166.14,40.11 164.45,39.15 162.75,38.19 161.01,37.25 159.25,36.33 157.45,35.42 155.63,34.53 153.78,33.68 151.91,32.85 150.00,32.06 148.07,31.31 146.11,30.60 144.13,29.95 142.12,29.35 140.10,28.80 138.05,28.32 135.99,27.91 133.92,27.56 131.83,27.29 129.74,27.10 127.64,26.99 125.55,26.96 123.46,27.03 121.37,27.18 119.30,27.43 117.25,27.77 115.21,28.21 113.20,28.74 111.22,29.38 109.28,30.11 107.37,30.95 105.51,31.88 103.69,32.91 101.93,34.03 100.22,35.25 98.58,36.56 96.99,37.97 95.48,39.46 94.03,41.04 92.66,42.69 91.37,44.43 90.16,46.23 89.02,48.11 87.98,50.04 87.01,52.04 86.13,54.09 85.34,56.19 84.63,58.33 84.01,60.51 83.47,62.71 83.02,64.95 82.65,67.20 82.36,69.47 82.15,71.74 82.02,74.02 81.96,76.29 81.97,78.56 82.04,80.81 82.18,83.04 82.37,85.25 82.62,87.44 82.92,89.59 83.25,91.70 83.63,93.78 84.04,95.81 84.47,97.80 84.93,99.74 85.40,101.64 85.89,103.48 86.37,105.27 86.86,107.00 87.34,108.68 87.81,110.31 88.26,111.89 88.68,113.41 89.09,114.88 89.46,116.30 89.79,117.67 90.08,119.00 90.33,120.28 90.54,121.53 90.69,122.73 90.80,123.90 90.85,125.04 90.84,126.15 90.78,127.23 90.65,128.30 90.48,129.35 90.24,130.38 89.94,131.41 89.59,132.43 89.18,133.45 88.72,134.48 88.21,135.51 87.65,136.54 87.04,137.60 86.39,138.67 85.70,139.75 84.98,140.87 84.22,142.00 83.44,143.16 82.63,144.35 81.81,145.57 80.97,146.83 80.13,148.11 79.28,149.43 78.43,150.79 77.60,152.18 76.77,153.60 75.97,155.05 75.18,156.54 74.43,158.06 73.70,159.61 73.01,161.19 72.37,162.80 71.77,164.43 71.22,166.09 70.72,167.76 70.28,169.45 69.90,171.15 69.58,172.87 69.33,174.59 69.14,176.32 69.03,178.05 68.98,179.78 69.00,181.51 69.10,183.22 69.26,184.93 69.50,186.62 69.81,188.30 70.20,189.95 70.65,191.58 71.17,193.19 71.76,194.77 72.41,196.33 73.13,197.85 73.91,199.34 74.75,200.79 75.64,202.21 76.59,203.60 77.59,204.95 78.63,206.26 79.72,207.54 80.85,208.78 82.02,209.98 83.22,211.15 84.46,212.29 85.72,213.39 87.01,214.46 88.33,215.50 89.66,216.51 91.01,217.50 92.38,218.47 93.76,219.41 95.15,220.33 96.55,221.24 97.96,222.13 99.38,223.01 100.80,223.88 102.23,224.75 103.66,225.61 105.09,226.46 106.53,227.32 107.97,228.18 109.41,229.04 110.86,229.91 112.31,230.78 113.77,231.66 115.24,232.55 116.71,233.45 118.20,234.36 119.69,235.28 121.20,236.21 122.72,237.15 124.25,238.10 125.80,239.06 127.37,240.02 128.96,240.99 130.57,241.95 132.20,242.92 133.86,243.89 135.55,244.85 137.25,245.81 138.99,246.75 140.75,247.67 142.55,248.58 144.37,249.47 146.22,250.32 148.09,251.15 150.00,251.94 151.93,252.69 153.89,253.40 155.87,254.05 157.88,254.65 159.90,255.20 161.95,255.68 164.01,256.09 166.08,256.44 168.17,256.71 170.26,256.90 172.36,257.01 174.45,257.04 176.54,256.97 178.63,256.82 180.70,256.57 182.75,256.23 184.79,255.79 186.80,255.26 188.78,254.62 190.72,253.89 192.63,253.05 194.49,252.12 196.31,251.09 198.07,249.97 199.78,248.75 201.42,247.44 203.01,246.03 204.52,244.54 205.97,242.96 207.34,241.31 208.63,239.57 209.84,237.77 210.98,235.89 212.02,233.96 212.99,231.96 213.87,229.91 214.66,227.81 215.37,225.67 215.99,223.49 216.53,221.29 216.98,219.05 217.35,216.80 217.64,214.53 217.85,212.26 217.98,209.98 218.04,207.71 218.03,205.44 217.96,203.19 217.82,200.96 217.63,198.75 217.38,196.56 217.08,194.41 216.75,192.30 216.37,190.22 215.96,188.19 215.53,186.20 215.07,184.26 214.60,182.36 214.11,180.52 213.63,178.73 213.14,177.00 212.66,175.32 212.19,173.69 211.74,172.11 211.32,170.59 210.91,169.12 210.54,167.70 210.21,166.33 209.92,165.00 209.67,163.72 209.46,162.47 209.31,161.27 209.20,160.10 209.15,158.96 209.16,157.85 209.22,156.77 209.35,155.70 209.52,154.65 209.76,153.62 210.06,152.59 210.41,151.57 210.82,150.55 211.28,149.52 211.79,148.49 212.35,147.46 212.96,146.40 213.61,145.33 214.30,144.25 215.02,143.13" fill="var(--bh-blue)" fill-opacity="0" stroke="var(--bh-blue)" stroke-width="1.9" stroke-linejoin="round" stroke-dasharray="5 4"/><polygon points="82.02,209.98 82.02,74.02 217.98,74.02 217.98,209.98" fill="var(--bh-green)" fill-opacity="0.08" stroke="var(--bh-green)" stroke-width="2.3" stroke-linejoin="round" /><path d="M150 142 L82.02 209.98" stroke="var(--bh-ink)" stroke-width="1" opacity=".6"/><path d="M150 142 L82.02 74.02" stroke="var(--bh-ink)" stroke-width="1" opacity=".6"/><path d="M150 142 L217.98 74.02" stroke="var(--bh-ink)" stroke-width="1" opacity=".6"/><path d="M150 142 L217.98 209.98" stroke="var(--bh-ink)" stroke-width="1" opacity=".6"/><circle cx="82.02" cy="209.98" r="4.6" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="68.02" y="216.98" text-anchor="middle" dominant-baseline="central">A</text><circle cx="82.02" cy="74.02" r="4.6" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="68.02" y="67.02" text-anchor="middle" dominant-baseline="central">B</text><circle cx="217.98" cy="74.02" r="4.6" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="231.98" y="67.02" text-anchor="middle" dominant-baseline="central">C</text><circle cx="217.98" cy="209.98" r="4.6" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="231.98" y="216.98" text-anchor="middle" dominant-baseline="central">D</text><circle cx="150.00" cy="142.00" r="3.8" fill="var(--bh-ink)" stroke="var(--bh-paper)" stroke-width="1.6"/><text x="150.00" y="128.00" text-anchor="middle" dominant-baseline="central">O</text></svg><span class="bh-label">Complete the half-turn pairs<small>A faces C and B faces D</small></span></div></div><figcaption>Figure 2. The solid outline and the dashed tracing meet. Only one meeting point is needed. The other three follow by rotation and half-turn symmetry.</figcaption></figure>
+```
+
+Place a tracing of the boundary over the original and turn the tracing through 90° about O. **The two boundaries must meet.** Both enclose O. If they were disjoint, one would lie strictly inside the other. Turn the entire arrangement another 90°. The original takes the place of the tracing, and the tracing returns to the original by half-turn symmetry. Strict containment would then run both ways, which is impossible.
+
+Choose a meeting point B. Undo the quarter-turn to find its source A on the original curve. A and B are equally far from O and a quarter-turn apart. By the half-turn symmetry their opposite points C and D also lie on the original curve. The side length is positive because O lies inside the outline.
+
+This is the square case of a symmetry result studied by Mark J. Nielsen and Stephen E. Wright.
+
+## Seven squares on one outline
+
+Return to the five-sided carving. It contains exactly **three upright squares and four tilted squares**. Look closely at square 2. Its upper side crosses the hollow between the peaks, yet all four vertices touch the outline.
+
+```{=html}
+<figure class="bh-plate"><div class="bh-plates bh-gallery"><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 127" role="img" aria-label="Square 1, area 16."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="92.00,104.00 92.00,52.00 144.00,52.00 144.00,104.00" fill="var(--bh-green)" fill-opacity="0.12" stroke="var(--bh-green)" stroke-width="2.3" stroke-linejoin="round" /><circle cx="92.00" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="92.00" cy="52.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="144.00" cy="52.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="144.00" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/></svg><span class="bh-label">1 &nbsp; <small>Area 16</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 127" role="img" aria-label="Square 2, area 16."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="40.00,104.00 40.00,52.00 92.00,52.00 92.00,104.00" fill="var(--bh-green)" fill-opacity="0.12" stroke="var(--bh-green)" stroke-width="2.3" stroke-linejoin="round" /><circle cx="40.00" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="40.00" cy="52.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="92.00" cy="52.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="92.00" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/></svg><span class="bh-label">2 &nbsp; <small>Area 16</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 127" role="img" aria-label="Square 3, area 64/9."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="31.33,104.00 31.33,69.33 66.00,69.33 66.00,104.00" fill="var(--bh-green)" fill-opacity="0.12" stroke="var(--bh-green)" stroke-width="2.3" stroke-linejoin="round" /><circle cx="31.33" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="31.33" cy="69.33" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="66.00" cy="69.33" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="66.00" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/></svg><span class="bh-label">3 &nbsp; <small>Area 64/9</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 127" role="img" aria-label="Square 4, area 832/49."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="125.43,104.00 80.86,74.29 110.57,29.71 155.14,59.43" fill="var(--bh-blue)" fill-opacity="0.12" stroke="var(--bh-blue)" stroke-width="2.3" stroke-linejoin="round" /><circle cx="125.43" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="80.86" cy="74.29" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="110.57" cy="29.71" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="155.14" cy="59.43" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/></svg><span class="bh-label">4 &nbsp; <small>Area 832/49</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 127" role="img" aria-label="Square 5, area 2176/121."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="122.73,104.00 75.45,75.64 103.82,28.36 151.09,56.73" fill="var(--bh-blue)" fill-opacity="0.12" stroke="var(--bh-blue)" stroke-width="2.3" stroke-linejoin="round" /><circle cx="122.73" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="75.45" cy="75.64" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="103.82" cy="28.36" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="151.09" cy="56.73" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/></svg><span class="bh-label">5 &nbsp; <small>Area 2176/121</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 127" role="img" aria-label="Square 6, area 3328/441."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="53.62,104.00 23.90,84.19 43.71,54.48 73.43,74.29" fill="var(--bh-blue)" fill-opacity="0.12" stroke="var(--bh-blue)" stroke-width="2.3" stroke-linejoin="round" /><circle cx="53.62" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="23.90" cy="84.19" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="43.71" cy="54.48" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="73.43" cy="74.29" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/></svg><span class="bh-label">6 &nbsp; <small>Area 3328/441</small></span></div><div class="bh-tile"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 236 127" role="img" aria-label="Square 7, area 1280/169."><polygon points="14.00,104.00 222.00,104.00 105.00,26.00 79.00,78.00 40.00,52.00" fill="var(--bh-ink)" fill-opacity=".045" stroke="var(--bh-ink)" stroke-width="1.65" stroke-linejoin="round" /><polygon points="54.00,104.00 22.00,88.00 38.00,56.00 70.00,72.00" fill="var(--bh-blue)" fill-opacity="0.12" stroke="var(--bh-blue)" stroke-width="2.3" stroke-linejoin="round" /><circle cx="54.00" cy="104.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="22.00" cy="88.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="38.00" cy="56.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/><circle cx="70.00" cy="72.00" r="3.7" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="1.6"/></svg><span class="bh-label">7 &nbsp; <small>Area 1280/169</small></span></div></div><figcaption>Figure 3. Each drawing uses the same scale. Exact areas distinguish the last two squares, whose side lengths both round to 2.75 units.</figcaption></figure>
+```
+
+### Counting every position
+
+Assign each of A, B, C and D to one of the five edges, including their endpoints. More than one corner may lie on the same edge. This gives 5 × 5 × 5 × 5 = 625 assignments.
+
+Along each straight edge a point moves in a straight line. A quarter-turn interchanges the horizontal and vertical movements and changes one sign. For each assignment we therefore have four linear equations in the four positions along the edges. Solving them covers the entire segments, including positions between any two sampled marks.
+
+| Result of the exact calculation | Assignments |
+|:---|---:|
+| Equations are inconsistent | 20 |
+| Positions fall outside the segments | 498 |
+| All four corners coincide | 75 |
+| A square of positive size is found | 32 |
+| **Total** | **625** |
+
+A square can be read clockwise from any of its four vertices. Six of our squares therefore appear four times each. Square 2 has a corner at the peak (2, 4), which belongs to two edges. It appears eight times. The 32 successful assignments account for exactly seven distinct squares.
+
+```{=html}
+<details class="bh-method"><summary>Reproduce the count with exact fractions</summary><p><a download="verify_squares.py" href="data:text/plain;charset=utf-8;base64,IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJDb3VudCB0aGUgc3F1YXJlcyBvbiBCaGFkcmEncyBmaXZlLXNpZGVkIGJvdW5kYXJ5IHVzaW5nIHJhdGlvbmFsIGFyaXRobWV0aWMuCgpSdW4gd2l0aCBQeXRob24gMywgZm9yIGV4YW1wbGU6ICBweXRob24zIHZlcmlmeV9zcXVhcmVzLnB5Ck5vIHBhY2thZ2VzLCBpbnB1dHMsIHNhbXBsZXMgb3Igcm91bmRpbmcgdG9sZXJhbmNlcyBhcmUgbmVlZGVkLgoKT25seSB2ZXJ0aWNlcyBtdXN0IHRvdWNoIHRoZSBib3VuZGFyeS4gQSBzcXVhcmUncyBzaWRlcyBtYXkgbGVhdmUgdGhlIHJlZ2lvbi4KVGhlIGxhYmVscyBBLCBCLCBDLCBEIHJ1biBjbG9ja3dpc2UuIEV2ZXJ5IHNxdWFyZSBwZXJtaXRzIHRoaXMgbGFiZWxpbmcsIHNvCndlIGNhbiB1c2UgYSBjbG9ja3dpc2UgcXVhcnRlci10dXJuIHRocm91Z2hvdXQuCiIiIgoKZnJvbSBjb2xsZWN0aW9ucyBpbXBvcnQgQ291bnRlcgpmcm9tIGZyYWN0aW9ucyBpbXBvcnQgRnJhY3Rpb24KZnJvbSBpdGVydG9vbHMgaW1wb3J0IGNvbWJpbmF0aW9ucywgcHJvZHVjdAoKClBPTFlHT04gPSAoKDAsIDApLCAoMTYsIDApLCAoNywgNiksICg1LCAyKSwgKDIsIDQpKQpFREdFUyA9IHR1cGxlKHppcChQT0xZR09OLCBQT0xZR09OWzE6XSArIFBPTFlHT05bOjFdKSkKT1JJR0lOID0gKDAsIDAsIDAsIDApClVOSVRTID0gdHVwbGUodHVwbGUoaW50KGkgPT0gaikgZm9yIGkgaW4gcmFuZ2UoNCkpIGZvciBqIGluIHJhbmdlKDQpKQoKCmRlZiBwb2ludChlZGdlLCB0KToKICAgICIiIlRoZSBjbG9zZWQgZWRnZSBmcm9tIFAgdG8gUSBjb25zaXN0cyBvZiB0aGUgcG9pbnRzIFAgKyB0KFEtUCksIDAgPD0gdCA8PSAxLiIiIgogICAgKHgsIHkpLCAodSwgdikgPSBlZGdlCiAgICByZXR1cm4gKHggKyB0ICogKHUgLSB4KSwgeSArIHQgKiAodiAtIHkpKQoKCmRlZiBjb3JuZXJzKGVkZ2VzLCBwYXJhbWV0ZXJzKToKICAgIHJldHVybiB0dXBsZShwb2ludChlZGdlLCB0KSBmb3IgZWRnZSwgdCBpbiB6aXAoZWRnZXMsIHBhcmFtZXRlcnMpKQoKCmRlZiBlcnJvcnMocG9pbnRzKToKICAgICIiIkZvdXIgemVyb3MgbWVhbiBCQyBhbmQgQUQgYm90aCBlcXVhbCBBQiB0dXJuZWQgY2xvY2t3aXNlIGJ5IDkwIGRlZ3JlZXMuIiIiCiAgICAoYXgsIGF5KSwgKGJ4LCBieSksIChjeCwgY3kpLCAoZHgsIGR5KSA9IHBvaW50cwogICAgcngsIHJ5ID0gYnkgLSBheSwgYXggLSBieAogICAgcmV0dXJuIChjeCAtIGJ4IC0gcngsIGN5IC0gYnkgLSByeSwgZHggLSBheCAtIHJ4LCBkeSAtIGF5IC0gcnkpCgoKZGVmIHN5c3RlbShlZGdlcyk6CiAgICAiIiJCdWlsZCB0aGUgZm91ciBsaW5lYXIgZXF1YXRpb25zIGZvciB0aGUgZm91ciBlZGdlIHBhcmFtZXRlcnMuCgogICAgVGhlIGVycm9yIHZlY3RvciBpcyBhZmZpbmU6IEYodCkgPSBGKDApICsgTSB0LiBFdmFsdWF0aW5nIEYgYXQgdGhlCiAgICBmb3VyIGNvb3JkaW5hdGUgdW5pdCB2ZWN0b3JzIGdpdmVzIHRoZSBjb2x1bW5zIG9mIE0gZXhhY3RseS4KICAgICIiIgogICAgb2Zmc2V0ID0gZXJyb3JzKGNvcm5lcnMoZWRnZXMsIE9SSUdJTikpCiAgICBjb2x1bW5zID0gW2Vycm9ycyhjb3JuZXJzKGVkZ2VzLCB1bml0KSkgZm9yIHVuaXQgaW4gVU5JVFNdCiAgICByZXR1cm4gW3R1cGxlKHZhbHVlIC0gYmFzZSBmb3IgdmFsdWUgaW4gcm93KSArICgtYmFzZSwpCiAgICAgICAgICAgIGZvciBiYXNlLCByb3cgaW4gemlwKG9mZnNldCwgemlwKCpjb2x1bW5zKSldCgoKZGVmIHJlZHVjZV9zeXN0ZW0ocm93cyk6CiAgICAiIiJSZXR1cm4gKHJhbmssIHNvbHV0aW9uKSBvciAoTm9uZSwgTm9uZSkgZm9yIGFuIGluY29uc2lzdGVudCBzeXN0ZW0uCgogICAgQSBjb25zaXN0ZW50IHN5c3RlbSBvZiByYW5rIGJlbG93IGZvdXIgaGFzIG5vIHVuaXF1ZSBsaW5lYXIgc29sdXRpb24uCiAgICBJdHMgaW50ZXJzZWN0aW9uIHdpdGggdGhlIGNsb3NlZCBwYXJhbWV0ZXIgYm94IGlzIGhhbmRsZWQgc2VwYXJhdGVseS4KICAgICIiIgogICAgbWF0cml4ID0gW2xpc3QobWFwKEZyYWN0aW9uLCByb3cpKSBmb3Igcm93IGluIHJvd3NdCiAgICByYW5rID0gMAogICAgZm9yIGNvbCBpbiByYW5nZSg0KToKICAgICAgICBwaXZvdCA9IG5leHQoKGkgZm9yIGkgaW4gcmFuZ2UocmFuaywgbGVuKG1hdHJpeCkpIGlmIG1hdHJpeFtpXVtjb2xdKSwgTm9uZSkKICAgICAgICBpZiBwaXZvdCBpcyBOb25lOgogICAgICAgICAgICBjb250aW51ZQogICAgICAgIG1hdHJpeFtwaXZvdF0sIG1hdHJpeFtyYW5rXSA9IG1hdHJpeFtyYW5rXSwgbWF0cml4W3Bpdm90XQogICAgICAgIGZhY3RvciA9IG1hdHJpeFtyYW5rXVtjb2xdCiAgICAgICAgbWF0cml4W3JhbmtdID0gW3ZhbHVlIC8gZmFjdG9yIGZvciB2YWx1ZSBpbiBtYXRyaXhbcmFua11dCiAgICAgICAgZm9yIGksIHJvdyBpbiBlbnVtZXJhdGUobWF0cml4KToKICAgICAgICAgICAgaWYgaSAhPSByYW5rIGFuZCByb3dbY29sXToKICAgICAgICAgICAgICAgIG1hdHJpeFtpXSA9IFt2IC0gcm93W2NvbF0gKiB3IGZvciB2LCB3IGluIHppcChyb3csIG1hdHJpeFtyYW5rXSldCiAgICAgICAgcmFuayArPSAxCiAgICBpZiBhbnkocm93Wy0xXSBmb3Igcm93IGluIG1hdHJpeFtyYW5rOl0pOgogICAgICAgIHJldHVybiBOb25lLCBOb25lCiAgICBzb2x1dGlvbiA9IHR1cGxlKHJvd1stMV0gZm9yIHJvdyBpbiBtYXRyaXhbOjRdKSBpZiByYW5rID09IDQgZWxzZSBOb25lCiAgICByZXR1cm4gcmFuaywgc29sdXRpb24KCgpkZWYgaW5fYm94KHBhcmFtZXRlcnMpOgogICAgcmV0dXJuIGFsbCgwIDw9IHQgPD0gMSBmb3IgdCBpbiBwYXJhbWV0ZXJzKQoKCmRlZiBmZWFzaWJsZV92ZXJ0aWNlcyhyb3dzLCByYW5rLCBzb2x1dGlvbik6CiAgICAiIiJGaW5kIGV2ZXJ5IGV4dHJlbWUgcG9pbnQgb2YgdGhlIHNvbHV0aW9uIHNldCBpbnNpZGUgWzAsMV1eNC4KCiAgICBGb3IgcmFuayByIDwgNCwgYSB2ZXJ0ZXggbmVlZHMgNC1yIGluZGVwZW5kZW50IGFkZGl0aW9uYWwgZXF1YXRpb25zCiAgICBmcm9tIHRoZSBib3ggZmFjZXMuIFRyeSBldmVyeSBzdWNoIGNob2ljZSB0X2kgPSAwIG9yIHRfaSA9IDEuIFRoaXMKICAgIGFsc28gZmluZHMgdmVydGljZXMgb24gbW9yZSB0aGFuIDQtciBmYWNlcy4gQSBub25lbXB0eSBib3VuZGVkCiAgICBwb2x5dG9wZSBhbHdheXMgaGFzIGEgdmVydGV4IGFuZCBpcyB0aGUgY29udmV4IGh1bGwgb2YgaXRzIHZlcnRpY2VzLgogICAgIiIiCiAgICBpZiByYW5rID09IDQ6CiAgICAgICAgcmV0dXJuIHtzb2x1dGlvbn0gaWYgaW5fYm94KHNvbHV0aW9uKSBlbHNlIHNldCgpCiAgICB2ZXJ0aWNlcyA9IHNldCgpCiAgICBmb3IgYXhlcyBpbiBjb21iaW5hdGlvbnMocmFuZ2UoNCksIDQgLSByYW5rKToKICAgICAgICBmb3IgZW5kcyBpbiBwcm9kdWN0KCgwLCAxKSwgcmVwZWF0PTQgLSByYW5rKToKICAgICAgICAgICAgZmFjZXMgPSBbVU5JVFNbaV0gKyAoZW5kLCkgZm9yIGksIGVuZCBpbiB6aXAoYXhlcywgZW5kcyldCiAgICAgICAgICAgIF8sIHZlcnRleCA9IHJlZHVjZV9zeXN0ZW0ocm93cyArIGZhY2VzKQogICAgICAgICAgICBpZiB2ZXJ0ZXggaXMgbm90IE5vbmUgYW5kIGluX2JveCh2ZXJ0ZXgpOgogICAgICAgICAgICAgICAgdmVydGljZXMuYWRkKHZlcnRleCkKICAgIHJldHVybiB2ZXJ0aWNlcwoKCmRlZiBjYW5vbmljYWwocG9pbnRzKToKICAgICIiIlN0YXJ0IGF0IHRoZSBsb3dlc3QgY29ybmVyLCBicmVha2luZyB0aWVzIHRvIHRoZSBsZWZ0LgoKICAgIEEgZml4ZWQgY2xvY2t3aXNlIHNxdWFyZSBoYXMgZm91ciBzdGFydGluZyBsYWJlbHMuIFJvdGF0aW5nIHRoZSB0dXBsZQogICAgdG8gdGhpcyB1bmlxdWUgZmlyc3QgY29ybmVyIHJlbW92ZXMgdGhhdCBhbWJpZ3VpdHkuIEF0IGEgcG9seWdvbiB2ZXJ0ZXgKICAgIGVpdGhlciBpbmNpZGVudCBlZGdlIGdpdmVzIHRoZSBzYW1lIGV4YWN0IGNvb3JkaW5hdGVzLCBzbyBib3RoIGNob2ljZXMKICAgIGFsc28geWllbGQgdGhlIHNhbWUgdHVwbGUuIERpZmZlcmVudCBzcXVhcmVzIGhhdmUgZGlmZmVyZW50IGNvcm5lciBzZXRzLgogICAgIiIiCiAgICBmaXJzdCA9IG1pbihyYW5nZSg0KSwga2V5PWxhbWJkYSBpOiAocG9pbnRzW2ldWzFdLCBwb2ludHNbaV1bMF0pKQogICAgcmV0dXJuIHBvaW50c1tmaXJzdDpdICsgcG9pbnRzWzpmaXJzdF0KCgpkZWYgZW51bWVyYXRlX3NxdWFyZXMoKToKICAgIHNxdWFyZXMgPSBDb3VudGVyKCkKICAgIHN0YXRzID0gQ291bnRlcigpCiAgICAjIEVkZ2VzIG1heSByZXBlYXQuIEZvciBpbnN0YW5jZSwgYm90aCBib3R0b20gY29ybmVycyBtYXkgc2hhcmUgdGhlIGJhc2UuCiAgICBmb3IgZWRnZXMgaW4gcHJvZHVjdChFREdFUywgcmVwZWF0PTQpOgogICAgICAgIHJvd3MgPSBzeXN0ZW0oZWRnZXMpCiAgICAgICAgcmFuaywgc29sdXRpb24gPSByZWR1Y2Vfc3lzdGVtKHJvd3MpCiAgICAgICAgaWYgcmFuayBpcyBOb25lOgogICAgICAgICAgICBzdGF0c1snaW5jb25zaXN0ZW50IGVxdWF0aW9ucyddICs9IDEKICAgICAgICAgICAgY29udGludWUKICAgICAgICB2ZXJ0aWNlcyA9IGZlYXNpYmxlX3ZlcnRpY2VzKHJvd3MsIHJhbmssIHNvbHV0aW9uKQogICAgICAgIGlmIG5vdCB2ZXJ0aWNlczoKICAgICAgICAgICAgc3RhdHNbJ291dHNpZGUgdGhlIGNsb3NlZCBlZGdlcyddICs9IDEKICAgICAgICAgICAgY29udGludWUKICAgICAgICBjb25maWd1cmF0aW9ucyA9IFtjb3JuZXJzKGVkZ2VzLCB0KSBmb3IgdCBpbiB2ZXJ0aWNlc10KICAgICAgICAjIEEgPSBCIGlzIGFuIGFmZmluZSBjb25kaXRpb24uIElmIHRydWUgYXQgYWxsIHZlcnRpY2VzIGl0IGhvbGRzCiAgICAgICAgIyB0aHJvdWdob3V0IHRoaXMgZmVhc2libGUgcG9seXRvcGUsIGdpdmluZyBvbmx5IHplcm8tc2l6ZSBzcXVhcmVzLgogICAgICAgIGlmIGFsbChwWzBdID09IHBbMV0gZm9yIHAgaW4gY29uZmlndXJhdGlvbnMpOgogICAgICAgICAgICBzdGF0c1snY29sbGFwc2VkIHNxdWFyZXMgb25seSddICs9IDEKICAgICAgICAgICAgY29udGludWUKICAgICAgICAjIElmIG9uZSB2ZXJ0ZXggaXMgYSBnZW51aW5lIHNxdWFyZSBhbmQgYW5vdGhlciB2ZXJ0ZXggZXhpc3RzLCB0aGUKICAgICAgICAjIHNlZ21lbnQgYmV0d2VlbiB0aGVtIGNvbnRhaW5zIGluZmluaXRlbHkgbWFueSBnZW51aW5lIHNxdWFyZXMuCiAgICAgICAgIyBFdmVyeSBlZGdlIGlzIG5vbmNvbnN0YW50LCBzbyBkaXN0aW5jdCBwYXJhbWV0ZXJzIGdpdmUgZGlzdGluY3QKICAgICAgICAjIGxhYmVsZWQgY29ybmVycy4gQSBzaW5nbGUgc3F1YXJlIGhhcyBvbmx5IGZvdXIgY2xvY2t3aXNlIGxhYmVscy4KICAgICAgICBpZiBsZW4odmVydGljZXMpID4gMToKICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignQSBjb250aW51b3VzIGZhbWlseSBvZiBzcXVhcmVzIGV4aXN0cyBvbiB0aGVzZSBlZGdlczogJwogICAgICAgICAgICAgICAgICAgICAgICAgICAgICsgcmVwcihlZGdlcykpCiAgICAgICAgcG9pbnRzID0gY29uZmlndXJhdGlvbnNbMF0KICAgICAgICBhc3NlcnQgZXJyb3JzKHBvaW50cykgPT0gT1JJR0lOIGFuZCBsZW4oc2V0KHBvaW50cykpID09IDQKICAgICAgICBzcXVhcmVzW2Nhbm9uaWNhbChwb2ludHMpXSArPSAxCiAgICAgICAgc3RhdHNbJ3Bvc2l0aXZlIHNxdWFyZSBhc3NpZ25tZW50cyddICs9IDEKICAgIHJldHVybiBzcXVhcmVzLCBzdGF0cwoKCmRlZiBzaWRlX3NxdWFyZWQocG9pbnRzKToKICAgICh4LCB5KSwgKHUsIHYpID0gcG9pbnRzWzoyXQogICAgcmV0dXJuICh1IC0geCkgKiogMiArICh2IC0geSkgKiogMgoKCmRlZiBtYWluKCk6CiAgICBzcXVhcmVzLCBzdGF0cyA9IGVudW1lcmF0ZV9zcXVhcmVzKCkKICAgIHByaW50KCdPcmRlcmVkIGVkZ2UgYXNzaWdubWVudHM6Jywgc3VtKHN0YXRzLnZhbHVlcygpKSkKICAgIGZvciBsYWJlbCwgY291bnQgaW4gc29ydGVkKHN0YXRzLml0ZW1zKCkpOgogICAgICAgIHByaW50KCcgJywgbGFiZWwsIGNvdW50KQogICAgcHJpbnQoJ0Rpc3RpbmN0IHNxdWFyZXM6JywgbGVuKHNxdWFyZXMpKQogICAgIyBMaXN0IHVwcmlnaHQgc3F1YXJlcyBmaXJzdCwgdGhlbiB0aWx0ZWQgb25lcywgYnkgZGVjcmVhc2luZyBEIGNvb3JkaW5hdGUuCiAgICBkZWYgZGlzcGxheV9vcmRlcihzKToKICAgICAgICByZXR1cm4gKHNbMV1bMF0gIT0gc1swXVswXSwgLXNbM11bMF0sIHMpCgogICAgZm9yIGksIHMgaW4gZW51bWVyYXRlKHNvcnRlZChzcXVhcmVzLCBrZXk9ZGlzcGxheV9vcmRlciksIDEpOgogICAgICAgIGxhYmVscyA9ICcgICcuam9pbihmJ3tuYW1lfT0oe3h9LHt5fSknIGZvciBuYW1lLCAoeCwgeSkgaW4gemlwKCdBQkNEJywgcykpCiAgICAgICAgcHJpbnQoZid7aX0uIHtsYWJlbHN9ICBzaWRlXjI9e3NpZGVfc3F1YXJlZChzKX0gIGFzc2lnbm1lbnRzPXtzcXVhcmVzW3NdfScpCgoKaWYgX19uYW1lX18gPT0gJ19fbWFpbl9fJzoKICAgIG1haW4oKQo=">Download the Python program</a> or copy the source below. Run <code>python3 verify_squares.py</code> in the same folder. It uses the Python standard library and prints the coordinates and area of each square.</p><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Count the squares on Bhadra&#x27;s five-sided boundary using rational arithmetic.
+
+Run with Python 3, for example:  python3 verify_squares.py
+No packages, inputs, samples or rounding tolerances are needed.
+
+Only vertices must touch the boundary. A square&#x27;s sides may leave the region.
+The labels A, B, C, D run clockwise. Every square permits this labeling, so
+we can use a clockwise quarter-turn throughout.
+&quot;&quot;&quot;
+
+from collections import Counter
+from fractions import Fraction
+from itertools import combinations, product
+
+
+POLYGON = ((0, 0), (16, 0), (7, 6), (5, 2), (2, 4))
+EDGES = tuple(zip(POLYGON, POLYGON[1:] + POLYGON[:1]))
+ORIGIN = (0, 0, 0, 0)
+UNITS = tuple(tuple(int(i == j) for i in range(4)) for j in range(4))
+
+
+def point(edge, t):
+    &quot;&quot;&quot;The closed edge from P to Q consists of the points P + t(Q-P), 0 &lt;= t &lt;= 1.&quot;&quot;&quot;
+    (x, y), (u, v) = edge
+    return (x + t * (u - x), y + t * (v - y))
+
+
+def corners(edges, parameters):
+    return tuple(point(edge, t) for edge, t in zip(edges, parameters))
+
+
+def errors(points):
+    &quot;&quot;&quot;Four zeros mean BC and AD both equal AB turned clockwise by 90 degrees.&quot;&quot;&quot;
+    (ax, ay), (bx, by), (cx, cy), (dx, dy) = points
+    rx, ry = by - ay, ax - bx
+    return (cx - bx - rx, cy - by - ry, dx - ax - rx, dy - ay - ry)
+
+
+def system(edges):
+    &quot;&quot;&quot;Build the four linear equations for the four edge parameters.
+
+    The error vector is affine: F(t) = F(0) + M t. Evaluating F at the
+    four coordinate unit vectors gives the columns of M exactly.
+    &quot;&quot;&quot;
+    offset = errors(corners(edges, ORIGIN))
+    columns = [errors(corners(edges, unit)) for unit in UNITS]
+    return [tuple(value - base for value in row) + (-base,)
+            for base, row in zip(offset, zip(*columns))]
+
+
+def reduce_system(rows):
+    &quot;&quot;&quot;Return (rank, solution) or (None, None) for an inconsistent system.
+
+    A consistent system of rank below four has no unique linear solution.
+    Its intersection with the closed parameter box is handled separately.
+    &quot;&quot;&quot;
+    matrix = [list(map(Fraction, row)) for row in rows]
+    rank = 0
+    for col in range(4):
+        pivot = next((i for i in range(rank, len(matrix)) if matrix[i][col]), None)
+        if pivot is None:
+            continue
+        matrix[pivot], matrix[rank] = matrix[rank], matrix[pivot]
+        factor = matrix[rank][col]
+        matrix[rank] = [value / factor for value in matrix[rank]]
+        for i, row in enumerate(matrix):
+            if i != rank and row[col]:
+                matrix[i] = [v - row[col] * w for v, w in zip(row, matrix[rank])]
+        rank += 1
+    if any(row[-1] for row in matrix[rank:]):
+        return None, None
+    solution = tuple(row[-1] for row in matrix[:4]) if rank == 4 else None
+    return rank, solution
+
+
+def in_box(parameters):
+    return all(0 &lt;= t &lt;= 1 for t in parameters)
+
+
+def feasible_vertices(rows, rank, solution):
+    &quot;&quot;&quot;Find every extreme point of the solution set inside [0,1]^4.
+
+    For rank r &lt; 4, a vertex needs 4-r independent additional equations
+    from the box faces. Try every such choice t_i = 0 or t_i = 1. This
+    also finds vertices on more than 4-r faces. A nonempty bounded
+    polytope always has a vertex and is the convex hull of its vertices.
+    &quot;&quot;&quot;
+    if rank == 4:
+        return {solution} if in_box(solution) else set()
+    vertices = set()
+    for axes in combinations(range(4), 4 - rank):
+        for ends in product((0, 1), repeat=4 - rank):
+            faces = [UNITS[i] + (end,) for i, end in zip(axes, ends)]
+            _, vertex = reduce_system(rows + faces)
+            if vertex is not None and in_box(vertex):
+                vertices.add(vertex)
+    return vertices
+
+
+def canonical(points):
+    &quot;&quot;&quot;Start at the lowest corner, breaking ties to the left.
+
+    A fixed clockwise square has four starting labels. Rotating the tuple
+    to this unique first corner removes that ambiguity. At a polygon vertex
+    either incident edge gives the same exact coordinates, so both choices
+    also yield the same tuple. Different squares have different corner sets.
+    &quot;&quot;&quot;
+    first = min(range(4), key=lambda i: (points[i][1], points[i][0]))
+    return points[first:] + points[:first]
+
+
+def enumerate_squares():
+    squares = Counter()
+    stats = Counter()
+    # Edges may repeat. For instance, both bottom corners may share the base.
+    for edges in product(EDGES, repeat=4):
+        rows = system(edges)
+        rank, solution = reduce_system(rows)
+        if rank is None:
+            stats[&#x27;inconsistent equations&#x27;] += 1
+            continue
+        vertices = feasible_vertices(rows, rank, solution)
+        if not vertices:
+            stats[&#x27;outside the closed edges&#x27;] += 1
+            continue
+        configurations = [corners(edges, t) for t in vertices]
+        # A = B is an affine condition. If true at all vertices it holds
+        # throughout this feasible polytope, giving only zero-size squares.
+        if all(p[0] == p[1] for p in configurations):
+            stats[&#x27;collapsed squares only&#x27;] += 1
+            continue
+        # If one vertex is a genuine square and another vertex exists, the
+        # segment between them contains infinitely many genuine squares.
+        # Every edge is nonconstant, so distinct parameters give distinct
+        # labeled corners. A single square has only four clockwise labels.
+        if len(vertices) &gt; 1:
+            raise ValueError(&#x27;A continuous family of squares exists on these edges: &#x27;
+                             + repr(edges))
+        points = configurations[0]
+        assert errors(points) == ORIGIN and len(set(points)) == 4
+        squares[canonical(points)] += 1
+        stats[&#x27;positive square assignments&#x27;] += 1
+    return squares, stats
+
+
+def side_squared(points):
+    (x, y), (u, v) = points[:2]
+    return (u - x) ** 2 + (v - y) ** 2
+
+
+def main():
+    squares, stats = enumerate_squares()
+    print(&#x27;Ordered edge assignments:&#x27;, sum(stats.values()))
+    for label, count in sorted(stats.items()):
+        print(&#x27; &#x27;, label, count)
+    print(&#x27;Distinct squares:&#x27;, len(squares))
+    # List upright squares first, then tilted ones, by decreasing D coordinate.
+    def display_order(s):
+        return (s[1][0] != s[0][0], -s[3][0], s)
+
+    for i, s in enumerate(sorted(squares, key=display_order), 1):
+        labels = &#x27;  &#x27;.join(f&#x27;{name}=({x},{y})&#x27; for name, (x, y) in zip(&#x27;ABCD&#x27;, s))
+        print(f&#x27;{i}. {labels}  side^2={side_squared(s)}  assignments={squares[s]}&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details>
+```
+
+## When do both corners touch?
+
+Focus on **square 4**, the first tilted square in Figure 3. As we move A and B, its angle, size and center change. Both C and D approach the long slope on the right.
+
+Fix B at (5.15, 2.30) and slide A to the right along the base.
+
+- At **8.55**, C touches. D is still inside by 1/30 of a unit vertically.
+- At **8.57**, D touches. C is already outside by 1/50 of a unit vertically.
+
+Both corners crossed the edge, each at a different position of A. Now choose **D touches** and select **Keep D on the edge as B moves**. Move B slowly to the left. A adjusts to keep D on the slope while C passes from outside to inside. Choose **Both touch** to see the exact crossing.
+
+```{=html}
+<figure class="bh-plate" id="bh-contact" aria-label="Testing the two constructed corners of square 4">
+<style>
+#bh-contact{border:1px solid var(--bh-fine);padding:clamp(.74rem,2.3vw,1.25rem);border-radius:.65rem}
+#bh-contact .bc-panels,#bh-contact .bc-sliders{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,255px),1fr))}
+#bh-contact .bc-heading{font-weight:650;text-align:center;margin:.3rem 0 .35rem}
+#bh-contact .bc-note{font-size:.83rem;line-height:1.4;color:var(--bh-muted);text-align:center}
+#bh-contact .bc-panel{min-width:0}
+#bh-contact .bc-line{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+#bh-contact .bc-presets{display:flex;flex-wrap:wrap;gap:.38rem;margin-top:.92rem}
+#bh-contact button{font:560 .88rem/1.5 system-ui,sans-serif;cursor:pointer;padding:.44em .87em;border-radius:.42rem;background:var(--bh-paper);border:1px solid var(--bh-fine);color:var(--bh-ink)}
+#bh-contact button:hover{border-color:var(--bh-green)}
+#bh-contact button[aria-pressed="true"]{color:var(--bh-paper);background:var(--bh-green);border-color:var(--bh-green)}
+#bh-contact input{accent-color:var(--bh-green);appearance:auto;cursor:pointer}
+#bh-contact input[type=range]{width:100%;margin:.24rem 0 0;height:1.4rem;padding:0;display:block}
+#bh-contact input:disabled{opacity:.45;cursor:default}
+#bh-contact input[type=checkbox]{width:1.05rem;height:1.05rem;margin:0}
+#bh-contact .bc-lock{display:flex;align-items:center;gap:.48rem;margin:.8rem 0 .1rem;font-weight:550;cursor:pointer}
+#bh-contact .bc-sliders{border-top:1px solid var(--bh-fine);padding-top:.9rem;margin-top:1.1rem}
+#bh-contact .bc-sliders label{font-weight:550}
+#bh-contact output,#bh-contact .bc-result{color:var(--bh-green);font-variant-numeric:tabular-nums;font-weight:600;font-size:.93rem}
+#bh-contact .bc-result{margin:.8rem 0 .2rem;line-height:1.6}
+#bh-contact text{font-size:13px;dominant-baseline:central;text-anchor:middle}
+#bh-contact .bc-key{font-size:12px;font-weight:550;fill:var(--bh-muted)}
+#bh-contact .bc-c{fill:var(--bh-gold)}
+#bh-contact .bc-d{fill:var(--bh-blue)}
+#bh-contact .bc-status{font-size:.85rem;font-variant-numeric:tabular-nums;margin-top:.18rem}
+#bh-contact .bc-aside{color:var(--bh-muted);font-size:.85rem;line-height:1.45;margin-top:.25rem}
+.bh-method .bh-scroll{overflow-x:auto}
+.bh-method .bh-scroll th,.bh-method .bh-scroll td{text-align:left;white-space:nowrap}
+@media print{#bh-contact .bc-controls{display:none}#bh-contact .bc-panels{grid-template-columns:1fr 1fr}}
+</style>
+<div class="bc-panels">
+<div class="bc-panel"><div class="bc-heading">On the carving</div>
+<svg viewBox="0 0 320 220" role="img" aria-label="A and B on the carving and their two constructed corners C and D">
+<path d="M8 166 L46 90 L103 128 L141 52 L312 166 Z" fill="var(--bh-ink)" fill-opacity=".04" stroke="var(--bh-ink)" stroke-linejoin="round" stroke-width="2"/>
+<path d="M103 128 L141 52 M8 166 H312" stroke="var(--bh-blue)" opacity=".35" stroke-width="3"/>
+<path d="M141 52 L312 166" stroke="var(--bh-gold)" stroke-width="2.5"/>
+<g id="bc-square"><polygon points="170.45000000000002,166 105.85000000000001,122.29999999999998 149.55,57.699999999999974 214.15000000000003,101.39999999999999" stroke="var(--bh-blue)" stroke-width="2.4" fill="var(--bh-blue)" fill-opacity=".10"/><circle cx="170.45000000000002" cy="166" r="5" stroke="var(--bh-paper)" stroke-width="2.2" fill="var(--bh-blue)"/><text x="170.45000000000002" y="183">A</text><circle cx="105.85000000000001" cy="122.29999999999998" r="5" stroke="var(--bh-paper)" stroke-width="2.2" fill="var(--bh-blue)"/><text x="89.85000000000001" y="108.29999999999998">B</text><circle cx="149.55" cy="57.699999999999974" r="5" stroke="var(--bh-paper)" stroke-width="2.2" fill="var(--bh-gold)"/><text x="158.55" y="43.699999999999974">C</text><circle cx="214.15000000000003" cy="101.39999999999999" r="5" stroke="var(--bh-gold)" stroke-width="2.2" fill="var(--bh-paper)"/><text x="230.15000000000003" y="95.39999999999999">D</text></g>
+</svg>
+<div class="bc-note">An open circle marks a miss. Compare the gaps below.</div>
+</div>
+<div class="bc-panel"><div class="bc-heading">Every starting pair in the test</div>
+<svg viewBox="0 0 320 220" role="img" aria-label="The contact lines for C and D cross at the ring. The moving dot records the selected positions of A and B.">
+<rect x="53" y="23" width="240" height="160" fill="var(--bh-ink)" fill-opacity=".025" stroke="var(--bh-muted)" stroke-width="1.2"/>
+<path d="M53 67.44444444 L293 134.11111111" stroke="var(--bh-gold)" stroke-width="2.8"/>
+<path d="M149 23 L187.4 183" stroke="var(--bh-blue)" stroke-width="2.8"/>
+<text x="244" y="144" class="bc-c">C touches</text>
+<text x="205" y="42" class="bc-d">D touches</text>
+<g class="bc-axis">
+<text class="bc-key" x="30" y="23">5.20</text><text class="bc-key" x="30" y="183">5.08</text>
+<text class="bc-key" x="53" y="200">8.50</text><text class="bc-key" x="293" y="200">8.65</text>
+<text class="bc-key" x="173" y="202">A along the base</text><text class="bc-key" transform="translate(26 103) rotate(-90)">B along the edge</text>
+</g>
+<g id="bc-dot"><path d="M53 89.66666666666644 H293 M133.00000000000114 23 V183" stroke="var(--bh-ink)" stroke-width="1.2" stroke-dasharray="4 4" opacity=".65"/><circle cx="167.28571428571388" cy="99.19047619047593" r="8" fill="none" stroke="var(--bh-green)" stroke-width="2.5"/><circle cx="133.00000000000114" cy="89.66666666666644" r="5" stroke="var(--bh-paper)" stroke-width="1.7" fill="var(--bh-ink)"/></g>
+</svg>
+<div class="bc-note">The dot shows the chosen pair. The ring marks both contacts.</div>
+</div>
+</div>
+<svg style="max-width:560px;margin-top:.46rem" role="img" aria-label="Magnified gaps from the sloping edge. At contact the marker is on the center line." viewBox="0 0 346 72">
+<text class="bc-key" x="58" y="11">Inside</text><text class="bc-key" x="173" y="11">On edge</text><text class="bc-key" x="288" y="11">Outside</text>
+<path d="M33 33 H313 M33 56 H313" fill="none" stroke="var(--bh-fine)" stroke-width="2.5"/>
+<text x="16" y="33">C</text><text x="16" y="56">D</text>
+<path d="M173 21 V68" stroke="var(--bh-muted)" stroke-dasharray="3,2" stroke-width="1.5"/>
+<g id="bc-gauge"><path d="M173 33 H173" stroke="var(--bh-green)" stroke-width="3.5"/><circle cx="173" cy="33" r="5" stroke="var(--bh-green)" stroke-width="2.2" fill="var(--bh-green)"/><path d="M173 56 H155.99999999999977" stroke="var(--bh-blue)" stroke-width="3.5"/><circle cx="155.99999999999977" cy="56" r="5" stroke="var(--bh-blue)" stroke-width="2.2" fill="var(--bh-paper)"/></g>
+</svg>
+<div class="bc-controls">
+<div class="bc-sliders">
+<div><div class="bc-line"><label for="bc-a">A position</label><output id="bc-ao" for="bc-a">8.55000</output></div>
+<input type="range" id="bc-a" min="8.5" max="8.65" step="any" value="8.55"></div>
+<div><div class="bc-line"><label for="bc-b">B position</label><output id="bc-bo" for="bc-b">5.15000</output></div>
+<input type="range" id="bc-b" min="5.08" max="5.20" step="any" value="5.15"></div>
+</div>
+<label class="bc-lock"><input type="checkbox" id="bc-hold">Keep D on the edge as B moves</label>
+<div class="bc-presets">
+<button type="button" id="bc-first" aria-pressed="true">C touches</button>
+<button type="button" id="bc-second" aria-pressed="false">D touches</button>
+<button type="button" id="bc-both" aria-pressed="false">Both touch</button>
+</div>
+</div>
+<div aria-live="polite" aria-atomic="true">
+<div id="bc-read" class="bc-result">C on edge · D inside</div>
+<div id="bc-gaps" class="bc-status">Vertical gaps &nbsp; C 0 · D −0.03333</div>
+</div>
+<div class="bc-aside">A positive gap means above the sloping edge. A negative gap means below it. Both controls use horizontal positions.</div>
+<noscript>The diagram shows the first contact. The coordinates of all three trials appear in the text.</noscript>
+<figcaption>Figure 4. Each place on the map stands for one complete square. Moving along the blue line keeps D on the carving. Where the two lines meet, C is on the carving too.</figcaption>
+<script>
+(function(){
+  'use strict';
+  const pick=id=>document.getElementById('bc-'+id);
+  const sa=pick('a'),sb=pick('b'),hold=pick('hold');
+  const presets=[[8.55,5.15],[8.57,5.15],[60/7,36/7]], keys=['first','second','both'];
+  let a=8.55,b=5.15;
+  const tiny=v=>Math.abs(v)<1e-11;
+  const position=(v,x)=>tiny(v-x/7)?x+'/7 ≈ '+v.toFixed(5):v.toFixed(5);
+  const status=g=>tiny(g)?'on edge':g<0?'inside':'outside';
+  const fmt=g=>tiny(g)?'0':(g<0?'−':'+')+(Math.abs(g)<0.00001?Math.abs(g).toExponential(2):Math.abs(g).toFixed(5));
+  const ink='var(--bh-ink)',paper='var(--bh-paper)',blue='var(--bh-blue)',gold='var(--bh-gold)',green='var(--bh-green)';
+  function draw(){
+    if(hold.checked) a=(48-b)/5;
+    sa.disabled=hold.checked;
+    sa.value=a; sb.value=b;
+    pick('ao').textContent=position(a,60);
+    pick('bo').textContent=position(b,36);
+    const cgap=(3*a+9*b-72)/3, dgap=(5*a+b-48)/3;
+    const pts=[[a,0],[b,2*b-8],[3*b-8,a+b-8],[a+2*b-8,a-b]].map(([x,y])=>[8+19*x,166-19*y]);
+    const stroke=tiny(cgap)&&tiny(dgap)?green:blue;
+    let shape='<polygon points="'+pts.map(pt=>pt.join(',')).join(' ')+'" stroke="'+stroke+'" stroke-width="2.4" fill="'+stroke+'" fill-opacity=".10"/>';
+    pts.forEach(([x,y],i)=>{
+      const [dx,dy]=[[0,17],[-16,-14],[9,-14],[16,-6]][i];
+      const color=i<2?blue:gold;
+      const hit=i<2||tiny(i===2?cgap:dgap);
+      shape+='<circle cx="'+x+'" cy="'+y+'" r="5" stroke="'+(hit?paper:color)+'" stroke-width="2.2" fill="'+(hit?color:paper)+'"/><text x="'+(x+dx)+'" y="'+(y+dy)+'">'+'ABCD'[i]+'</text>';
+    });
+    pick('square').innerHTML=shape;
+    const X=v=>53+1600*(v-8.5),Y=v=>23+(5.2-v)*(160/.12);
+    const x=X(a),y=Y(b);
+    pick('dot').innerHTML='<path d="M53 '+y+' H293 M'+x+' 23 V183" stroke="'+ink+'" stroke-width="1.2" stroke-dasharray="4 4" opacity=".65"/><circle cx="'+X(60/7)+'" cy="'+Y(36/7)+'" r="8" fill="none" stroke="'+green+'" stroke-width="2.5"/><circle cx="'+x+'" cy="'+y+'" r="5" stroke="'+paper+'" stroke-width="1.7" fill="'+ink+'"/>';
+    pick('gauge').innerHTML=[cgap,dgap].map((g,i)=>{
+      const yy=33+23*i, xx=173+510*g, col=tiny(g)?green:i===0?gold:blue;
+      return '<path d="M173 '+yy+' H'+xx+'" stroke="'+col+'" stroke-width="3.5"/><circle cx="'+xx+'" cy="'+yy+'" r="5" stroke="'+col+'" stroke-width="2.2" fill="'+(tiny(g)?col:paper)+'"/>';
+    }).join('');
+    pick('read').textContent=tiny(cgap)&&tiny(dgap)?'All four corners on the carving · square 4':'C '+status(cgap)+' · D '+status(dgap);
+    pick('gaps').textContent='Vertical gaps   C '+fmt(cgap)+' · D '+fmt(dgap);
+    keys.forEach((key,i)=>pick(key).setAttribute('aria-pressed',String(tiny(a-presets[i][0])&&tiny(b-presets[i][1]))));
+  }
+  sa.addEventListener('input',()=>{a=Number(sa.value);draw()});
+  sb.addEventListener('input',()=>{b=Number(sb.value);draw()});
+  hold.addEventListener('change',draw);
+  keys.forEach((key,i)=>pick(key).addEventListener('click',()=>{
+    if(i===0) hold.checked=false;
+    [a,b]=presets[i];draw();
+  }));
+  draw();
+})();
+</script>
+</figure>
+```
+
+### Reading the map
+
+On the map of starting pairs, read across for A’s position on the base and upward for B’s horizontal position on the rising edge. Each point of this map represents one ordered pair and therefore one complete square.
+
+Follow the blue line from bottom to top. D stays on the edge while C changes from inside to outside. Where the lines meet, both corners touch. Throughout this small map A and B remain at least 3.30 units apart horizontally, so the square cannot shrink to a point.
+
+| Corner | Horizontal position | Height |
+|:---|---:|---:|
+| A | 60/7 | 0 |
+| B | 36/7 | 16/7 |
+| C | 52/7 | 40/7 |
+| D | 76/7 | 24/7 |
+
+To check the construction by eye, read the coordinates in sevenths of a unit. From A to B we move 24 sevenths left and 16 sevenths up. A clockwise quarter-turn changes this to 16 sevenths right and 24 sevenths up. Carry that movement from A to D and from B to C. Both new corners lie exactly on the long slope.
+
+```{=html}
+<details class="bh-method"><summary>Check the two crossings and the signs along all four sides</summary>
+<p>Use a for the horizontal position of A, from 8.50 to 8.65. Use b for the horizontal position of B, from 5.08 to 5.20. The rising edge gives B = (b, 2b − 8). A quarter-turn of AB gives the displacement (2b − 8, a − b).</p>
+<p>Carrying it from B gives C = (3b − 8, a + b − 8). Carrying it from A gives D = (a + 2b − 8, a − b). Both stay above the base and between horizontal positions 7 and 16. On this interval the upper edge is the line 2x + 3y = 32.</p>
+<p>Substituting each corner into 2x + 3y − 32 gives three times its vertical gap. For C the result is <strong>3a + 9b − 72</strong>. For D it is <strong>5a + b − 48</strong>. A negative result means inside. Setting b = 5.15 gives the two separate crossings at a = 8.55 and a = 8.57.</p>
+<p>Keep D on the line by setting a = (48 − b)/5. The expression for C becomes (42b − 216)/5. It vanishes at b = 36/7, which gives a = 60/7. The side length is √832 / 7, about 4.12 units.</p>
+<p>Each gap increases with both a and b. We can therefore check an entire side of the map by testing its least favorable endpoint.</p>
+<div class="bh-scroll"><table><thead><tr><th>Side of map</th><th>Corner</th><th>Three times the gap</th></tr></thead><tbody>
+<tr><td>Left, a = 8.50</td><td>D</td><td>At most −0.30</td></tr>
+<tr><td>Right, a = 8.65</td><td>D</td><td>At least +0.33</td></tr>
+<tr><td>Bottom, b = 5.08</td><td>C</td><td>At most −0.33</td></tr>
+<tr><td>Top, b = 5.20</td><td>C</td><td>At least +0.30</td></tr>
+</tbody></table></div>
+<p>The drawing treats gaps below 10<sup>−11</sup> in absolute value as zero to allow for rounding. The fractions above establish the exact contacts.</p>
+</details>
+```
+
+## Reversibility
+
+We have read the square from A and B. What happens if we begin at C and D?
+
+CD has the same length as AB and runs in the opposite direction. Its clockwise quarter-turn therefore reverses the movement we just made. Carry that movement from C to B and from D to A. **The opposite side gives us back both starting points.**
+
+```{=html}
+<figure class="bh-plate" id="bh-opposite-sides">
+<div class="bh-plates bh-pair">
+<div class="bh-tile"><svg viewBox="0 0 304 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Start from A and B. Carry A to D and B to C."><path d="M18.600,108.167 L65.000,139.100 L123.000,23.100 L285.400,131.367 M18.600,197.100 L285.400,197.100" fill="none" stroke="var(--bh-ink)" opacity=".48" stroke-width="1.8" stroke-linejoin="round"/><polygon points="168.571,197.100 69.143,130.814 135.429,31.386 234.857,97.671" fill="var(--bh-green)" fill-opacity=".055"/><path d="M168.571,197.100 L69.143,130.814" fill="none" stroke="var(--bh-blue)" stroke-width="4.4" stroke-linecap="round" /><path d="M135.429,31.386 L234.857,97.671" fill="none" stroke="var(--bh-gold)" stroke-width="3.2" stroke-linecap="round" /><path d="M168.571,197.100 L234.857,97.671" fill="none" stroke="var(--bh-green)" stroke-width="2.5" stroke-linecap="round" /><path d="M69.143,130.814 L135.429,31.386" fill="none" stroke="var(--bh-green)" stroke-width="2.5" stroke-linecap="round" /><path d="M211.044,143.847 L212.320,131.477 L201.392,137.412 Z" fill="var(--bh-green)"/><path d="M111.616,77.561 L112.891,65.191 L101.964,71.127 Z" fill="var(--bh-green)"/><path d="M157.137,189.477 L164.760,178.043" fill="none" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round" /><path d="M176.194,185.666 L164.760,178.043" fill="none" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round" /><path d="M80.577,138.437 L88.200,127.003" fill="none" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round" /><path d="M76.766,119.380 L88.200,127.003" fill="none" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round" /><circle cx="168.571" cy="197.100" r="5.5" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="2"/><text style="font-size:15px" x="168.57" y="214.10" text-anchor="middle" dominant-baseline="central">A</text><circle cx="69.143" cy="130.814" r="5.5" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="2"/><text style="font-size:15px" x="53.14" y="117.81" text-anchor="middle" dominant-baseline="central">B</text><circle cx="135.429" cy="31.386" r="5.5" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="2"/><text style="font-size:15px" x="141.43" y="15.39" text-anchor="middle" dominant-baseline="central">C</text><circle cx="234.857" cy="97.671" r="5.5" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="2"/><text style="font-size:15px" x="252.86" y="89.67" text-anchor="middle" dominant-baseline="central">D</text></svg>
+<span class="bh-label">Start from A and B<small>Carry A to D and B to C</small></span></div>
+<div class="bh-tile"><svg viewBox="0 0 304 232" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Start from C and D. Carry C to B and D to A."><path d="M18.600,108.167 L65.000,139.100 L123.000,23.100 L285.400,131.367 M18.600,197.100 L285.400,197.100" fill="none" stroke="var(--bh-ink)" opacity=".48" stroke-width="1.8" stroke-linejoin="round"/><polygon points="168.571,197.100 69.143,130.814 135.429,31.386 234.857,97.671" fill="var(--bh-green)" fill-opacity=".055"/><path d="M135.429,31.386 L234.857,97.671" fill="none" stroke="var(--bh-blue)" stroke-width="4.4" stroke-linecap="round" /><path d="M168.571,197.100 L69.143,130.814" fill="none" stroke="var(--bh-gold)" stroke-width="3.2" stroke-linecap="round" /><path d="M135.429,31.386 L69.143,130.814" fill="none" stroke="var(--bh-green)" stroke-width="2.5" stroke-linecap="round" /><path d="M234.857,97.671 L168.571,197.100" fill="none" stroke="var(--bh-green)" stroke-width="2.5" stroke-linecap="round" /><path d="M92.956,84.639 L91.680,97.009 L102.608,91.073 Z" fill="var(--bh-green)"/><path d="M192.384,150.924 L191.109,163.294 L202.036,157.359 Z" fill="var(--bh-green)"/><path d="M146.863,39.009 L139.240,50.443" fill="none" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round" /><path d="M127.806,42.820 L139.240,50.443" fill="none" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round" /><path d="M223.423,90.049 L215.800,101.483" fill="none" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round" /><path d="M227.234,109.106 L215.800,101.483" fill="none" stroke="var(--bh-ink)" stroke-width="1.3" stroke-linecap="round" /><circle cx="168.571" cy="197.100" r="5.5" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="2"/><text style="font-size:15px" x="168.57" y="214.10" text-anchor="middle" dominant-baseline="central">A</text><circle cx="69.143" cy="130.814" r="5.5" fill="var(--bh-gold)" stroke="var(--bh-paper)" stroke-width="2"/><text style="font-size:15px" x="53.14" y="117.81" text-anchor="middle" dominant-baseline="central">B</text><circle cx="135.429" cy="31.386" r="5.5" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="2"/><text style="font-size:15px" x="141.43" y="15.39" text-anchor="middle" dominant-baseline="central">C</text><circle cx="234.857" cy="97.671" r="5.5" fill="var(--bh-blue)" stroke="var(--bh-paper)" stroke-width="2"/><text style="font-size:15px" x="252.86" y="89.67" text-anchor="middle" dominant-baseline="central">D</text></svg>
+<span class="bh-label">Start from C and D<small>Carry C to B and D to A</small></span></div>
+</div>
+<figcaption>Figure 5. Two readings of the same tilted square. Blue marks the starting side and ochre marks the opposite side. The green arrows reverse when we begin on CD. The grey lines show the nearby edges of the carving.</figcaption>
+</figure>
+```
+
+There are two different operations here. Starting with B then A builds the other square on AB. Starting with C then D brings us back to the original square.
+
+This return works for every square in the plane, even one that misses the carving. We can test something stronger by choosing C and D afresh on the carved edge and using them to find A and B.
+
+### Starting on the other two portions
+
+For the five-sided carving, we can keep three contacts while moving just one point.
+
+1. Choose D on the outline. Measure its height above the base.
+2. From D, move left by that same distance. At the resulting horizontal position, mark C on the upper edge. If the vertical line misses that edge, move D onward.
+3. Complete the square from CD. Keep positions where C and D are distinct and A lies on the base segment.
+4. Watch B. If it passes continuously from outside to inside while the other three contacts persist, all four corners must touch somewhere along the way.
+
+**Why does A stay on the base?** The horizontal distance from C to D equals the height of D. Turning CD clockwise makes that distance the downward movement from D to A. It carries A exactly to the level of the base. When D is already on the base, C is directly above it.
+
+```{=html}
+<figure class="br-card" id="br-reverse">
+<div class="br-row br-act">
+<strong>Choose a square</strong>
+<div class="br-btns" role="group" aria-label="Square to explore"><button type="button" aria-label="Square 1" id="br-pick0" aria-pressed="false">1</button><button type="button" aria-label="Square 2" id="br-pick1" aria-pressed="false">2</button><button type="button" aria-label="Square 3" id="br-pick2" aria-pressed="false">3</button><button type="button" aria-label="Square 4" id="br-pick3" aria-pressed="true">4</button><button type="button" aria-label="Square 5" id="br-pick4" aria-pressed="false">5</button><button type="button" aria-label="Square 6" id="br-pick5" aria-pressed="false">6</button><button type="button" aria-label="Square 7" id="br-pick6" aria-pressed="false">7</button></div>
+</div>
+<div class="br-key"><span style="color:var(--r-blue)">● &nbsp;Chosen C and D</span><span style="color:var(--r-gold)">● &nbsp;Constructed A and B</span></div>
+<svg role="img" viewBox="0 0 540 260" aria-label="The reverse square on the five-sided outline. An unfilled circle marks B when it misses.">
+<path d="M30 216 L90 96 L180 156 L240 36 L510 216 Z" fill="var(--r-ink)" fill-opacity=".04" stroke="var(--r-ink)" stroke-width="2.2" stroke-linejoin="round"/>
+<g id="br-scene"><polygon points="286.4,216 183.2,147.2 252,44 355.2,112.8" fill="var(--r-blue)" fill-opacity=".10" stroke="var(--r-blue)" stroke-linejoin="round" stroke-width="2.8"/><path d="M183.2 147.2 L183.2 149.60000000000002" fill="none" stroke="var(--r-gold)" stroke-width="2.8" stroke-dasharray="2 2"/><path d="M177.2 149.60000000000002h12" stroke="var(--r-gold)" stroke-width="1.6"/><circle cx="286.4" cy="216" r="6.3" stroke="var(--r-bg)" stroke-width="2.5" fill="var(--r-gold)"/><text x="282.4" y="238">A</text><circle cx="183.2" cy="147.2" r="6.3" stroke="var(--r-gold)" stroke-width="2.5" fill="var(--r-bg)"/><text x="166.2" y="127.19999999999999">B</text><circle cx="252" cy="44" r="6.3" stroke="var(--r-bg)" stroke-width="2.5" fill="var(--r-blue)"/><text x="263" y="26">C</text><circle cx="355.2" cy="112.8" r="6.3" stroke="var(--r-bg)" stroke-width="2.5" fill="var(--r-blue)"/><text x="372.2" y="123.8">D</text></g>
+</svg>
+<div class="br-row"><label for="br-slide">D along the horizontal axis</label><output for="br-slide" id="br-pos">10.84000</output></div>
+<div class="br-act">
+<input id="br-slide" type="range" min="-100" max="100" value="-100" step="1">
+<div class="br-btns"><button id="br-before" type="button">Before</button><button class="br-primary" id="br-hit" type="button">All four touch</button><button id="br-after" type="button">After</button></div>
+</div>
+<div id="br-status" role="status" aria-live="polite" style="margin-top:.9rem">B outside by 0.08000 unit</div>
+<div class="br-instr" id="br-info">A stays on the base. C and D sit on the long slope.</div>
+<noscript>The static view is the first trial for square 4. The table below records the crossing.</noscript>
+<figcaption>Figure 6. Move D and watch B. The dashed line measures the vertical gap between B and the upper edge. The size of the open marker makes even a small miss visible. The seven views zoom in on positions found by the exact search below.</figcaption>
+<script>
+(function(){
+'use strict';
+const get=k=>document.getElementById('br-'+k);
+const events=[{"x":10.0,"c":"10","label":"10","base":true,"left":0.05,"right":0.05},{"x":6.0,"c":"6","label":"6","base":true,"left":0.05,"right":0.05},{"x":4.0,"c":"4","label":"4","base":true,"left":0.05,"right":0.05},{"x":10.857142857142858,"c":"52/7","label":"76/7","base":false,"left":0.017142857142857144,"right":0.012857142857142857},{"x":10.545454545454545,"c":"76/11","label":"116/11","base":false,"left":0.05,"right":0.05},{"x":4.571428571428571,"c":"16/7","label":"32/7","base":false,"left":0.05,"right":0.05},{"x":4.3076923076923075,"c":"24/13","label":"56/13","base":false,"left":0.05,"right":0.05}];
+let selected=3;
+const slider=get('slide');
+const H=x=>x<=2?2*x:x<=5?(16-2*x)/3:x<=7?2*x-8:(32-2*x)/3;
+const ink='var(--r-ink)',gold='var(--r-gold)',blue='var(--r-blue)',green='var(--r-green)',bg='var(--r-bg)';
+const screen=([x,y])=>[30+30*x,216-30*y];
+function draw(){
+ const e=events[selected],s=+slider.value;
+ const d=e.x+(s<0?e.left:e.right)*s/100;
+ const g=e.base?0:H(d),c=d-g,f=H(c);
+ const pts=[[d+g-f,0],[d-f,f-g],[c,f],[d,g]];
+ const [a,b,C,D]=pts.map(screen),[bx,by]=pts[1],gap=by-H(bx);
+ const hit=s===0,col=hit?green:blue;
+ let shape='<polygon points="'+[a,b,C,D].map(p=>p.join(',')).join(' ')+'" fill="'+col+'" fill-opacity=".10" stroke="'+col+'" stroke-linejoin="round" stroke-width="2.8"/>';
+ const Btarget=screen([bx,H(bx)]);
+ if(!hit)shape+='<path d="M'+b.join(' ')+' L'+Btarget.join(' ')+'" fill="none" stroke="'+gold+'" stroke-width="2.8" stroke-dasharray="2 2"/><path d="M'+(Btarget[0]-6)+' '+Btarget[1]+'h12" stroke="'+gold+'" stroke-width="1.6"/>';
+ const off=[[-4,22],[-17,-20],selected===1?[23,-8]:[11,-18],e.base?[6,22]:[17,11]];
+ [a,b,C,D].forEach(([x,y],i)=>{
+  const fill=i<2?gold:blue,miss=i===1&&!hit;
+  shape+='<circle cx="'+x+'" cy="'+y+'" r="6.3" stroke="'+(miss?gold:bg)+'" stroke-width="2.5" fill="'+(miss?bg:fill)+'"/><text x="'+(x+off[i][0])+'" y="'+(y+off[i][1])+'">'+'ABCD'[i]+'</text>';
+ });
+ get('scene').innerHTML=shape;
+ get('pos').textContent=hit?e.label:d.toFixed(5);
+ get('status').textContent=hit?'All four touch · square '+(selected+1):'B '+(gap>0?'outside':'inside')+' by '+Math.abs(gap).toFixed(5)+' unit';
+ get('info').textContent='A stays on the base. C is at x = '+(hit?e.c:c.toFixed(5))+'. D moves along '+(e.base?'the base.':'the upper edge.');
+ slider.setAttribute('aria-valuetext','D at '+d.toFixed(5)+'. '+get('status').textContent);
+ events.forEach((k,i)=>get('pick'+i).setAttribute('aria-pressed',String(i===selected)));
+}
+events.forEach((e,i)=>get('pick'+i).addEventListener('click',()=>{selected=i;slider.value=0;draw()}));
+slider.addEventListener('input',draw);
+for(const [id,s] of [['before',-100],['hit',0],['after',100]]){
+ get(id).addEventListener('click',()=>{slider.value=s;draw()});
+}
+slider.value=-100;
+draw();
+})();
+</script>
+</figure>
+```
+
+### Square 4 in reverse
+
+C and D lie on two distinct portions of the same long slope. Let D move to the right and keep A on the base. The table records what happens to B over the short rising edge.
+
+| Position of D | Position of C | A | B |
+|---:|---:|:---|:---|
+| 10.84 | 7.40 | On base | 0.08 above the edge |
+| 76/7 | 52/7 | On base | On the edge |
+| 10.87 | 7.45 | On base | 0.06 below the edge |
+
+Both positions in the first two columns are horizontal measurements. During this movement the gap at B changes linearly. Closing the first 0.08 of a total change of 0.14 takes four sevenths of the movement. So D reaches 10.84 + (4/7) × 0.03 = 76/7. At that instant C reaches 52/7 and the turns recover A = (60/7, 0) and B = (36/7, 16/7). We have found the same tilted square from its opposite side.
+
+### An independent count
+
+Slide D along every edge, including the base. The calculation starts with the five vertices of the carving. Here are the resulting seven contacts, numbered as in Figure 3.
+
+| Square | D moves along | Horizontal position of D | Horizontal position of C |
+|:---|:---|---:|---:|
+| 1 | Base | 10 | 10 |
+| 2 | Base | 6 | 6 |
+| 3 | Base | 4 | 4 |
+| 4 | Long slope | 76/7 | 52/7 |
+| 5 | Long slope | 116/11 | 76/11 |
+| 6 | Short descent | 32/7 | 16/7 |
+| 7 | Short descent | 56/13 | 24/13 |
+
+The reverse search finds squares with a corner on the base. On this particular carving the independent calculation over all 625 assignments confirms that these are all the squares. On another outline a square might have all four corners away from the base.
+
+```{=html}
+<details class="br-exact"><summary>How the search finds exact crossings</summary>
+<p>Let d be the horizontal position of D, g its height and f the height of the upper edge at position d − g. The four positions follow by turning the segment CD clockwise.</p>
+<p>D = (d, g) &nbsp; and &nbsp; C = (d − g, f)<br>A = (d + g − f, 0) &nbsp; and &nbsp; B = (d − f, f − g).</p>
+<p>If C were on the base, f would be zero and B would have height −g. A positive g puts B below the carving. A zero g also makes C coincide with D. Hence every square in this orientation with A on the base has C on the upper edge.</p>
+<p>As D travels along a straight edge, split the movement wherever C changes edges, wherever B passes over a vertex, or wherever a position enters or leaves its permitted range. Between consecutive cuts, the gap of B above the upper edge is linear in d. A sign change gives a root by proportional division. Checking the cuts themselves catches contacts at peaks. The program also checks for an interval consisting entirely of contacts.</p>
+<p>The script uses exact fractions and the Python standard library. The interactive views use the results to frame each crossing. They display rounded decimal positions during movement.</p>
+<p><a href="data:text/plain;charset=utf-8;base64,IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJGaW5kIHRoZSBzcXVhcmVzIG9mIHRoZSBmaXZlLXNpZGVkIEJoYWRyYSBvdXRsaW5lIHdpdGggQSBvbiB0aGUgYmFzZS4KClJ1biBweXRob24zIHJldmVyc2Vfc3dlZXAucHkgdXNpbmcgdGhlIHN0YW5kYXJkIGxpYnJhcnkuIFRoZSBvbmx5IGdlb21ldHJpYwppbnB1dCBpcyBUT1AuIEQgbW92ZXMgYWxvbmcgdGhlIGJhc2UgYW5kIHRoZW4gYWxvbmcgZWFjaCB1cHBlciBzZWdtZW50LgpFdmVyeXRoaW5nIHVzZXMgZnJhY3Rpb25zLiBObyB0YWJsZSBvZiBzcXVhcmVzIG9yIG51bWVyaWNhbCBndWVzc2VzIGlzIHVzZWQuCiIiIgpmcm9tIGZyYWN0aW9ucyBpbXBvcnQgRnJhY3Rpb24gYXMgRgoKVE9QID0gWygwLCAwKSwgKDIsIDQpLCAoNSwgMiksICg3LCA2KSwgKDE2LCAwKV0Kcm9vZiA9IGxpc3QoemlwKFRPUCwgVE9QWzE6XSkpCmJhc2UgPSAoVE9QWzBdLCBUT1BbLTFdKQoKCmRlZiBoZWlnaHQoZWRnZSwgeCk6CiAgICAobCwgeSksIChyLCB6KSA9IGVkZ2UKICAgIHJldHVybiB5ICsgRih6LXksIHItbCkgKiAoeC1sKQoKCmRlZiB0b3AoeCk6CiAgICBmb3IgZWRnZSBpbiByb29mOgogICAgICAgIGlmIGVkZ2VbMF1bMF0gPD0geCA8PSBlZGdlWzFdWzBdOgogICAgICAgICAgICByZXR1cm4gaGVpZ2h0KGVkZ2UsIHgpCiAgICByYWlzZSBWYWx1ZUVycm9yKCdCZXlvbmQgdGhlIGJhc2UnKQoKCmRlZiByZXZlcnNlKGVkZ2UsIGQpOgogICAgZyA9IGhlaWdodChlZGdlLCBkKQogICAgYyA9IGQgLSBnCiAgICBmID0gdG9wKGMpCiAgICByZXR1cm4gKChkICsgZyAtIGYsIEYoMCkpLCAoZCAtIGYsIGYgLSBnKSwgKGMsIGYpLCAoZCwgZykpCgoKZGVmIGN1dChsZWZ0LCByaWdodCwgZm4sIHRhcmdldHMpOgogICAgIyBmbiBpcyBhZmZpbmUgb24gdGhpcyBjbG9zZWQgaW50ZXJ2YWwuIExvY2F0ZSBhbGwgdGhlIGluZGljYXRlZCBsZXZlbHMuCiAgICBhLCBiID0gZm4obGVmdCksIGZuKHJpZ2h0KQogICAgaWYgYSA9PSBiOgogICAgICAgIHJldHVybiBzZXQoKQogICAgcmV0dXJuIHtsZWZ0ICsgKHktYSkqKHJpZ2h0LWxlZnQpLyhiLWEpIGZvciB5IGluIHRhcmdldHMKICAgICAgICAgICAgaWYgbWluKGEsIGIpIDw9IHkgPD0gbWF4KGEsIGIpfQoKCmRlZiBzcGFucyhwb2ludHMpOgogICAgcG9pbnRzID0gc29ydGVkKHBvaW50cykKICAgIHJldHVybiB6aXAocG9pbnRzLCBwb2ludHNbMTpdKQoKCmRlZiBnYXAocG9pbnRzKToKICAgIHgsIHkgPSBwb2ludHNbMV0KICAgIHJldHVybiB5IC0gdG9wKHgpCgoKZGVmIHZhbGlkKHBvaW50cyk6CiAgICByZXR1cm4gYWxsKDAgPD0geCA8PSAxNiBmb3IgeCwgXyBpbiBwb2ludHMpIGFuZCBwb2ludHNbMV1bMV0gPj0gMAoKCmRlZiBzb2x2ZSgpOgogICAgYW5zd2VycyA9IHNldCgpCiAgICBrbm90cyA9IFt4IGZvciB4LCBfIGluIFRPUF0KICAgIGZvciBlZGdlIGluIFtiYXNlXSArIHJvb2Y6CiAgICAgICAgbCwgciA9IEYoZWRnZVswXVswXSksIEYoZWRnZVsxXVswXSkKICAgICAgICBjeCA9IGxhbWJkYSBkOiBkIC0gaGVpZ2h0KGVkZ2UsIGQpCiAgICAgICAgZHJhdyA9IGxhbWJkYSBkOiByZXZlcnNlKGVkZ2UsIGQpCiAgICAgICAgIyBTcGxpdCBmaXJzdCB3aGVyZSBDIGVudGVycywgbGVhdmVzIG9yIGNoYW5nZXMgdXBwZXIgc2VnbWVudHMuCiAgICAgICAgY3V0cyA9IHtsLCByfSB8IGN1dChsLCByLCBjeCwga25vdHMpCiAgICAgICAgZmluZSA9IHNldChjdXRzKQogICAgICAgIGZvciBsbywgaGkgaW4gc3BhbnMoY3V0cyk6CiAgICAgICAgICAgIGlmIG5vdCAwIDw9IGN4KChsbytoaSkvMikgPD0gMTY6CiAgICAgICAgICAgICAgICBjb250aW51ZQogICAgICAgICAgICAjIFNwbGl0IGFnYWluIGF0IEIncyBzZWdtZW50IGNoYW5nZXMgYW5kIGFsbCBmZWFzaWJpbGl0eSBsaW1pdHMuCiAgICAgICAgICAgIGZvciBqLCBrLCBsZXZlbHMgaW4gWygwLCAwLCBbMCwgMTZdKSwgKDEsIDAsIGtub3RzKSwgKDEsIDEsIFswXSldOgogICAgICAgICAgICAgICAgZmluZSB8PSBjdXQobG8sIGhpLCBsYW1iZGEgZDogZHJhdyhkKVtqXVtrXSwgbGV2ZWxzKQogICAgICAgIGRlZiByZWNvcmQoZCk6CiAgICAgICAgICAgIGlmIDAgPD0gY3goZCkgPD0gMTY6CiAgICAgICAgICAgICAgICBwID0gZHJhdyhkKQogICAgICAgICAgICAgICAgaWYgdmFsaWQocCkgYW5kIGxlbihzZXQocCkpID09IDQgYW5kIGdhcChwKSA9PSAwOgogICAgICAgICAgICAgICAgICAgIGFuc3dlcnMuYWRkKHApCiAgICAgICAgZm9yIGQgaW4gZmluZToKICAgICAgICAgICAgcmVjb3JkKGQpICAjIEluY2x1ZGVzIGEgY29udGFjdCBhdCBhIHBlYWsgYW5kIGFsbCBzaGFyZWQgZW5kcG9pbnRzLgogICAgICAgIGZvciBsbywgaGkgaW4gc3BhbnMoZmluZSk6CiAgICAgICAgICAgIG1pZCA9IChsbytoaSkvMgogICAgICAgICAgICBpZiBub3QgMCA8PSBjeChtaWQpIDw9IDE2IG9yIG5vdCB2YWxpZChkcmF3KG1pZCkpOgogICAgICAgICAgICAgICAgY29udGludWUKICAgICAgICAgICAgIyBUaGUgdmVydGljYWwgbWlzcyBvZiBCIGlzIG5vdyBhZmZpbmUsIHNvIGludGVycG9sYXRpb24gaXMgZXhhY3QuCiAgICAgICAgICAgIGEsIGIgPSBnYXAoZHJhdyhsbykpLCBnYXAoZHJhdyhoaSkpCiAgICAgICAgICAgIGlmIGEgPT0gYiA9PSAwOgogICAgICAgICAgICAgICAgaWYgYW55KGxlbihzZXQoZHJhdyh0KSkpID09IDQgZm9yIHQgaW4gW2xvLCBtaWQsIGhpXSk6CiAgICAgICAgICAgICAgICAgICAgcmFpc2UgVmFsdWVFcnJvcignQSB3aG9sZSBmYW1pbHkgb2YgY29udGFjdHMgb24gb25lIGludGVydmFsJykKICAgICAgICAgICAgaWYgYSpiIDwgMDoKICAgICAgICAgICAgICAgIHJlY29yZChsby1hKihoaS1sbykvKGItYSkpCiAgICByZXR1cm4gc29ydGVkKGFuc3dlcnMsIGtleT1sYW1iZGEgcDogKHBbMV1bMF0gIT0gcFswXVswXSwgLXBbM11bMF0sIHApKQoKCmRlZiBjb21wbGV0ZShQLCBRKToKICAgICMgQSBjbG9ja3dpc2UgcXVhcnRlci10dXJuIHRha2VzICh4LCB5KSB0byAoeSwgLXgpLgogICAgeCwgeSA9IFFbMV0tUFsxXSwgUFswXS1RWzBdCiAgICByZXR1cm4gKFFbMF0reCwgUVsxXSt5KSwgKFBbMF0reCwgUFsxXSt5KQoKCmlmIF9fbmFtZV9fID09ICdfX21haW5fXyc6CiAgICBmb3VuZCA9IHNvbHZlKCkKICAgIGZvciBuLCAoQSwgQiwgQywgRCkgaW4gZW51bWVyYXRlKGZvdW5kLCAxKToKICAgICAgICBpZiBjb21wbGV0ZShDLCBEKSAhPSAoQSwgQikgb3IgY29tcGxldGUoQSwgQikgIT0gKEMsIEQpOgogICAgICAgICAgICByYWlzZSBWYWx1ZUVycm9yKCdUaGUgdHdvIGRpcmVjdGlvbnMgZGlzYWdyZWUnKQogICAgICAgIHByaW50KG4sICcgJy5qb2luKGYne2t9PSh7eH0se3l9KScKICAgICAgICAgICAgICAgICAgICAgICAgICBmb3IgaywgKHgsIHkpIGluIHppcCgnQUJDRCcsIChBLCBCLCBDLCBEKSkpKQogICAgcHJpbnQoJ0Rpc3RpbmN0IHNxdWFyZXMgd2l0aCBBIG9uIHRoZSBiYXNlIGFuZCBjbG9ja3dpc2UgbGFiZWxzOicsIGxlbihmb3VuZCkpCg==" download="reverse_sweep.py">Download the search program</a> and run <code>python3 reverse_sweep.py</code>.</p><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Find the squares of the five-sided Bhadra outline with A on the base.
+
+Run python3 reverse_sweep.py using the standard library. The only geometric
+input is TOP. D moves along the base and then along each upper segment.
+Everything uses fractions. No table of squares or numerical guesses is used.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+
+TOP = [(0, 0), (2, 4), (5, 2), (7, 6), (16, 0)]
+roof = list(zip(TOP, TOP[1:]))
+base = (TOP[0], TOP[-1])
+
+
+def height(edge, x):
+    (l, y), (r, z) = edge
+    return y + F(z-y, r-l) * (x-l)
+
+
+def top(x):
+    for edge in roof:
+        if edge[0][0] &lt;= x &lt;= edge[1][0]:
+            return height(edge, x)
+    raise ValueError(&#x27;Beyond the base&#x27;)
+
+
+def reverse(edge, d):
+    g = height(edge, d)
+    c = d - g
+    f = top(c)
+    return ((d + g - f, F(0)), (d - f, f - g), (c, f), (d, g))
+
+
+def cut(left, right, fn, targets):
+    # fn is affine on this closed interval. Locate all the indicated levels.
+    a, b = fn(left), fn(right)
+    if a == b:
+        return set()
+    return {left + (y-a)*(right-left)/(b-a) for y in targets
+            if min(a, b) &lt;= y &lt;= max(a, b)}
+
+
+def spans(points):
+    points = sorted(points)
+    return zip(points, points[1:])
+
+
+def gap(points):
+    x, y = points[1]
+    return y - top(x)
+
+
+def valid(points):
+    return all(0 &lt;= x &lt;= 16 for x, _ in points) and points[1][1] &gt;= 0
+
+
+def solve():
+    answers = set()
+    knots = [x for x, _ in TOP]
+    for edge in [base] + roof:
+        l, r = F(edge[0][0]), F(edge[1][0])
+        cx = lambda d: d - height(edge, d)
+        draw = lambda d: reverse(edge, d)
+        # Split first where C enters, leaves or changes upper segments.
+        cuts = {l, r} | cut(l, r, cx, knots)
+        fine = set(cuts)
+        for lo, hi in spans(cuts):
+            if not 0 &lt;= cx((lo+hi)/2) &lt;= 16:
+                continue
+            # Split again at B&#x27;s segment changes and all feasibility limits.
+            for j, k, levels in [(0, 0, [0, 16]), (1, 0, knots), (1, 1, [0])]:
+                fine |= cut(lo, hi, lambda d: draw(d)[j][k], levels)
+        def record(d):
+            if 0 &lt;= cx(d) &lt;= 16:
+                p = draw(d)
+                if valid(p) and len(set(p)) == 4 and gap(p) == 0:
+                    answers.add(p)
+        for d in fine:
+            record(d)  # Includes a contact at a peak and all shared endpoints.
+        for lo, hi in spans(fine):
+            mid = (lo+hi)/2
+            if not 0 &lt;= cx(mid) &lt;= 16 or not valid(draw(mid)):
+                continue
+            # The vertical miss of B is now affine, so interpolation is exact.
+            a, b = gap(draw(lo)), gap(draw(hi))
+            if a == b == 0:
+                if any(len(set(draw(t))) == 4 for t in [lo, mid, hi]):
+                    raise ValueError(&#x27;A whole family of contacts on one interval&#x27;)
+            if a*b &lt; 0:
+                record(lo-a*(hi-lo)/(b-a))
+    return sorted(answers, key=lambda p: (p[1][0] != p[0][0], -p[3][0], p))
+
+
+def complete(P, Q):
+    # A clockwise quarter-turn takes (x, y) to (y, -x).
+    x, y = Q[1]-P[1], P[0]-Q[0]
+    return (Q[0]+x, Q[1]+y), (P[0]+x, P[1]+y)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    found = solve()
+    for n, (A, B, C, D) in enumerate(found, 1):
+        if complete(C, D) != (A, B) or complete(A, B) != (C, D):
+            raise ValueError(&#x27;The two directions disagree&#x27;)
+        print(n, &#x27; &#x27;.join(f&#x27;{k}=({x},{y})&#x27;
+                          for k, (x, y) in zip(&#x27;ABCD&#x27;, (A, B, C, D))))
+    print(&#x27;Distinct squares with A on the base and clockwise labels:&#x27;, len(found))
+</code></pre></details>
+```
+
+## A test for simultaneous contact
+
+Sometimes we can keep one corner on the edge and watch the other cross. On a rough outline it may be hard to follow such a path. The map in Figure 4 gives us another way to establish contact using only the behavior along its four sides.
+
+Let every location in a rectangle represent an ordered pair A and B on a simple closed curve. As we move across the rectangle, the pair must move continuously and remain at least some fixed positive distance apart. Complete the square at each location with the same quarter-turn rule.
+
+- **Left and right.** D is inside the carving along the entire left side of the map and outside along the entire right side.
+- **Bottom and top.** C is inside along the entire bottom side and outside along the entire top side.
+
+**Whenever these conditions hold, at least one pair puts C and D on the curve together.** Either direction can be reversed, and C and D can exchange roles. Each condition applies along a whole side, including all the positions between samples.
+
+This is the two-dimensional [Poincaré–Miranda theorem](https://doi.org/10.1515/ans-2013-0112) applied to a moving square. Measure each new corner’s distance from the nearest point of the curve. Give it a minus sign inside and a plus sign outside, with zero on the edge. The readings vary continuously even when the nearest point changes. The theorem gives a place on the map where both readings are zero. Cole Hugelmeyer also uses the inside and outside positions of the two generated corners in his study of the square peg problem.
+
+### Testing all four portions in reverse
+
+This time allow C and D to move independently. On the long slope let the horizontal position of C range from 7.40 to 7.45 and that of D from 10.83 to 10.88. The quarter-turns place A over the base and B over the short rising edge.
+
+- For D at 10.83, A is inside throughout the range of C. For D at 10.88, A is outside throughout.
+- For C at 7.40, B is outside throughout the range of D. For C at 7.45, B is inside throughout.
+
+To check these signs, let c and d stand for the horizontal positions of C and D. Three times A’s height above the base is **32 + 3c − 5d**. Three times B’s vertical gap above the rising edge is **56 − 9c + d**. Both expressions are linear, so the endpoints give the full range along each side of the map.
+
+The four signs force A and B to touch together for some choice of C and D. Throughout the test those starting points are more than three units apart horizontally.
+
+### Why triangles help
+
+We can prove the two-dimensional test directly. Return to the map of A and B in Figure 4, with D inside on the left and C inside at the bottom. Divide the map into small rectangles. Draw a diagonal from the lower left to the upper right of each one. At each grid point construct the square and write one label.
+
+1. Write **1** if D is inside.
+2. Otherwise, write **2** if C is inside.
+3. Write **3** in all remaining cases.
+
+```{=html}
+<figure class="bh-plate"><div class="bh-plates bh-pair"><div class="bh-tile"><svg role="img" viewBox="0 0 300 288" aria-label="A grid of eight by eight squares split into triangles. One triangle has all three labels."><path d="M30.000 258.000 L60.000 228.000 M30.000 228.000 L60.000 198.000 M30.000 198.000 L60.000 168.000 M30.000 168.000 L60.000 138.000 M30.000 138.000 L60.000 108.000 M30.000 108.000 L60.000 78.000 M30.000 78.000 L60.000 48.000 M30.000 48.000 L60.000 18.000 M60.000 258.000 L90.000 228.000 M60.000 228.000 L90.000 198.000 M60.000 198.000 L90.000 168.000 M60.000 168.000 L90.000 138.000 M60.000 138.000 L90.000 108.000 M60.000 108.000 L90.000 78.000 M60.000 78.000 L90.000 48.000 M60.000 48.000 L90.000 18.000 M90.000 258.000 L120.000 228.000 M90.000 228.000 L120.000 198.000 M90.000 198.000 L120.000 168.000 M90.000 168.000 L120.000 138.000 M90.000 138.000 L120.000 108.000 M90.000 108.000 L120.000 78.000 M90.000 78.000 L120.000 48.000 M90.000 48.000 L120.000 18.000 M120.000 258.000 L150.000 228.000 M120.000 228.000 L150.000 198.000 M120.000 198.000 L150.000 168.000 M120.000 168.000 L150.000 138.000 M120.000 138.000 L150.000 108.000 M120.000 108.000 L150.000 78.000 M120.000 78.000 L150.000 48.000 M120.000 48.000 L150.000 18.000 M150.000 258.000 L180.000 228.000 M150.000 228.000 L180.000 198.000 M150.000 198.000 L180.000 168.000 M150.000 168.000 L180.000 138.000 M150.000 138.000 L180.000 108.000 M150.000 108.000 L180.000 78.000 M150.000 78.000 L180.000 48.000 M150.000 48.000 L180.000 18.000 M180.000 258.000 L210.000 228.000 M180.000 228.000 L210.000 198.000 M180.000 198.000 L210.000 168.000 M180.000 168.000 L210.000 138.000 M180.000 138.000 L210.000 108.000 M180.000 108.000 L210.000 78.000 M180.000 78.000 L210.000 48.000 M180.000 48.000 L210.000 18.000 M210.000 258.000 L240.000 228.000 M210.000 228.000 L240.000 198.000 M210.000 198.000 L240.000 168.000 M210.000 168.000 L240.000 138.000 M210.000 138.000 L240.000 108.000 M210.000 108.000 L240.000 78.000 M210.000 78.000 L240.000 48.000 M210.000 48.000 L240.000 18.000 M240.000 258.000 L270.000 228.000 M240.000 228.000 L270.000 198.000 M240.000 198.000 L270.000 168.000 M240.000 168.000 L270.000 138.000 M240.000 138.000 L270.000 108.000 M240.000 108.000 L270.000 78.000 M240.000 78.000 L270.000 48.000 M240.000 48.000 L270.000 18.000 M30.000 258.000 v-240 M30.000 258.000 h240 M60.000 258.000 v-240 M30.000 228.000 h240 M90.000 258.000 v-240 M30.000 198.000 h240 M120.000 258.000 v-240 M30.000 168.000 h240 M150.000 258.000 v-240 M30.000 138.000 h240 M180.000 258.000 v-240 M30.000 108.000 h240 M210.000 258.000 v-240 M30.000 78.000 h240 M240.000 258.000 v-240 M30.000 48.000 h240 M270.000 258.000 v-240 M30.000 18.000 h240" fill="none" stroke="var(--bh-muted)" opacity=".53" stroke-width=".9"/><polygon points="120.000 138.000 150.000 138.000 150.000 108.000" stroke="var(--bh-green)" stroke-width="2.4" fill="var(--bh-green)" fill-opacity=".27"/><circle cx="30" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="30" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="30" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="30" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="30" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="30" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="30" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="30" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="30" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="30" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="60" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="60" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="60" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="60" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="60" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="60" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="60" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="60" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="60" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="60" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="90" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="90" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="90" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="90" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="90" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="90" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="90" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="90" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="90" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="90" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="120" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="120" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="120" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="120" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="120" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="120" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="120" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="120" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="120" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="120" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="150" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="150" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="150" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="150" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="150" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="150" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="150" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="150" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="150" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="150" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="150" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="150" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="150" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="150" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="150" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="150" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="150" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="150" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="180" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="180" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="180" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="180" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="180" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="180" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="180" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="180" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="180" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="180" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="180" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="180" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="180" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="180" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="180" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="180" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="180" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="180" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="210" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="210" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="210" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="210" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="210" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="210" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="210" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="210" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="210" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="210" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="210" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="210" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="210" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="210" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="210" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="210" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="210" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="210" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="240" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="240" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="240" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="240" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="240" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="240" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="240" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="240" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="240" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="240" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="240" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="240" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="240" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="240" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="240" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="240" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="240" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="240" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="270" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="270" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="270" cy="228" r="8.4" fill="var(--bh-paper)"/><text x="270" y="232" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="270" cy="198" r="8.4" fill="var(--bh-paper)"/><text x="270" y="202" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="270" cy="168" r="8.4" fill="var(--bh-paper)"/><text x="270" y="172" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="270" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="270" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="270" cy="108" r="8.4" fill="var(--bh-paper)"/><text x="270" y="112" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="270" cy="78" r="8.4" fill="var(--bh-paper)"/><text x="270" y="82" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="270" cy="48" r="8.4" fill="var(--bh-paper)"/><text x="270" y="52" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="270" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="270" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text></svg><span class="bh-label">8 divisions per direction<small>One triangle has all three labels.</small></span></div><div class="bh-tile"><svg role="img" viewBox="0 0 300 288" aria-label="Three triangles with all three labels emerge near the intersection. One of them contains the exact contact."><path d="M30.000 258.000 L150.000 138.000 M30.000 138.000 L150.000 18.000 M150.000 258.000 L270.000 138.000 M150.000 138.000 L270.000 18.000 M30.000 258.000 v-240 M30.000 258.000 h240 M150.000 258.000 v-240 M30.000 138.000 h240 M270.000 258.000 v-240 M30.000 18.000 h240" fill="none" stroke="var(--bh-muted)" opacity=".53" stroke-width=".9"/><polygon points="30.000 138.000 150.000 138.000 150.000 18.000" stroke="var(--bh-green)" stroke-width="2.4" fill="var(--bh-green)" fill-opacity=".27"/><polygon points="150.000 258.000 270.000 258.000 270.000 138.000" stroke="var(--bh-green)" stroke-width="2.4" fill="var(--bh-green)" fill-opacity=".27"/><polygon points="150.000 258.000 150.000 138.000 270.000 138.000" stroke="var(--bh-green)" stroke-width="2.4" fill="var(--bh-green)" fill-opacity=".27"/><circle cx="30" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="30" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="30" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="30" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="30" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="150" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="150" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-blue);font-size:12px">1</text><circle cx="150" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="150" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="150" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="150" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="270" cy="258" r="8.4" fill="var(--bh-paper)"/><text x="270" y="262" text-anchor="middle" style="stroke:none;fill:var(--bh-gold);font-size:12px">2</text><circle cx="270" cy="138" r="8.4" fill="var(--bh-paper)"/><text x="270" y="142" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><circle cx="270" cy="18" r="8.4" fill="var(--bh-paper)"/><text x="270" y="22" text-anchor="middle" style="stroke:none;fill:var(--bh-green);font-size:12px">3</text><path d="M134.571 126.571h8 M138.571 122.571v8" stroke="var(--bh-ink)" stroke-width="2.3" stroke-linecap="round"/></svg><span class="bh-label">256 divisions per direction<small>The four cells around a grid point, enlarged.</small></span></div></div><figcaption>Figure 7. A triangle is shaded when its vertices carry all three labels. In the enlarged view, three triangles qualify. The small cross marks the exact meeting point calculated for square 4. Only one of the three shaded triangles contains it.</figcaption></figure>
+```
+
+**Count the edges joining 2 to 3.** On the right side of the map, D is outside throughout. The bottom label is 2 and the top label is 3. The labels must therefore switch an odd number of times. No other side can contribute a 2–3 edge. The left has only 1, the bottom has no 3 and the top has no 2.
+
+Now count the same edges around every triangle. Each shared edge gets counted twice. The total must still be odd. A triangle with both 2 and 3 but no 1 contributes two such edges. A triangle with all three labels contributes one. Every other triangle contributes zero. **There must be a triangle with all three labels.**
+
+Repeat with finer divisions. At each scale choose one triangle with all three labels. Because the map is closed and bounded, a subsequence of the chosen centers approaches a point of the map. As the triangles shrink, their three labeled vertices approach the same point. At label 1, D is inside. At label 2, D is on the edge or outside. Continuity puts D on the curve at the limit. Labels 2 and 3 give the same conclusion for C. The lower bound on AB keeps the four corners distinct.
+
+For square 4, the count is three qualifying triangles at 256 divisions per direction and one at 1,024. Our earlier divisions measured angles around a circle. Here they divide the two ranges of starting positions. The exact crossing is 10/21 of the way across and 11/21 of the way up the map. Neither finite grid places a vertex exactly there. The proof uses the possibility of refining the divisions indefinitely.
+
+## What survives when the boundary bends?
+
+Imagine making a flexible copy of our five-sided outline. Match the points continuously, one to one, in order around the two outlines. Keep the new boundary simple and closed. With the original base of 16 units as our scale, allow every matched point, including those between the five vertices, to move by at most **0.01 unit** in any direction.
+
+**Every such outline contains at least seven distinct inscribed squares. Each of these seven has a side of at least 191/75 units, a little over 2.54.** Their positions may change and more squares may appear. The limit of 0.01 is a sufficient bound. Larger movements may also preserve all seven.
+
+For example, lift or lower every point at horizontal position x by the same amount h(x). Choose any continuous h between −0.01 and 0.01. Subtracting h(x) undoes the change, so the outline stays simple. A wavy h can bend the base and all four upper edges at once. The argument allows curves of infinite length as well.
+
+The key is to leave room on either side of each contact. Around each of the seven starting pairs, make a small map whose opposite sides put the relevant corner at least 0.0447 unit from the outline. Moving the carving can shift a generated corner by at most 0.03 unit and the boundary by at most 0.01. Together they cannot close the gap. All four signs persist, forcing a simultaneous contact within each map.
+
+```{=html}
+<details class="bh-method"><summary>Proof of the seven-square bound, including the corner at the peak</summary>
+<p><strong>Build seven maps on the original polygon.</strong> Number the base 0. Number the four upper edges 1 to 4 from left to right. Their heights are 2x, (16 − 2x)/3, 2x − 8 and (32 − 2x)/3, respectively. Use a for the horizontal position of A on the base and b for that of B on its assigned edge. If the height of B is h, the two turns give C = (b + h, h + a − b) and D = (a + h, a − b).</p>
+<p>For each row below, let u be the height of C minus the height of its assigned edge at the same horizontal position. Define v in the same way for D. Use the entire square −1/10 ≤ u, v ≤ 1/10 as the new map. We prescribe the two gaps on the <em>original</em> polygon, then solve the two linear equations to recover a and b. The center u = v = 0 gives the corresponding square in Figure 3.</p>
+<div class="bh-scroll"><table><thead><tr><th>Square</th><th>Edges of B, C, D</th><th>Range of b</th></tr></thead>
+<tbody>
+<tr><td>1</td><td>3, 4, 0</td><td>119/20 to 121/20</td></tr>
+<tr><td>2</td><td>1 or 2, 3, 0</td><td>39/20 to 43/20</td></tr>
+<tr><td>3</td><td>1, 2, 0</td><td>77/60 to 83/60</td></tr>
+<tr><td>4</td><td>3, 4, 4</td><td>178/35 to 26/5</td></tr>
+<tr><td>5</td><td>2, 3, 4</td><td>254/55 to 266/55</td></tr>
+<tr><td>6</td><td>1, 2, 2</td><td>74/105 to 86/105</td></tr>
+<tr><td>7</td><td>1, 1, 2</td><td>38/65 to 42/65</td></tr>
+</tbody></table></div>
+<p>For example, in row 4 the equations are u = a + 3b − 24 and v = (5a + b − 48)/3. Hence b = (72 + 5u − 3v)/14 and a = 24 + u − 3b. The other rows follow by substituting the indicated edge heights. Each system has a unique solution on its piece.</p>
+<p>For square 2 the point B passes through the peak (2, 4). Use edge 1 when v ≤ u and edge 2 when v ≥ u. On either piece, (2 + m)(b − 2) = v − u, where m is the slope of B’s edge. Along the shared diagonal both choices give b = 2 and a = 2 + v. The two triangles fit together continuously.</p>
+<p><strong>Check the full sides.</strong> Each coordinate is affine on a rectangle or one of the two triangles, so its maximum and minimum occur at vertices. The exact calculations below check that all horizontal positions stay in their assigned intervals. For C on u = ±1/10 and D on v = ±1/10, the perpendicular distance to the relevant line is at least (1/10)/√5 because no slope exceeds 2 in magnitude. This exceeds 0.0447. For every other segment the calculations bound either the horizontal distance from its interval or the perpendicular distance from its supporting line by the same lower bound. Thus the entire boundary stays at least that far away from the tested corner on the relevant sides.</p>
+<p>For an upper edge, negative gaps are inside and positive gaps are outside. For the base the signs reverse. In the latter case D stays between horizontal positions 2 and 13, with the upper edge at least 2 units high. Hence there is no ambiguity about which side is inside.</p>
+<p><strong>Transfer the maps.</strong> At every location (u, v), take the points matched to A and B on the new outline and repeat the two rotations. The matching is continuous. Each original endpoint moves by at most 0.01 unit. The displacement vector AB changes by at most 0.02, and turning it through a right angle preserves that bound. Adding the motion of the endpoint gives at most 0.03 for C or D.</p>
+<p>Move each point linearly to its match while tracking each tested corner. The combined movement of the corner and any point of the outline is at most 0.04, strictly less than 1/(10√5). The moving loop therefore never meets that corner on its test sides. Its winding number about the corner stays constant, even if the loop crosses itself during the motion. At each end we have a simple closed curve, with winding number zero outside and magnitude one inside. All four side tests survive. Apply the triangle argument to the signed distances on the new outline for each map.</p>
+<p><strong>Size and distinctness.</strong> On the original maps the squares have side at least 77/30. To check this, bound the absolute horizontal difference |a − b| and B’s height separately from below, then add the squares of those two bounds. Moving both endpoints loses at most 0.02, giving 77/30 − 0.02 = 191/75.</p>
+<p>On every resulting square, A is below height 1, while B and C are above height 1. D stays below height 1 in rows 1–3 and above it in rows 4–7. Consequently B is the unique corner above height 1 immediately following a corner below height 1 in clockwise order. The smallest separation of the original b intervals is 16/273, greater than twice 0.01. Even after movement, B cannot belong to two different rows. We have found at least seven distinct squares.</p>
+</details>
+```
+
+```{=html}
+<details class="bh-method"><summary>Check the triangle counts and all seven sets of inequalities</summary>
+<p><a download="verify_contacts.py" href="data:text/plain;charset=utf-8;base64,IyEvdXNyL2Jpbi9lbnYgcHl0aG9uMwoiIiJFeGFjdCBmaW5pdGUgY2hlY2tzIGZvciB0aGUgc2V2ZW4gc3RhYmlsaXR5IGFyZ3VtZW50cyBpbiB0aGUgQmhhZHJhIGNoYXB0ZXIuCgpSdW4gcHl0aG9uMyB2ZXJpZnlfY29udGFjdHMucHkgd2l0aCBQeXRob24gMy44IG9yIG5ld2VyLgpPbmx5IHRoZSBzdGFuZGFyZCBsaWJyYXJ5IGlzIG5lZWRlZC4gVGhlIGNvb3JkaW5hdGUgYm91bmRzIGhvbGQgb3ZlciB0aGUKd2hvbGUgcGF0Y2ggc2luY2UgZWFjaCBjb29yZGluYXRlIGlzIGFmZmluZSBvbiBlYWNoIHBpZWNlLgpUaGUgY29udGludW91cyBwYXJ0IG9mIHRoZSBwcm9vZiAod2luZGluZyBudW1iZXIgYW5kIFBvaW5jYXJlLU1pcmFuZGEpIGlzCmdpdmVuIGluIHRoZSBhcnRpY2xlLiBUaGlzIHByb2dyYW0gY2hlY2tzIHRoZSBpbmVxdWFsaXRpZXMgdGhhdCBpdCB1c2VzLgoiIiIKZnJvbSBmcmFjdGlvbnMgaW1wb3J0IEZyYWN0aW9uIGFzIEYKaW1wb3J0IG1hdGgKZnJvbSBpdGVydG9vbHMgaW1wb3J0IGNvbWJpbmF0aW9ucywgcHJvZHVjdAoKSCA9IEYoMSwgMTApICAgICAgICAgICAgICAgICAgICMgdmVydGljYWwgZ2FwIGF0IGEgdGVzdCBzaWRlCkUgPSBGKDEsIDEwMCkgICAgICAgICAgICAgICAgICAjIGFsbG93ZWQgcG9pbnR3aXNlIEV1Y2xpZGVhbiBtb3ZlbWVudAojIEVhY2ggZW50cnkgaXMgKHNsb3BlLCBpbnRlcmNlcHQsIHggbWluaW11bSwgeCBtYXhpbXVtKS4KTElORVMgPSBbKDAsIDAsIDAsIDE2KSwgKDIsIDAsIDAsIDIpLCAoLUYoMiwgMyksIEYoMTYsIDMpLCAyLCA1KSwKICAgICAgICAgKDIsIC04LCA1LCA3KSwgKC1GKDIsIDMpLCBGKDMyLCAzKSwgNywgMTYpXQojIEVkZ2VzIGZvciBCLCBDIGFuZCBEIHJlc3BlY3RpdmVseS4gQSByZW1haW5zIG9uIGVkZ2UgMC4KIyBQYXRjaCAyIHNwbGl0cyBhbG9uZyB1ID0gdiwgc3BlY2lmeWluZyBib3RoIGVkZ2VzIGluY2lkZW50IHRvIHRoZSBwZWFrLgpQQVRDSEVTID0gW1soMywgNCwgMCldLCBbKDEsIDMsIDApLCAoMiwgMywgMCldLCBbKDEsIDIsIDApXSwKICAgICAgICAgICBbKDMsIDQsIDQpXSwgWygyLCAzLCA0KV0sIFsoMSwgMiwgMildLCBbKDEsIDEsIDIpXV0KQ09STkVSUyA9IGxpc3QocHJvZHVjdChbLUgsIEhdLCByZXBlYXQ9MikpCgoKZGVmIGNoZWNrKG9rLCBtZXNzYWdlKToKICAgIGlmIG5vdCBvazoKICAgICAgICByYWlzZSBWYWx1ZUVycm9yKG1lc3NhZ2UpCgoKZGVmIGhlaWdodChlZGdlLCB4KToKICAgIG0sIGssIF8sIF8gPSBMSU5FU1tlZGdlXQogICAgcmV0dXJuIG0qeCArIGsKCgpkZWYgcm90YXRlKGFiLCBiX2VkZ2UpOgogICAgYSwgYiA9IGFiCiAgICB5ID0gaGVpZ2h0KGJfZWRnZSwgYikKICAgIHJldHVybiBbKGEsIEYoMCkpLCAoYiwgeSksIChiK3ksIHkrYS1iKSwgKGEreSwgYS1iKV0KCgpkZWYgZ2FwcyhhYiwgcGF0dGVybik6CiAgICBfLCBfLCAoY3gsIGN5KSwgKGR4LCBkeSkgPSByb3RhdGUoYWIsIHBhdHRlcm5bMF0pCiAgICByZXR1cm4gY3ktaGVpZ2h0KHBhdHRlcm5bMV0sIGN4KSwgZHktaGVpZ2h0KHBhdHRlcm5bMl0sIGR4KQoKCmRlZiBpbnZlcnNlKHUsIHYsIHBhdHRlcm4pOgogICAgIyBSZWNvdmVyIGEgYW5kIGIgYnkgc29sdmluZyB0d28gYWZmaW5lIGVxdWF0aW9ucyBleGFjdGx5LgogICAgaywgbCA9IGdhcHMoKEYoMCksIEYoMCkpLCBwYXR0ZXJuKQogICAgcCwgciA9IGdhcHMoKEYoMSksIEYoMCkpLCBwYXR0ZXJuKQogICAgcSwgcyA9IGdhcHMoKEYoMCksIEYoMSkpLCBwYXR0ZXJuKQogICAgcCwgcSwgciwgcyA9IHAtaywgcS1rLCByLWwsIHMtbAogICAgZGV0ID0gcCpzLXEqcgogICAgY2hlY2soZGV0ICE9IDAsICdTaW5ndWxhciBwYXJhbWV0ZXIgY2hhbmdlJykKICAgIGEsIGIgPSAoKHUtaykqcyAtICh2LWwpKnEpL2RldCwgKCh2LWwpKnAgLSAodS1rKSpyKS9kZXQKICAgIGNoZWNrKGdhcHMoKGEsIGIpLCBwYXR0ZXJuKSA9PSAodSwgdiksICdJbnZlcnNlIGNoZWNrJykKICAgIHJldHVybiBhLCBiCgoKZGVmIHNwYW4obnVtYmVycyk6CiAgICB2YWx1ZXMgPSBsaXN0KG51bWJlcnMpCiAgICByZXR1cm4gbWluKHZhbHVlcyksIG1heCh2YWx1ZXMpCgoKZGVmIGdhcChpbnRlcnZhbCwgb3RoZXIpOgogICAgcmV0dXJuIG1heCgwLCBpbnRlcnZhbFswXS1vdGhlclsxXSwgb3RoZXJbMF0taW50ZXJ2YWxbMV0pCgoKZGVmIGNoZWNrX2Rpc3RhbmNlcyhwb2ludHMsIHRhcmdldCk6CiAgICAjIFRhcmdldCBzdXBwb3J0aW5nIGxpbmUgaXMgYXQgbGVhc3QgSCAvIHNxcnQoMSttKm0pIGF3YXkgb24gaXRzCiAgICAjIHR3byB0ZXN0IGZhY2VzLiBGb3IgZXZlcnkgb3RoZXIgc2VnbWVudCB3ZSBjYW4gdXNlIHRoZSB3aG9sZSBwYXRjaC4KICAgIG0gPSBMSU5FU1t0YXJnZXRdWzBdCiAgICBib3VuZCA9IDQqRQogICAgY2hlY2soSCoqMiA+PSBGKDEsIDUwMCkqKDErbSptKSBhbmQgRigxLCA1MDApID4gYm91bmQqKjIsICdUYXJnZXQgdG9vIGNsb3NlJykKICAgIHhzID0gc3Bhbih4IGZvciB4LCB5IGluIHBvaW50cykKICAgIGZvciBpLCAoc2xvcGUsIGludGVyY2VwdCwgbGVmdCwgcmlnaHQpIGluIGVudW1lcmF0ZShMSU5FUyk6CiAgICAgICAgaWYgaSA9PSB0YXJnZXQ6CiAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgIyBFaXRoZXIgc2VwYXJhdGVkIGluIHggZnJvbSB0aGUgc2VnbWVudCBvciBzZXBhcmF0ZWQgcGVycGVuZGljdWxhcmx5CiAgICAgICAgIyBmcm9tIGl0cyBpbmZpbml0ZSBzdXBwb3J0aW5nIGxpbmUuIEJvdGggYm91bmRzIHVzZSBleGFjdCByYXRpb25hbHMuCiAgICAgICAgZHggPSBnYXAoeHMsIChsZWZ0LCByaWdodCkpCiAgICAgICAgcmVzaWR1ZXMgPSBzcGFuKHktaGVpZ2h0KGksIHgpIGZvciB4LCB5IGluIHBvaW50cykKICAgICAgICBkeSA9IGdhcChyZXNpZHVlcywgKDAsIDApKQogICAgICAgIGNoZWNrKGR4KioyID49IEYoMSwgNTAwKSBvciBkeSoqMiA+PSAoMStzbG9wZSpzbG9wZSkqRigxLCA1MDApLAogICAgICAgICAgICAgICdBIGZvcmVpZ24gZWRnZSBpcyB0b28gY2xvc2UnKQoKCmRlZiBwaWVjZShwYXR0ZXJuLCB1dik6CiAgICAjIFZlcnRpY2VzIG9mIGVpdGhlciBhIHJlY3RhbmdsZSBvciBhIHRyaWFuZ2xlIGluICh1LHYpLgogICAgcG9pbnRzID0gW3JvdGF0ZShpbnZlcnNlKHUsIHYsIHBhdHRlcm4pLCBwYXR0ZXJuWzBdKSBmb3IgdSwgdiBpbiB1dl0KICAgIGZvciBjb3JuZXIsIGVkZ2UgaW4gZW51bWVyYXRlKCgwLCkgKyBwYXR0ZXJuKToKICAgICAgICBfLCBfLCBsZWZ0LCByaWdodCA9IExJTkVTW2VkZ2VdCiAgICAgICAgY2hlY2soYWxsKGxlZnQgPD0gcFtjb3JuZXJdWzBdIDw9IHJpZ2h0IGZvciBwIGluIHBvaW50cyksCiAgICAgICAgICAgICAgJ3ggb3V0c2lkZSB0aGUgaW50ZW5kZWQgcGllY2UnKQogICAgZm9yIGNvcm5lciBpbiAoMiwgMyk6CiAgICAgICAgdGFyZ2V0ID0gcGF0dGVybltjb3JuZXItMV0KICAgICAgICB4eSA9IFtwW2Nvcm5lcl0gZm9yIHAgaW4gcG9pbnRzXQogICAgICAgIGNoZWNrX2Rpc3RhbmNlcyh4eSwgdGFyZ2V0KQogICAgICAgIGlmIHRhcmdldDoKICAgICAgICAgICAgY2hlY2sobWluKHkgZm9yIHgsIHkgaW4geHkpID4gMSwgJ1VwcGVyIHRlc3QgY29ybmVyIHRvbyBsb3cnKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgICMgQWxsIG9mIHRoZXNlIEQgcG9zaXRpb25zIGhhdmUgdG9wIGVkZ2UgYXQgbGVhc3QgMiB1bml0cyBhYm92ZQogICAgICAgICAgICAjIHRoZSBiYXNlOiB4IGlzIGluIFsyLCAxM10sIHdoZXJlIHRoZSB0b3AgaGVpZ2h0IGlzID49IDIuCiAgICAgICAgICAgIGNoZWNrKGFsbCgyIDw9IHggPD0gMTMgZm9yIHgsIHkgaW4geHkpLCAnQmFzZSB0ZXN0IGxvY2F0aW9uJykKICAgIGNoZWNrKG1pbihwWzFdWzFdIGZvciBwIGluIHBvaW50cykgPiAxK0UsICdCIHRvbyBsb3cnKQogICAgY2hlY2sobWluKHBbMl1bMV0gZm9yIHAgaW4gcG9pbnRzKSA+IDErMypFLCAnQyB0b28gbG93JykKICAgIGlmIHBhdHRlcm5bMl06CiAgICAgICAgY2hlY2sobWluKHBbM11bMV0gZm9yIHAgaW4gcG9pbnRzKSA+IDErMypFLCAnRCB0b28gbG93JykKICAgIGVsc2U6CiAgICAgICAgY2hlY2sobWF4KHBbM11bMV0gZm9yIHAgaW4gcG9pbnRzKSArIDMqRSA8IDEsICdEIHRvbyBoaWdoJykKICAgIHJldHVybiBwb2ludHMKCgpkZWYgdHJpYW5nbGVfdGVzdChuKToKICAgICIiIlN1YmRpdmlkZSBib3RoIHJhbmdlcyBmb3Igc3F1YXJlIDQsIHRoZW4gc3BsaXQgZWFjaCBjZWxsIFNXIHRvIE5FLiIiIgogICAgZGVmIGxhYmVsKGksIGopOgogICAgICAgICMgTXVsdGlwbHkgYSxiIGFuZCBib3RoIHNpZ24gdGVzdHMgYnkgMTAwKm4gdG8gdXNlIG9ubHkgaW50ZWdlcnMuCiAgICAgICAgYSwgYiA9IDg1MCpuKzE1KmksIDUwOCpuKzEyKmoKICAgICAgICBpZiA1KmErYiA8IDQ4MDAqbjoKICAgICAgICAgICAgcmV0dXJuIDEKICAgICAgICByZXR1cm4gMiBpZiAzKmErOSpiIDwgNzIwMCpuIGVsc2UgMwoKICAgIHJvdyA9IFtsYWJlbChpLCAwKSBmb3IgaSBpbiByYW5nZShuKzEpXQogICAgaGl0cyA9IFtdCiAgICBmb3IgaiBpbiByYW5nZShuKToKICAgICAgICBvdGhlciA9IFtsYWJlbChpLCBqKzEpIGZvciBpIGluIHJhbmdlKG4rMSldCiAgICAgICAgZm9yIGkgaW4gcmFuZ2Uobik6CiAgICAgICAgICAgIGxvLCBoaSA9IHJvd1tpXSwgb3RoZXJbaSsxXQogICAgICAgICAgICBpZiBsbyA9PSBoaToKICAgICAgICAgICAgICAgIGNvbnRpbnVlCiAgICAgICAgICAgIGlmIGxvICsgaGkgKyByb3dbaSsxXSA9PSA2OgogICAgICAgICAgICAgICAgaGl0cy5hcHBlbmQoKGksIGosICdsb3dlcicpKQogICAgICAgICAgICBpZiBsbyArIGhpICsgb3RoZXJbaV0gPT0gNjoKICAgICAgICAgICAgICAgIGhpdHMuYXBwZW5kKChpLCBqLCAndXBwZXInKSkKICAgICAgICByb3cgPSBvdGhlcgogICAgIyBPbiB0aGlzIG1hcCBvbmx5LCB3ZSBrbm93IHRoZSBleGFjdCBjb21tb24gemVybyBpbmRlcGVuZGVudGx5LgogICAgeCwgeSA9IEYoMTAqbiwgMjEpLCBGKDExKm4sIDIxKQogICAgaSwgaiA9IGludCh4KSwgaW50KHkpCiAgICB0YXJnZXQgPSAoaSwgaiwgJ2xvd2VyJyBpZiB4LWkgPiB5LWogZWxzZSAndXBwZXInKQogICAgY2hlY2soeCAhPSBpIGFuZCB5ICE9IGogYW5kIHgtaSAhPSB5LWosICdaZXJvIG9uIGEgZ3JpZCBlZGdlJykKICAgIGNoZWNrKHRhcmdldCBpbiBoaXRzLCAnVHJpYW5nbGUgYXJvdW5kIHRoZSBrbm93biBjcm9zc2luZyBub3QgZGV0ZWN0ZWQnKQogICAgY2hlY2sobGVuKGhpdHMpID09IHs4OiAxLCAyNTY6IDMsIDEwMjQ6IDF9W25dLCAnVHJpYW5nbGUgY291bnQnKQogICAgcHJpbnQobiwgJ2RpdmlzaW9ucyBwZXIgYXhpcywgdGhyZWUtbGFiZWwgdHJpYW5nbGVzOicsIGxlbihoaXRzKSwKICAgICAgICAgICdrbm93biBjcm9zc2luZyBpbicsIHRhcmdldCkKCgpkZWYgbWFpbigpOgogICAgcHJpbnQoJ1NxdWFyZSA0IG9uIHRoZSBvcmlnaW5hbCBmaXZlLXNpZGVkIG91dGxpbmUnKQogICAgZm9yIG4gaW4gKDgsIDI1NiwgMTAyNCk6CiAgICAgICAgdHJpYW5nbGVfdGVzdChuKQogICAgcHJpbnQoKQogICAgYm94ZXMgPSBbXQogICAgc2lkZV9ib3VuZHMgPSBbXQogICAgcHJpbnQoJ1NxdWFyZSB8IEIsQyxEIGVkZ2VzIHwgQSB4IHJhbmdlIHwgQiB4IHJhbmdlIHwgc2lkZSBsb3dlciBib3VuZConKQogICAgZm9yIGksIHBhdHRlcm5zIGluIGVudW1lcmF0ZShQQVRDSEVTLCAxKToKICAgICAgICBpZiBsZW4ocGF0dGVybnMpID09IDE6CiAgICAgICAgICAgIHBvaW50cyA9IHBpZWNlKHBhdHRlcm5zWzBdLCBDT1JORVJTKQogICAgICAgIGVsc2U6CiAgICAgICAgICAgIGZpcnN0LCBzZWNvbmQgPSBwYXR0ZXJucwogICAgICAgICAgICAjIEF0IGJvdGggZW5kcG9pbnRzIG9mIHRoZSBzaGFyZWQgZGlhZ29uYWwgdGhlIHR3byBhZmZpbmUgbWFwcwogICAgICAgICAgICAjIGFncmVlLiBIZW5jZSB0aGV5IGFncmVlIGFsb25nIHRoYXQgZW50aXJlIGRpYWdvbmFsLgogICAgICAgICAgICBmb3IgdCBpbiAoLUgsIEgpOgogICAgICAgICAgICAgICAgY2hlY2soaW52ZXJzZSh0LCB0LCBmaXJzdCkgPT0gaW52ZXJzZSh0LCB0LCBzZWNvbmQpLCAnSm9pbicpCiAgICAgICAgICAgICAgICBjaGVjayhpbnZlcnNlKHQsIHQsIGZpcnN0KVsxXSA9PSAyLCAnUGVhaycpCiAgICAgICAgICAgIHBvaW50cyA9IHBpZWNlKGZpcnN0LCBbKHUsIHYpIGZvciB1LCB2IGluIENPUk5FUlMgaWYgdiA8PSB1XSkKICAgICAgICAgICAgcG9pbnRzICs9IHBpZWNlKHNlY29uZCwgWyh1LCB2KSBmb3IgdSwgdiBpbiBDT1JORVJTIGlmIHYgPj0gdV0pCiAgICAgICAgYXgsIGJ4ID0gW3NwYW4ocFtqXVswXSBmb3IgcCBpbiBwb2ludHMpIGZvciBqIGluICgwLCAxKV0KICAgICAgICAjIEEgaXMgdGhlIHVuaXF1ZSBjbG9ja3dpc2UgY29ybmVyIHdpdGggeSA8IDEgd2hvc2Ugc3VjY2Vzc29yCiAgICAgICAgIyBoYXMgeSA+IDEsIGV2ZW4gd2hlbiB0aGUgb3JpZ2luYWwgYmFzZSBoYXMgYmVlbiBkZWZvcm1lZC4KICAgICAgICBmb3Igb2xkX2F4LCBvbGRfYnggaW4gYm94ZXM6CiAgICAgICAgICAgIGNoZWNrKGdhcChieCwgb2xkX2J4KSA+IDIqRSwKICAgICAgICAgICAgICAgICAgJ1R3byB3aXRuZXNzIHJlZ2lvbnMgbWF5IGVuY29kZSB0aGUgc2FtZSBzcXVhcmUnKQogICAgICAgIGJveGVzLmFwcGVuZCgoYXgsIGJ4KSkKICAgICAgICBkeCA9IGdhcChzcGFuKHBbMF1bMF0tcFsxXVswXSBmb3IgcCBpbiBwb2ludHMpLCAoMCwgMCkpCiAgICAgICAgZHkgPSBtaW4ocFsxXVsxXSBmb3IgcCBpbiBwb2ludHMpCiAgICAgICAgZDIgPSBkeCpkeCArIGR5KmR5CiAgICAgICAgc2lkZV9ib3VuZHMuYXBwZW5kKGQyKQogICAgICAgIGNoZWNrKGQyID49IEYoNzcsIDMwKSoqMiwgJ0luc3VmZmljaWVudCBzaWRlIGxlbmd0aCcpCiAgICAgICAgYSwgYiA9IGludmVyc2UoRigwKSwgRigwKSwgcGF0dGVybnNbMF0pCiAgICAgICAgY2hlY2soZ2FwcygoYSwgYiksIHBhdHRlcm5zWzBdKSA9PSAoMCwgMCksICdDZW50ZXIgbWlzbWF0Y2gnKQogICAgICAgICMgUm91bmQgZG93biB0byBhIGNlcnRpZmllZCBudW1iZXIgb2YgaHVuZHJlZHRocy4KICAgICAgICBleGFjdF9mbG9vciA9IG1hdGguaXNxcnQoKGQyKjEwMDAwKS5udW1lcmF0b3IgLy8gKGQyKjEwMDAwKS5kZW5vbWluYXRvcikKICAgICAgICBwcmludChpLCAnLycuam9pbignJy5qb2luKG1hcChzdHIsIHQpKSBmb3IgdCBpbiBwYXR0ZXJucyksCiAgICAgICAgICAgICAgJ1snKycsICcuam9pbihtYXAoc3RyLCBheCkpKyddJywgJ1snKycsICcuam9pbihtYXAoc3RyLCBieCkpKyddJywKICAgICAgICAgICAgICBzdHIoRihleGFjdF9mbG9vciwgMTAwKS0yKkUpLCBzZXA9JyB8ICcpCiAgICBwcmludCgnKiBBZnRlciBhbGxvd2luZyBtb3ZlbWVudCBvZiAxLzEwMCBwZXIgcG9pbnQsIHJvdW5kZWQgZG93bi4nKQogICAgZGIgPSBtaW4oZ2FwKHhbMV0sIHlbMV0pIGZvciB4LCB5IGluIGNvbWJpbmF0aW9ucyhib3hlcywgMikpCiAgICBjaGVjayhkYiA9PSBGKDE2LCAyNzMpLCAnVW5leHBlY3RlZCBCIHNlcGFyYXRpb24nKQogICAgY2hlY2sobWluKHNpZGVfYm91bmRzKSA9PSBGKDc3LCAzMCkqKjIsICdVbmV4cGVjdGVkIHNpZGUgYm91bmQnKQogICAgcHJpbnQoJ1NtYWxsZXN0IHNlcGFyYXRpb24gb2Ygb3JpZ2luYWwgQiBpbnRlcnZhbHM6JywgZGIpCiAgICBwcmludCgnTG93ZXIgc2lkZSBib3VuZCBhZnRlciBwZXJ0dXJiYXRpb246JywgRig3NywgMzApIC0gMipFKQogICAgcHJpbnQoJ0FsbCBzZXZlbiBwYXRjaGVzIHBhc3MuIEVhY2ggc2lkZSBpcyBncmVhdGVyIHRoYW4gNS8yLicpCgoKaWYgX19uYW1lX18gPT0gJ19fbWFpbl9fJzoKICAgIG1haW4oKQo=">Download verify_contacts.py</a> or copy the code below. Run <code>python3 verify_contacts.py</code> with Python 3.8 or later. It uses integers for the grid and fractions for the seven maps. The program verifies the finite bounds. The continuity and winding number arguments appear in the proof above.</p><pre><code>#!/usr/bin/env python3
+&quot;&quot;&quot;Exact finite checks for the seven stability arguments in the Bhadra chapter.
+
+Run python3 verify_contacts.py with Python 3.8 or newer.
+Only the standard library is needed. The coordinate bounds hold over the
+whole patch since each coordinate is affine on each piece.
+The continuous part of the proof (winding number and Poincare-Miranda) is
+given in the article. This program checks the inequalities that it uses.
+&quot;&quot;&quot;
+from fractions import Fraction as F
+import math
+from itertools import combinations, product
+
+H = F(1, 10)                   # vertical gap at a test side
+E = F(1, 100)                  # allowed pointwise Euclidean movement
+# Each entry is (slope, intercept, x minimum, x maximum).
+LINES = [(0, 0, 0, 16), (2, 0, 0, 2), (-F(2, 3), F(16, 3), 2, 5),
+         (2, -8, 5, 7), (-F(2, 3), F(32, 3), 7, 16)]
+# Edges for B, C and D respectively. A remains on edge 0.
+# Patch 2 splits along u = v, specifying both edges incident to the peak.
+PATCHES = [[(3, 4, 0)], [(1, 3, 0), (2, 3, 0)], [(1, 2, 0)],
+           [(3, 4, 4)], [(2, 3, 4)], [(1, 2, 2)], [(1, 1, 2)]]
+CORNERS = list(product([-H, H], repeat=2))
+
+
+def check(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def height(edge, x):
+    m, k, _, _ = LINES[edge]
+    return m*x + k
+
+
+def rotate(ab, b_edge):
+    a, b = ab
+    y = height(b_edge, b)
+    return [(a, F(0)), (b, y), (b+y, y+a-b), (a+y, a-b)]
+
+
+def gaps(ab, pattern):
+    _, _, (cx, cy), (dx, dy) = rotate(ab, pattern[0])
+    return cy-height(pattern[1], cx), dy-height(pattern[2], dx)
+
+
+def inverse(u, v, pattern):
+    # Recover a and b by solving two affine equations exactly.
+    k, l = gaps((F(0), F(0)), pattern)
+    p, r = gaps((F(1), F(0)), pattern)
+    q, s = gaps((F(0), F(1)), pattern)
+    p, q, r, s = p-k, q-k, r-l, s-l
+    det = p*s-q*r
+    check(det != 0, &#x27;Singular parameter change&#x27;)
+    a, b = ((u-k)*s - (v-l)*q)/det, ((v-l)*p - (u-k)*r)/det
+    check(gaps((a, b), pattern) == (u, v), &#x27;Inverse check&#x27;)
+    return a, b
+
+
+def span(numbers):
+    values = list(numbers)
+    return min(values), max(values)
+
+
+def gap(interval, other):
+    return max(0, interval[0]-other[1], other[0]-interval[1])
+
+
+def check_distances(points, target):
+    # Target supporting line is at least H / sqrt(1+m*m) away on its
+    # two test faces. For every other segment we can use the whole patch.
+    m = LINES[target][0]
+    bound = 4*E
+    check(H**2 &gt;= F(1, 500)*(1+m*m) and F(1, 500) &gt; bound**2, &#x27;Target too close&#x27;)
+    xs = span(x for x, y in points)
+    for i, (slope, intercept, left, right) in enumerate(LINES):
+        if i == target:
+            continue
+        # Either separated in x from the segment or separated perpendicularly
+        # from its infinite supporting line. Both bounds use exact rationals.
+        dx = gap(xs, (left, right))
+        residues = span(y-height(i, x) for x, y in points)
+        dy = gap(residues, (0, 0))
+        check(dx**2 &gt;= F(1, 500) or dy**2 &gt;= (1+slope*slope)*F(1, 500),
+              &#x27;A foreign edge is too close&#x27;)
+
+
+def piece(pattern, uv):
+    # Vertices of either a rectangle or a triangle in (u,v).
+    points = [rotate(inverse(u, v, pattern), pattern[0]) for u, v in uv]
+    for corner, edge in enumerate((0,) + pattern):
+        _, _, left, right = LINES[edge]
+        check(all(left &lt;= p[corner][0] &lt;= right for p in points),
+              &#x27;x outside the intended piece&#x27;)
+    for corner in (2, 3):
+        target = pattern[corner-1]
+        xy = [p[corner] for p in points]
+        check_distances(xy, target)
+        if target:
+            check(min(y for x, y in xy) &gt; 1, &#x27;Upper test corner too low&#x27;)
+        else:
+            # All of these D positions have top edge at least 2 units above
+            # the base: x is in [2, 13], where the top height is &gt;= 2.
+            check(all(2 &lt;= x &lt;= 13 for x, y in xy), &#x27;Base test location&#x27;)
+    check(min(p[1][1] for p in points) &gt; 1+E, &#x27;B too low&#x27;)
+    check(min(p[2][1] for p in points) &gt; 1+3*E, &#x27;C too low&#x27;)
+    if pattern[2]:
+        check(min(p[3][1] for p in points) &gt; 1+3*E, &#x27;D too low&#x27;)
+    else:
+        check(max(p[3][1] for p in points) + 3*E &lt; 1, &#x27;D too high&#x27;)
+    return points
+
+
+def triangle_test(n):
+    &quot;&quot;&quot;Subdivide both ranges for square 4, then split each cell SW to NE.&quot;&quot;&quot;
+    def label(i, j):
+        # Multiply a,b and both sign tests by 100*n to use only integers.
+        a, b = 850*n+15*i, 508*n+12*j
+        if 5*a+b &lt; 4800*n:
+            return 1
+        return 2 if 3*a+9*b &lt; 7200*n else 3
+
+    row = [label(i, 0) for i in range(n+1)]
+    hits = []
+    for j in range(n):
+        other = [label(i, j+1) for i in range(n+1)]
+        for i in range(n):
+            lo, hi = row[i], other[i+1]
+            if lo == hi:
+                continue
+            if lo + hi + row[i+1] == 6:
+                hits.append((i, j, &#x27;lower&#x27;))
+            if lo + hi + other[i] == 6:
+                hits.append((i, j, &#x27;upper&#x27;))
+        row = other
+    # On this map only, we know the exact common zero independently.
+    x, y = F(10*n, 21), F(11*n, 21)
+    i, j = int(x), int(y)
+    target = (i, j, &#x27;lower&#x27; if x-i &gt; y-j else &#x27;upper&#x27;)
+    check(x != i and y != j and x-i != y-j, &#x27;Zero on a grid edge&#x27;)
+    check(target in hits, &#x27;Triangle around the known crossing not detected&#x27;)
+    check(len(hits) == {8: 1, 256: 3, 1024: 1}[n], &#x27;Triangle count&#x27;)
+    print(n, &#x27;divisions per axis, three-label triangles:&#x27;, len(hits),
+          &#x27;known crossing in&#x27;, target)
+
+
+def main():
+    print(&#x27;Square 4 on the original five-sided outline&#x27;)
+    for n in (8, 256, 1024):
+        triangle_test(n)
+    print()
+    boxes = []
+    side_bounds = []
+    print(&#x27;Square | B,C,D edges | A x range | B x range | side lower bound*&#x27;)
+    for i, patterns in enumerate(PATCHES, 1):
+        if len(patterns) == 1:
+            points = piece(patterns[0], CORNERS)
+        else:
+            first, second = patterns
+            # At both endpoints of the shared diagonal the two affine maps
+            # agree. Hence they agree along that entire diagonal.
+            for t in (-H, H):
+                check(inverse(t, t, first) == inverse(t, t, second), &#x27;Join&#x27;)
+                check(inverse(t, t, first)[1] == 2, &#x27;Peak&#x27;)
+            points = piece(first, [(u, v) for u, v in CORNERS if v &lt;= u])
+            points += piece(second, [(u, v) for u, v in CORNERS if v &gt;= u])
+        ax, bx = [span(p[j][0] for p in points) for j in (0, 1)]
+        # A is the unique clockwise corner with y &lt; 1 whose successor
+        # has y &gt; 1, even when the original base has been deformed.
+        for old_ax, old_bx in boxes:
+            check(gap(bx, old_bx) &gt; 2*E,
+                  &#x27;Two witness regions may encode the same square&#x27;)
+        boxes.append((ax, bx))
+        dx = gap(span(p[0][0]-p[1][0] for p in points), (0, 0))
+        dy = min(p[1][1] for p in points)
+        d2 = dx*dx + dy*dy
+        side_bounds.append(d2)
+        check(d2 &gt;= F(77, 30)**2, &#x27;Insufficient side length&#x27;)
+        a, b = inverse(F(0), F(0), patterns[0])
+        check(gaps((a, b), patterns[0]) == (0, 0), &#x27;Center mismatch&#x27;)
+        # Round down to a certified number of hundredths.
+        exact_floor = math.isqrt((d2*10000).numerator // (d2*10000).denominator)
+        print(i, &#x27;/&#x27;.join(&#x27;&#x27;.join(map(str, t)) for t in patterns),
+              &#x27;[&#x27;+&#x27;, &#x27;.join(map(str, ax))+&#x27;]&#x27;, &#x27;[&#x27;+&#x27;, &#x27;.join(map(str, bx))+&#x27;]&#x27;,
+              str(F(exact_floor, 100)-2*E), sep=&#x27; | &#x27;)
+    print(&#x27;* After allowing movement of 1/100 per point, rounded down.&#x27;)
+    db = min(gap(x[1], y[1]) for x, y in combinations(boxes, 2))
+    check(db == F(16, 273), &#x27;Unexpected B separation&#x27;)
+    check(min(side_bounds) == F(77, 30)**2, &#x27;Unexpected side bound&#x27;)
+    print(&#x27;Smallest separation of original B intervals:&#x27;, db)
+    print(&#x27;Lower side bound after perturbation:&#x27;, F(77, 30) - 2*E)
+    print(&#x27;All seven patches pass. Each side is greater than 5/2.&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()
+</code></pre></details>
+```
+
+## When the corners move together
+
+### Returning to the circle
+
+The four signs give us one way to establish simultaneous contact. A circle shows why other ways matter.
+
+In the first construction we found the center of a square from its side. Here **O is the center of the original circular boundary**. Choose A and B on the circle and construct the square toward the center.
+
+```{=html}
+<figure class="br-card"><div class="br-grid"><div class="br-three"><svg viewBox="0 0 220 205" role="img" aria-label="A and B subtend 60 degrees at O. C and D are both inside."><circle cx="110" cy="93" r="64" fill="none" stroke="var(--r-ink)" stroke-width="1.8"/><polygon points="78.000,37.574 142.000,37.574 142.000,101.574 78.000,101.574" fill="var(--r-blue)" fill-opacity=".08" stroke="var(--r-blue)" stroke-width="2"/><path d="M110 18V185" stroke="var(--r-muted)" stroke-dasharray="4 4"/><circle cx="110" cy="93" r="3.2" fill="var(--r-ink)"/><text x="97" y="93">O</text><circle cx="78.000" cy="37.574" r="4.3" fill="var(--r-blue)" stroke="var(--r-blue)" stroke-width="1.8"/><text x="65.000" y="29.574">A</text><circle cx="142.000" cy="37.574" r="4.3" fill="var(--r-blue)" stroke="var(--r-blue)" stroke-width="1.8"/><text x="155.000" y="29.574">B</text><circle cx="142.000" cy="101.574" r="4.3" fill="var(--r-bg)" stroke="var(--r-gold)" stroke-width="1.8"/><text x="155.000" y="109.574">C</text><circle cx="78.000" cy="101.574" r="4.3" fill="var(--r-bg)" stroke="var(--r-gold)" stroke-width="1.8"/><text x="65.000" y="109.574">D</text></svg><strong>60° · Both inside</strong></div><div class="br-three"><svg viewBox="0 0 220 205" role="img" aria-label="A and B subtend 90 degrees at O. C and D are both touch."><circle cx="110" cy="93" r="64" fill="none" stroke="var(--r-ink)" stroke-width="1.8"/><polygon points="64.745,47.745 155.255,47.745 155.255,138.255 64.745,138.255" fill="var(--r-green)" fill-opacity=".08" stroke="var(--r-green)" stroke-width="2"/><path d="M110 18V185" stroke="var(--r-muted)" stroke-dasharray="4 4"/><circle cx="110" cy="93" r="3.2" fill="var(--r-ink)"/><text x="97" y="93">O</text><circle cx="64.745" cy="47.745" r="4.3" fill="var(--r-blue)" stroke="var(--r-blue)" stroke-width="1.8"/><text x="51.745" y="39.745">A</text><circle cx="155.255" cy="47.745" r="4.3" fill="var(--r-blue)" stroke="var(--r-blue)" stroke-width="1.8"/><text x="168.255" y="39.745">B</text><circle cx="155.255" cy="138.255" r="4.3" fill="var(--r-gold)" stroke="var(--r-gold)" stroke-width="1.8"/><text x="168.255" y="146.255">C</text><circle cx="64.745" cy="138.255" r="4.3" fill="var(--r-gold)" stroke="var(--r-gold)" stroke-width="1.8"/><text x="51.745" y="146.255">D</text></svg><strong>90° · Both touch</strong></div><div class="br-three"><svg viewBox="0 0 220 205" role="img" aria-label="A and B subtend 120 degrees at O. C and D are both outside."><circle cx="110" cy="93" r="64" fill="none" stroke="var(--r-ink)" stroke-width="1.8"/><polygon points="54.574,61.000 165.426,61.000 165.426,171.851 54.574,171.851" fill="var(--r-blue)" fill-opacity=".08" stroke="var(--r-blue)" stroke-width="2"/><path d="M110 18V185" stroke="var(--r-muted)" stroke-dasharray="4 4"/><circle cx="110" cy="93" r="3.2" fill="var(--r-ink)"/><text x="97" y="93">O</text><circle cx="54.574" cy="61.000" r="4.3" fill="var(--r-blue)" stroke="var(--r-blue)" stroke-width="1.8"/><text x="41.574" y="53.000">A</text><circle cx="165.426" cy="61.000" r="4.3" fill="var(--r-blue)" stroke="var(--r-blue)" stroke-width="1.8"/><text x="178.426" y="53.000">B</text><circle cx="165.426" cy="171.851" r="4.3" fill="var(--r-bg)" stroke="var(--r-gold)" stroke-width="1.8"/><text x="178.426" y="179.851">C</text><circle cx="54.574" cy="171.851" r="4.3" fill="var(--r-bg)" stroke="var(--r-gold)" stroke-width="1.8"/><text x="41.574" y="179.851">D</text></svg><strong>120° · Both outside</strong></div></div><figcaption>Figure 8. The angle is measured at O between OA and OB. The dotted line bisects AB and CD. The square is built toward the center in all three drawings.</figcaption></figure>
+```
+
+The perpendicular bisector of chord AB passes through O. The same line bisects the opposite side CD at a right angle. Consequently **OC equals OD**. The two corners are inside together, touch together and go outside together.
+
+The four-side test would require a position with D inside and C outside where two sides of the map meet. That is impossible here. Yet a quarter-turn at the center immediately gives an inscribed square. On a circle the equality of the two distances does the work.
+
+### A four-to-one movement on the carving
+
+Can we make C and D travel together on the irregular outline as well? Return to square 4. Move B along the short rising edge so that its horizontal position increases from 5.14 to 5.15. At the same time, slide A from 8.56 to 8.60 along the base. A moves four times as far horizontally as B.
+
+The side AB stays parallel to the long slope. The opposite side CD therefore stays parallel to it as well. Both C and D begin 0.02 unit below the slope and finish 0.05 above it. They touch together two sevenths of the way through the movement.
+
+```{=html}
+<figure class="br-card">
+<div class="br-row"><strong>Moving A and B together</strong><output id="br-motion" for="br-push">A at 8.56000 · B at 5.14000</output></div>
+<svg viewBox="0 0 440 172" style="max-width:580px" role="img" aria-label="A magnified view along the common slope. The two generated corners stay at equal distances as they cross the edge together.">
+<rect x="24" y="108" width="392" height="52" fill="var(--r-green)" fill-opacity=".075"/>
+<path d="M24 108 H416" stroke="var(--r-ink)" stroke-width="2"/>
+<text x="66" y="24" style="font-size:13px">Outside</text>
+<text x="66" y="139" style="font-size:13px">Inside</text>
+<g id="br-lines" transform="translate(0 128)">
+<path d="M142 0 H350" stroke="var(--r-blue)" stroke-width="3.5"/>
+<circle cx="142" cy="0" r="6" fill="var(--r-gold)" stroke="var(--r-bg)" stroke-width="1.8"/>
+<circle cx="350" cy="0" r="6" fill="var(--r-gold)" stroke="var(--r-bg)" stroke-width="1.8"/>
+<text id="br-labelc" x="142" y="17">C</text><text id="br-labeld" x="350" y="17">D</text>
+</g></svg>
+<div role="status" aria-live="polite" id="br-common">Both inside · vertical gap −0.020</div>
+<div class="br-act">
+<label for="br-push" class="br-instr">Move B across the short rising edge. A moves four times as far horizontally.</label>
+<input type="range" id="br-push" min="0" max="70" value="0" step="1">
+<div class="br-btns"><button type="button" id="br-left">Inside</button><button type="button" id="br-middle" class="br-primary">Both touch</button><button type="button" id="br-right">Outside</button></div>
+</div>
+<figcaption>Figure 9. View along the long slope, drawn level. The blue line is CD. The gap is magnified and the displayed length of CD is held fixed for comparison. The readout measures the original vertical gap.</figcaption>
+<script>
+(function(){
+const el=k=>document.getElementById('br-'+k);
+const input=el('push');
+function show(){
+ const n=+input.value,b=5.14+n/7000,a=4*b-12,v=n-20;
+ el('motion').textContent='A at '+a.toFixed(5)+' · B at '+b.toFixed(5);
+ for(const label of ['labelc','labeld']) el(label).setAttribute('y',v<0?17:-17);
+ el('lines').setAttribute('transform','translate(0 '+(108-v)+')');
+ el('common').textContent=v===0?'Both touch · A at 60/7 and B at 36/7':('Both '+(v<0?'inside':'outside')+' · vertical gap '+(v<0?'−':'+')+(Math.abs(v)/1000).toFixed(3));
+ input.setAttribute('aria-valuetext',el('motion').textContent+'. '+el('common').textContent);
+}
+input.addEventListener('input',show);
+for(const [key,n] of [['left',0],['middle',20],['right',70]])el(key).addEventListener('click',()=>{input.value=n;show()});
+show();
+})();
+</script>
+</figure>
+<details class="br-exact"><summary>Moving A and B in a four-to-one ratio</summary>
+<p>Keep A on the base and B on the short rising slope. Move B horizontally from 5.14 to 5.15. At the same time move A from 8.56 to 8.60, four times as far. The side AB stays parallel to the long slope. Consequently CD stays parallel to it too.</p>
+<p>Write b for the horizontal position of B. Then A = (4b − 12, 0) and B = (b, 2b − 8). A clockwise quarter-turn gives C = (3b − 8, 5b − 20) and D = (6b − 20, 3b − 12).</p>
+<p>The slope has height (32 − 2x)/3. Subtracting it at either corner gives the same vertical gap, <strong>7b − 36</strong>. This increases from −0.02 to +0.05. It reaches zero at b = 36/7, when A reaches 60/7. The horizontal separation of A and B stays above 3.4.</p>
+<p>During this movement C and D have horizontal positions from 7.42 to 10.90 and heights above 3.4. All the other upper segments end at or before 7, and the base is at height 0. The perpendicular feet on the long slope lie on the segment, since the projection moves each point less than 0.05 horizontally. The long slope is therefore nearest to both corners, and each signed shortest distance equals 3(7b − 36)/√13.</p>
+</details>
+```
+
+We have reached the same tilted square in three ways. We kept D on the edge and watched C cross. We began with C and D, kept A on the base and watched B cross. Finally we moved A and B in proportion so that C and D met the long slope together.
+
+## Conclusion
+
+Take any simple closed boundary in the plane, of any shape or size. Choose two distinct points A and B on it. Their separation supplies the measure. Two right-angle turns give C and D. Beginning with C and D in that order brings us back to A and B.
+
+Now consider **every ordered pair of distinct boundary points**. Keep the pairs for which both generated corners lie on the same boundary. Each successful pair gives an inscribed square of positive size.
+
+Could this procedure overlook an inscribed square? Take any such square and read its vertices clockwise. Its first two corners are among our starting pairs. The quarter-turns recover the other two exactly. Every inscribed square is therefore represented, whichever of its four sides we read first in clockwise order.
+
+On our five-sided carving the collection contains seven distinct squares. Reversibility lets us check each of them from the opposite side. The same return also works for a square that misses the carving, so the return alone cannot guarantee a successful pair.
+
+::: {.bh-close}
+**The rotational construction is universal.** Applied to all ordered pairs of distinct points on a simple closed boundary, it recovers every inscribed square that the boundary contains. **The Toeplitz conjecture is the assertion that this collection can never be empty.**
+:::
+
+## Sources and further reading
+
+::: {.bh-notes}
+- Benjamin Matschke, [A Survey on the Square Peg Problem](https://doi.org/10.1090/noti1100), *Notices of the American Mathematical Society* 61 (2014), 346–352. History of the question and the role of positive side length.
+- Doru Cătălin Bărboianu, Problem 11402, *The American Mathematical Monthly* 115 (2008), 949. Solution by Byron Schmuland and Peter Hooper, [Squares on Graphs](https://www.academia.edu/6993379/Problem_11402_Squares_on_Graphs), 117 (2010), 563–564. See also [Darij Grinberg’s solution](https://www.cip.ifi.lmu.de/~grinberg/11402.pdf).
+- Mark J. Nielsen and Stephen E. Wright, [Rectangles inscribed in symmetric continua](https://doi.org/10.1007/BF01263570), *Geometriae Dedicata* 56 (1995), 285–297. For the rotation argument see also Raquel Rius Casado, [The Square Peg Problem](https://diposit.ub.edu/dspace/bitstream/2445/151918/2/151918.pdf), Universitat de Barcelona (2019), §3.2.
+- Cole Hugelmeyer, [Inscribed Squares and Relation Avoiding Paths](https://arxiv.org/abs/2301.01340) (2023), §2. The two generated corners and their positions relative to a Jordan curve.
+- Jean Mawhin, [Variations on Poincaré–Miranda’s Theorem](https://doi.org/10.1515/ans-2013-0112), *Advanced Nonlinear Studies* 13 (2013), 209–217. The opposite-side test appears on p. 209.
+- Norwegian University of Science and Technology, [Continuous logs and winding numbers, part 2](https://www.math.ntnu.no/emner/TMA4175/2011v/continuousLogs2.pdf), §§1 and 3. Winding number under continuous deformation.
+- Tomohiro Asano and Yuichi Ike, [The Rectifiable Rectangular Peg Problem](https://arxiv.org/abs/2412.21057v5), preprint revised 10 December 2026, Corollary 1.4. Their result includes all simple closed curves of finite length.
+- Eric W. Weisstein, [Square Inscribing](https://mathworld.wolfram.com/SquareInscribing.html), *MathWorld*. The square peg problem remains open for arbitrary Jordan curves.
+:::
