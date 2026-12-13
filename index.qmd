@@ -97,3 +97,11 @@ How does the corner of a square lead to an approximation? Follow the Śulba cons
 
 [Read the article](bhadra-square-roots.qmd) · [Download the illustrated PDF](bhadra-square-roots-assets/Bhadra-Square-Roots.pdf)
 
+
+### Ardhaccheda — From Powers of Two to Positional Computation
+
+**[Read the interactive research paper](bhadra-ardhaccheda.qmd)**
+
+An investigation combining Vīrasena's *Ardhaccheda* and Mahāvīrācārya's positional procedures: repeated halving and doubling, selecting powers of two, and reconstructing whole numbers through positional arithmetic. Worked examples include 49 × 512 = 25,088 and calculations involving hundreds of digits. Historical methods and modern reconstruction are clearly distinguished.
+
+*December 12, 2026*
