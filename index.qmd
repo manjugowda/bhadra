@@ -90,3 +90,10 @@ Through interactive geometric models, we independently recover seven inscribed s
 
 *December 12, 2026*
 
+
+### From Two Squares to Square Roots
+
+How does the corner of a square lead to an approximation? Follow the Śulba construction for √2 and compare a geometric calculation for √41 with the Bakhshālī Manuscript.
+
+[Read the article](bhadra-square-roots.qmd) · [Download the illustrated PDF](bhadra-square-roots-assets/Bhadra-Square-Roots.pdf)
+

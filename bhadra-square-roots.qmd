@@ -1,0 +1,532 @@
+---
+title: "From Two Squares to Square Roots"
+subtitle: "Śulba square construction, recursive folding, and the Bakhshālī result"
+author: "Manjunath Gowda"
+date: "2026-12-12"
+date-format: "D MMMM YYYY"
+description: "A geometric study of the Śulba approximation for √2 and the Bakhshālī example of √41, with seven illustrations and four nested fractions."
+lang: en
+page-layout: article
+format:
+  html:
+    toc: true
+    toc-title: "In this article"
+    toc-depth: 3
+    number-sections: true
+    number-depth: 3
+    html-math-method: mathjax
+    lightbox: true
+resources:
+  - bhadra-square-roots-assets/Bhadra-Square-Roots.pdf
+  - "bhadra-square-roots-assets/*.png"
+---
+
+[Download the illustrated PDF](bhadra-square-roots-assets/Bhadra-Square-Roots.pdf){.btn .btn-outline-primary download="Bhadra-Square-Roots.pdf"}
+
+How much longer must the side of a square become to double its area? We begin with two equal squares and follow each piece until the small gap at one corner explains the Śulba approximation for √2. We then turn to √41, a worked example in the Bakhshālī Manuscript. Two strips and their corner form a rectangle whose width gives us a repeating calculation. Its third step reproduces the manuscript’s fraction exactly. A fourth brings us closer still.
+
+## Begin with the field {.unnumbered}
+
+Suppose we want to lay out one square field with the same area as two existing equal square fields. The amount of land is already known. The length of the new square's side is what we need to discover.
+
+Two equal paper squares can stand for the two fields. We can cut and rearrange them to change their outline while keeping every part of the original area.
+
+Use the side of either original square as **one unit of length**. Each square then covers one square unit. Together they contain two square units. These are the lengths and areas marked in the first diagram.
+
+Place the two squares side by side. Together they make a rectangle, twice as long as either square and the same height. The full area is present, but the two dimensions are unequal. To obtain a square, we must redistribute the same material until the length and breadth agree.
+
+Simply doubling both dimensions would give enough room for four original squares. We have only two. The new side must therefore be longer than one original side and shorter than two. The geometry will determine how much longer.
+
+![The same total area in three arrangements. The two fields make a rectangle. The last panel shows the square we want to construct.](bhadra-square-roots-assets/field_context.png){width=100%}
+
+**Area is sacred.** In this first construction, that phrase names a condition we keep fixed. Every piece of the original area must remain accounted for. The outside boundary can change. The pieces can turn, separate, and meet different neighbours. Their combined area stays the same. A quantity kept unchanged through an operation is called an *invariant*. Here the invariant is the total area.
+
+This gives us a way to judge every step. A piece left outside the square is area still to be placed. An empty corner is space still to be filled. An overlap counts the same location twice. Each of these is visible in the arrangement and tells us what the next operation must address.
+
+**The square supplies the condition on the shape.** Its adjacent sides are equal and perpendicular. When we enlarge it, matching additions must go along both directions. Where those additions meet, a corner square must also be supplied. We begin by arranging these additions around the first unit square.
+
+**Rectangular strips let us move a known amount of area into the required position.** A strip keeps its own length, width, and area when it is turned. Several strips of equal width can be joined end to end to reach a longer edge. A long strip can be divided into equal rows and rearranged around a corner. These operations let us see how a short square can supply a long, thin band without any change in its area.
+
+The *Śulbasūtras* are Sanskrit texts containing geometric instructions for laying out ritual structures. They include constructions for combining square areas and transforming a rectangle into a square [1–3]. In each problem we know the area and the required shape. We must find a length. Our two fields provide a simple way into that problem. We work through the pieces so that the reason for each numerical step remains visible.
+
+When that same total area of two fills a single square, its side is the length we call **the square root of two**. The construction will give us a fraction that approximates this length.
+
+The same arrangement can be enlarged or reduced with all its proportions intact. The ratio between the new square's side and an original side stays the same. In this sense, the square root of two is the fixed ratio of side lengths when a square's area is doubled.
+
+**We will preserve the area, construct the new boundary, and then record the length. The number comes after the geometry.**
+
+The chapter follows two routes in full. We first complete the Śulba construction for an area of two. We then take forty-one, a square-root example recorded in the Bakhshālī Manuscript [6], and build the geometry that leads to our recursive calculation. The final section sets out the manuscript's own instruction and compares its result with our third and fourth folds.
+
+## The Śulba construction for two
+
+Return to the two equal paper squares. Keep the first whole. We will use the second to enlarge it while preserving their combined area of two.
+
+The first square supplies a known centre for the work. The second must provide a strip along one edge, a matching strip along the next edge, and material for their meeting corner. We begin with pieces large enough to place easily, then let the remaining material guide the finer divisions.
+
+### Add two strips and fill their corner
+
+Divide the second square into **three equal strips**. Two strips can supply the two edge additions. The third will supply the corner and leave material for the next step. Each strip is one unit long and one-third of a unit wide.
+
+Place one strip along the right edge of the first square. Turn another strip and place it along the top edge. The arrangement now extends one-third farther to the right and one-third farther upwards. A little square is missing where those extensions meet.
+
+We still have the third strip. Divide it into **three small squares**, each one-third along its sides. One of these small squares fits the empty corner exactly. Put it there.
+
+![The first square stays whole. Two strips and one small square enlarge it. Two small squares remain available.](bhadra-square-roots-assets/sqrt2_thirds.png){width=100%}
+
+We now have a complete square whose side is one unit plus one-third. Two small squares remain to be used. The larger square and these two pieces account for all the original paper.
+
+### Use the two remaining pieces
+
+The enlarged square has a side of one unit plus one-third. Along this edge we can count **four lengths of one-third**. Each remaining small square has a side of one-third. To make a band reaching the full enlarged edge, we therefore need four short lengths placed end to end.
+
+Take one remaining small square and draw three parallel lines to divide it into **four equal strips**. Do the same with the other small square. There are now eight strips altogether.
+
+The length of each strip is still one-third. Its width is a fourth of that third, or **one-twelfth of the original unit**.
+
+Join four strips end to end. Four lengths of one-third make one-and-one-third, exactly the side of the square we have already assembled. The other four strips make a second band of the same length.
+
+Place one band along the right edge and the other along the top edge. Both outside dimensions increase by one-twelfth.
+
+![The eight strips become two edge bands. After placing both bands, all the paper is in the arrangement, but their meeting corner is empty.](bhadra-square-roots-assets/sqrt2_fourths.png){width=80%}
+
+The outside edge now consists of one unit, one-third, and one-twelfth. We can record the length we have just made.
+
+$$
+1+\frac13+\frac1{12}.
+$$
+
+Look again at the upper-right corner. The last two bands meet around an **empty square**, one-twelfth wide and one-twelfth high. We have used all the paper. There is no loose piece left to put into that hole.
+
+The arrangement therefore contains exactly two square units of paper, but it does not yet fill its square outline. If we filled the hole with additional paper, the area would exceed two. We need to move some of the existing paper into the hole and allow the outside square to become a little smaller.
+
+### Let the small corner determine the correction
+
+The outside edge has now been built from one unit, one-third, and one-twelfth. The paper still contains two square units, and a small square is missing at the upper-right corner. We need a way to fill that corner using the material we already have.
+
+Begin with the corner itself. Trace a square of the same size on a separate working sheet. This **measuring pattern** tells us how much paper to transfer from the existing arrangement and how thin to make the strips.
+
+**Match the small square to one full edge.** Use the corner's width, one-twelfth, as a short measuring step. Twelve such steps span the original unit. Four more span the added third. One more spans the final twelfth. The full outside edge therefore contains **seventeen corner-widths**. Each is one-twelfth of the original unit, so we can now record the full edge as seventeen-twelfths, or **17/12**.
+
+That comparison gives a reason for the next division. Divide the corner pattern into **seventeen equal horizontal rows**. Each row is as long as the corner is wide. Arrange those seventeen rows end to end on the working sheet. Together they reach exactly along one complete outside edge.
+
+We have changed a short square into a long band of the **same area**. The band is seventeen times as long as the small square, so its width is one seventeenth of the small square's height. Every row is still present.
+
+![Start with a pattern of the missing corner. Seventeen rows make one band reaching the full edge. Splitting that band lengthwise gives two matching bands with the same combined area as the corner.](bhadra-square-roots-assets/corner_to_bands.png){width=100%}
+
+**Share that band between two edges.** To keep the outside outline square, we must shorten its width and height equally. We therefore need matching bands along the bottom and left edges. Split the long band **lengthwise into two equal bands**. Each still reaches the full length of an edge, but each is now half as wide.
+
+This is where thirty-four appears. The corner was divided into seventeen rows, and the width of every row has now been halved. Each final band is **one thirty-fourth of the corner's height**. Cut back into short pieces, the two bands would provide seventeen rows each, or thirty-four rows altogether.
+
+We can now express the new width in our original unit. The corner's height is one-twelfth of that unit. A whole unit therefore contains twelve corner-heights, each holding thirty-four of the new narrow widths. Twelve groups of thirty-four make 408.
+
+The width to take from each edge is consequently **one four-hundred-and-eighth of the original unit**.
+
+$$
+\text{Band width}=\frac1{34}\text{ of }\frac1{12}=\frac1{408}.
+$$
+
+Seventeen came from the full edge compared with the corner's width. Thirty-four came from sharing one band between two edges. Four hundred and eight records that width in the original unit. Every number describes a change already made in the geometric pattern.
+
+### Move the measured area into the corner
+
+Copy the new band width to the bottom and left edges of the actual paper arrangement. Take the bottom band first, then the left band above it. Shortening both outside dimensions by the same width keeps the outline square.
+
+Cut the removed bands into short pieces as long as the corner is wide. Turn and stack those pieces inside the empty corner. The original paper has been redistributed. Its total area remains two.
+
+![Use the pattern to mark the two edge bands, then move their actual paper into the hole. The shared lower-left piece occurs only once, leaving a much smaller empty corner after the transfer. Thin widths are enlarged in the diagram.](bhadra-square-roots-assets/bands_to_edges.png){width=100%}
+
+There is one small detail in the actual cutting. The bottom and left bands share a corner. Taking the bottom band carries that little square with it. One of the left band's short pieces is therefore missing the tiny shared corner at one end. Place this shortened row last, at the top of the hole. **One tiny square remains empty at the upper right.** Its side is the new band width, one four-hundred-and-eighth.
+
+We can now record the outside length. We added a third, added a fourth of that third, and then shortened each side by the width just constructed.
+
+$$
+1+\frac13+\frac1{12}-\frac1{408}
+=\frac{577}{408}.
+$$
+
+The paper still has area two. The tiny remaining hole explains why the outside length is a little larger than the side of a completely filled square of area two.
+
+The constructed side is **1.414215686274…** The final comparison will place this result alongside a high-precision value of the square root of two.
+
+### Complete the first construction
+
+This completes our geometric explanation of the Śulba approximation. We started with the same two square units, rearranged their paper, and used the small gap to measure the narrow bands removed from two edges. The remaining tiny gap gives a direct check on the result.
+
+The factor thirty-four was determined by that arrangement. Further transfers could refine this construction by using its smaller remaining gap. We have used the shape to approach the side of a square of area two. The next section asks how the same concern with area and side length can guide a different procedure, using the example of forty-one preserved in the Bakhshālī Manuscript.
+
+## A geometric model for Bakhshālī's example of 41
+
+The Śulba construction began with two equal square areas and approximated the side of a square containing their combined area. Its remaining corner showed how much the construction still needed to adjust. **When the area is known, how can the shape guide us to the side of its square?**
+
+For the next investigation, we choose **forty-one because it is a worked square-root example in the Bakhshālī Manuscript** [6]. It gives us a recorded numerical result against which to compare our construction. The required square now has area forty-one, so our first task is to find a suitable known square from which to begin.
+
+The *Bakhshālī Manuscript* is a collection of mathematical rules and worked examples written on birch bark in the Śāradā script. It takes its name from the village in present-day Pakistan where the leaves were discovered in 1881. Oxford’s Bodleian Library has held them since 1902. The dates of composition and copying remain a subject of debate [4].
+
+The Śulba example above reached its approximation by rearranging a fixed area and using the remaining gap. For forty-one, we will keep a known square as our starting piece, identify the additions needed around it, and use their proportions to calculate an added width repeatedly. **The geometric model and recursive folds developed here are our explanatory construction.** The manuscript's own numerical instruction is worked separately in the closing comparison.
+
+### Why begin with six?
+
+Look at the whole-number squares on either side of forty-one. A square six units along each side has area thirty-six. A square seven units along each side has area forty-nine.
+
+$$
+6\times6=36<41<49=7\times7.
+$$
+
+The side we need must therefore lie **between six and seven**. Six provides the whole-number part we already know. We keep the six-by-six square and find the small length to add to its side.
+
+The known square supplies thirty-six of the required forty-one square units. The difference gives the area we must add.
+
+$$
+41-36=5.
+$$
+
+These five units describe the **area still to be supplied**. Our task is to find the added length that will supply it while keeping the outside shape square.
+
+### See the two strips and their corner
+
+To enlarge the six-by-six square, increase its width and height by the same small length. Call that additional length **$c$**. The letter simply labels the length we still need to find. The completed square will have side **$6+c$**.
+
+The new area occupies three places. Along the top is a strip six units long and $c$ wide. Along the right is another strip with the same dimensions. Where the extensions meet, a small square of side $c$ completes the corner.
+
+![The known square supplies area 36. The top and right strips each supply area $6c$, and the corner supplies $c^2$. The same width $c$ occurs in both directions.](bhadra-square-roots-assets/square41_regions.png){width=95%}
+
+Each strip has area six times its width, written **$6c$**. The corner has area $c$ times itself, written **$c^2$**. Add the original square and all three additions.
+
+$$
+6^2+6c+6c+c^2=41.
+$$
+
+This is a record of the four regions in the picture. The original square already supplies thirty-six. The two strips and the small square must together supply the remaining five.
+
+### Arrange the three additions as one rectangle
+
+Keep the original square aside and look at the three added pieces. They all share the same width, $c$. Turn the right-hand strip so that its six-unit length runs horizontally. Place it after the top strip, then place the small corner square at the end.
+
+We have rearranged the same three pieces into one rectangle. Their positions have changed, while their combined area remains the five square units required by the enlargement.
+
+![The same three additions are laid end to end. Their common width is $c$. Their lengths are six, six, and $c$. The required total area is five.](bhadra-square-roots-assets/square41_rectangle.png){width=100%}
+
+The drawing gives us all three measurements of the rectangle.
+
+- Its **width** is $c$, shared by all three pieces.
+- Its **length** is $6+6+c$, or $12+c$.
+- Its **area** must be five square units.
+
+The added area can therefore be recorded as one product.
+
+$$
+36+\underbrace{c(6+6+c)}_{\text{two strips and corner}}=41.
+$$
+
+The two six-unit lengths make twelve. Since the original square supplies thirty-six, five units of area remain for the rectangle.
+
+$$
+\boxed{c(12+c)=5}.
+$$
+
+For any rectangle, dividing its area by its length gives its width. Apply that measurement to the rectangle we have just made.
+
+$$
+\boxed{c=\frac5{12+c}}.
+$$
+
+Every part of the fraction now has a place in the geometry. **Five** is the area to add. **Twelve** comes from the two six-unit strips. The extra **$c$ in the denominator** is the length of the corner square placed after them.
+
+The same $c$ appears twice because **the corner must be a square**. Its length at the end of the rectangle must equal the rectangle's width.
+
+### Let one approximation supply the next
+
+The relationship above describes the required width exactly, but we do not yet know the value of $c$. We do know that the two long pieces together measure twelve. Dividing five by twelve gives a first trial width.
+
+For the next calculation, use that first trial width as an estimate of the corner's length. Add it after twelve, divide the same area of five by the new length, and obtain a new width. That result supplies the estimate for the following calculation.
+
+The first approximation leaves out the unknown end length. Each later approximation replaces that unknown length with the **width calculated in the preceding round**. Each round therefore uses quantities already available. We do not have to know the final width in advance.
+
+These repeated substitutions are the recursive *folds* followed below. The nested fractions leave the preceding calculation visible inside the next one. In this calculation, a fold counts one such round.
+
+### First fold with the two known lengths
+
+Begin with the five remaining units of area and the known twelve-unit length supplied by the two strips. For this first trial, leave the unknown extra length at the rectangle's end out of the denominator. Divide five by twelve. We call the resulting added length the first width, or $c_1$.
+
+$$
+c_1=\frac5{12}=0.416666666666\ldots
+$$
+
+Adding this first width to six gives **6.416666666666…** This is our first approximation.
+
+With this width, each six-unit strip has area **two and a half**. The two strips therefore already use all five additional square units. Completing their corner would add a further square of side 5/12, so the resulting square is too large.
+
+The next calculation includes the corner's estimated length, 5/12, after twelve. The same five square units are then spread over a slightly longer rectangle, giving a smaller width.
+
+### Second fold using the first width
+
+The first answer was five-twelfths. Use it as the estimated corner length and insert that entire fraction after the same twelve.
+
+$$
+c_2=\frac5{12+\frac5{12}}
+=\frac{60}{149}
+=0.402684563758\ldots
+$$
+
+To see where **60/149** comes from, count in twelfths. Twelve whole units make 144 twelfths. Add five more and the length becomes 149 twelfths. Dividing five by 149 twelfths gives $5 \times 12 / 149$, or **60/149**.
+
+Adding the second width to six gives **6.402684563758…**
+
+We gave the end piece a length of 5/12. Its new width is 60/149, a little less than its length. A square cut to that width would leave a sliver unused. This explains why the second trial falls short of area forty-one. For the next fold we use the new width as the estimate of the end length.
+
+### Third fold using the second width
+
+The second answer was five divided by the sum of twelve and the first answer. Leave that earlier calculation visible when inserting it.
+
+$$
+c_3=\frac5{12+\cfrac5{12+\frac5{12}}}
+=\frac5{12+\frac{60}{149}}
+=\frac{745}{1848}.
+$$
+
+The third added length is **0.403138528138…** Add it to the original six.
+
+$$
+6+c_3=6+\frac{745}{1848}
+=\frac{11833}{1848}
+=6.403138528138\ldots
+$$
+
+Keep this fraction for the closing comparison. It is the value at which our recursive calculation meets the recorded Bakhshālī result. We will show the manuscript's own route to that fraction separately.
+
+### Fourth fold using the third width
+
+Continue the same operation. The third width now occupies the place after twelve.
+
+$$
+c_4=\frac5{12+\cfrac5{12+\cfrac5{12+\frac5{12}}}}
+=\frac5{12+\frac{745}{1848}}
+=\frac{9240}{22921}.
+$$
+
+The fourth added length is **0.403123772959…** Adding it to six gives.
+
+$$
+6+c_4=6+\frac{9240}{22921}
+=\frac{146766}{22921}
+=6.403123772959\ldots
+$$
+
+Every denominator begins with twelve. The nested fractions show how we obtained the previous width. Each round uses **only the immediately preceding width**.
+
+### Check what the repetition has accomplished
+
+We can test each proposed side by multiplying it by itself. A side for the required square should give an area of forty-one. The decimal entries below show the beginnings of the exact fractional results.
+
+| Fold | Proposed side | Area obtained by squaring that side |
+|---|---:|---:|
+| First | 6.416666666666… | 41.173611111111… |
+| Second | 6.402684563758… | 40.994369622989… |
+| Third | 6.403138528138… | 41.000183010532… |
+| Fourth | 6.403123772959… | 40.999994051836… |
+
+The first trial gives too much area. The second gives too little. Each successive trial reduces the difference between the proposed square’s area and forty-one.
+
+Another fold remains available. Insert the fourth width after twelve, divide five by that sum, and add the new width to six. How far we continue depends on the precision needed. The final comparison will place the third and fourth results beside a high-precision reference value.
+
+## More examples with our recursive calculation
+
+The geometry for forty-one can now be used for another required square area. Begin with the largest whole-number square below it. The two added strips each have the known side as their length, and their common width is also the side of their corner square. Rearranging those three additions gives the same kind of rectangle. Keep the remaining area above the fraction line and the combined length of the two strips below it. After the first round, add the preceding width to estimate the corner's length.
+
+### A square of area 105
+
+Start with a ten-by-ten square. It supplies one hundred square units, leaving **five**. The two strips now each have a known length of ten, so their combined length is **twenty**. Five and twenty take the places occupied by five and twelve in the forty-one example. The same recursive operation follows.
+
+The first width is five divided by twenty, or **one-quarter**. For the second width, insert that quarter after twenty.
+
+$$
+\text{Second width}=\frac5{20+\frac14}=\frac{20}{81}.
+$$
+
+The next denominator uses twenty plus the second width, $20/81$.
+
+$$
+\text{Third width}=\frac5{20+\frac{20}{81}}=\frac{81}{328}.
+$$
+
+Add this third width to ten. The side is **3361/328**, or **10.246951219512…** A fourth round uses $81/328$ in the denominator.
+
+$$
+\text{Fourth width}=\frac5{20+\frac{81}{328}}=\frac{1640}{6641}.
+$$
+
+Adding that width to ten gives **68050/6641**, or **10.246950760427…** The final comparison places both results beside the reference value.
+
+### Other starting squares
+
+We can choose the starting square in the same way for two more examples.
+
+| Required area | Known square | Remaining area | Combined length of the two strips |
+|---:|---|---:|---:|
+| 481 | $21\times 21=441$ | 40 | 42 |
+| 487 | $22\times 22=484$ | 3 | 44 |
+
+For **481**, keep forty above the fraction line and forty-two as the fixed part below it. The successive widths are **20/21**, **420/451**, and **9020/9681**. Adding the third width to twenty-one gives **212321/9681**, also written **424642/19362**. The manuscript edition associates this fraction with folio 56 recto and verso [5, 6].
+
+For **487**, keep three above the fraction line and forty-four below it. The first width is **3/44**. Insert it after forty-four to obtain the second, then repeat for the third and fourth. The resulting sides begin **22.068076490965…** and **22.068076490713…** respectively.
+
+The editions cited here give 481 as a worked example [5, 6]. We include 487 as a further illustration. Squaring the proposed side lets us check how much each round improves the estimate.
+
+### Put the length to work
+
+A square garden of area forty-one square metres needs a side of approximately **6.403124 metres**. Once the calculated length is more precise than the measuring and marking tools, further rounds have little practical value for that task.
+
+The same square-root operation appears in a shadow triangle. A rod four units high and its five-unit shadow form perpendicular sides. The squares on them have areas sixteen and twenty-five, which together give forty-one. The sloping side is therefore the length we have just calculated.
+
+The *Sūrya Siddhānta* III.8 explicitly obtains a hypotenuse from the squares of a gnomon and its shadow [8]. Our four-and-five example illustrates that operation. Larger-scale applications use the same geometry after observations and a model supply the necessary lengths.
+
+## Compare the constructions and the recorded result
+
+We have followed two geometric routes. The first explains the Śulba approximation through a rearrangement of square areas. The second uses the two strips and their corner to form a rectangle, then repeatedly approximates its width. We now compare their operations, then show how the Bakhshālī manuscript's own instruction reaches the same fraction as our third recursive fold.
+
+### What each route carries into its next step
+
+| Feature | Śulba construction for two | Our recursive calculation for forty-one |
+|---|---|---|
+| Known starting point | Two equal square areas | A square of thirty-six and a required area of forty-one |
+| What is carried forward | The remaining gap and the new outside edge | The preceding width, used as the next estimate of the corner's length |
+| Next operation | Use the gap to measure an area transfer from the edges | Divide five by the sum of twelve and the preceding width |
+| Numerical record | 577/408 after the explained transfer | 11833/1848 at the third fold and 146766/22921 at the fourth |
+| Check | Account for the original area and the remaining gap | Square the proposed side and compare its area with forty-one |
+
+Each route can be continued using the result it has just produced. Their intermediate operations remain distinct. The recursive folds are our model. We work through the manuscript’s numerical instruction below.
+
+### The Śulba result for an area of two
+
+The *Baudhāyana Śulbasūtra* records the use of a third, a fourth of that third, and the removal of a thirty-fourth of that fourth. The passage is numbered **2.12** in the TITUS transcription. Thibaut's translation also identifies the instruction in Āpastamba [1, 2]. Our first construction gives these lengths a place in the arrangement.
+
+$$
+1+\frac13+\frac1{3\cdot4}-\frac1{3\cdot4\cdot34}
+=\frac{577}{408}.
+$$
+
+| Quantity | Side length |
+|---|---:|
+| Śulba approximation, explained by the first construction | 1.414215686274509803… |
+| High-precision reference for the square root of two | 1.414213562373095048… |
+
+The constructed side is about **0.000002123901415 units larger** than the required side. The exact excess area is the tiny unfilled square, whose side is 1/408.
+
+Thibaut and Henderson discuss geometric reconstructions involving the edge bands and their shared corner [2, 3]. The paper diagrams here provide an explanatory reconstruction. The Śulba text preserves the numerical instruction.
+
+### How the Bakhshālī manuscript obtains the result
+
+The translated square-root instruction gives a first fraction and then a correction [7]. For forty-one we can follow its arithmetic in six steps.
+
+1. Take away the nearby square, thirty-six. **Five remains.**
+2. Divide five by twice six. The first fraction is **5/12**.
+3. Add that fraction to six. The sum is **77/12**.
+4. Square the fraction 5/12 to obtain **25/144**. Half of this is **25/288**.
+5. Divide that half-square by the sum 77/12. The correction is **25/1848**.
+6. Subtract the correction from 77/12. The result is **11833/1848**.
+
+The last subtraction can be checked with a common denominator.
+
+$$
+\frac{77}{12}-\frac{25}{1848}
+=\frac{11858-25}{1848}
+=\frac{11833}{1848}.
+$$
+
+This is the fraction given for forty-one in the manuscript edition [6]. Our nested calculation reaches exactly the same fraction after its third fold. The two routes can now be compared directly.
+
+| Route to the result | Calculation | Resulting side |
+|---|---|---|
+| Recorded Bakhshālī instruction | Form 5/12, then calculate and subtract 25/1848 from six plus 5/12 | 11833/1848 |
+| Our recursive model | Start with 5/12. Substitute the preceding width once for the second fold and again for the third. | 11833/1848 |
+
+The three folds count the rounds in our geometric construction. The examples in the manuscript apply the recorded rule once [7]. **The two calculations reach exactly the same fraction.**
+
+### Compare our third and fourth folds with the reference value
+
+The third-fold side is **11833/1848**. Our fourth fold continues the nested calculation and gives **146766/22921**.
+
+For comparison, here are the first eighteen digits after the decimal point.
+
+$$
+\sqrt{41}=6.403124237432848686\ldots
+$$
+
+| Result | Exact side | Decimal side | Difference from the required side |
+|---|---:|---:|---|
+| Bakhshālī result and our third fold | 11833/1848 | 6.403138528138528138… | About 0.000014290705679 units above |
+| Our fourth round | 146766/22921 | 6.403123772959294969… | About 0.000000464473554 units below |
+
+The fourth round's error in the side length is about **31 times smaller** than the third round's error. This is the improvement obtained by continuing our recursive calculation for this example.
+
+**Our third recursive fold reproduces the Bakhshālī fraction. Our fourth fold continues the same nested calculation and gives a closer value.** The fractional identity is recorded in the optional note after these comparisons.
+
+### Third and fourth results for the other examples
+
+The same comparison can be made for the further examples. The table records the results of our recursive calculation and the corresponding high-precision reference values. Decimal expansions are shown as prefixes with ellipses.
+
+| Required area | Third round | Fourth round | Reference square root |
+|---:|---:|---:|---:|
+| 105 | 10.246951219512195… | 10.246950760427646… | 10.246950765959598… |
+| 481 | 21.931721929552732… | 21.931711988297058… | 21.931712199461308… |
+| 487 | 22.068076490965265… | 22.068076490713522… | 22.068076490713910… |
+
+The manuscript editions give 105 and 481 [5, 6]. We also show 487 for comparison. The fourth fold brings us closer in all three cases. The size of the improvement depends on the starting square and the remainder.
+
+### Apply our recursive calculation to an area of two
+
+We can also compare the results on the same target. Start with a unit square and a required area of two. The remaining area is one. Twice the known side is two. Keep one above the fraction line and two as the fixed part below it.
+
+The first width is one-half. The second is one divided by the sum of two and one-half, giving two-fifths. Each later fold adds just the preceding width to the same two in the denominator.
+
+| Fold of our recursive calculation | Added length | Original unit side plus that length |
+|---|---:|---:|
+| 1 | 1/2 | 3/2 |
+| 2 | 2/5 | 7/5 |
+| 3 | 5/12 | **17/12** |
+| 4 | 12/29 | 41/29 |
+| 5 | 29/70 | 99/70 |
+| 6 | 70/169 | 239/169 |
+| 7 | 169/408 | **577/408** |
+
+Our third result matches the outside length reached during the first construction before its corner correction. The seventh matches the Śulba approximation after that correction. This is a numerical connection between the two routes. The seven folds count the steps of our comparison. The Śulba text gives its own instruction [1, 2].
+
+The first construction records its remaining mismatch as a gap in the area. Our recursive calculation checks its proposed side by squaring it. Both provide a way to judge whether further refinement is useful for the intended application.
+
+## Optional record in modern symbols {.unnumbered}
+
+For our recursive model, let the known starting side be $a$ and the remaining area be $r$. Thus the required area is $a^2+r$. The worked example of forty-one used $a=6$ and $r=5$.
+
+If $c_n$ denotes the added length obtained at fold $n$, the next calculation is recorded below. Before the first fold there is no previous added length, which is written as $c_0=0$.
+
+$$
+c_0=0,\qquad c_{n+1}=\frac{r}{2a+c_n}.
+$$
+
+The third recursive result equals the result of the recorded Bakhshālī correction.
+
+$$
+a+c_3
+=a+\frac{r}{2a}
+-\frac{\bigl(r/(2a)\bigr)^2}{2\bigl(a+r/(2a)\bigr)}.
+$$
+
+The nested fractions for forty-one show this recurrence with the numbers in place. The identity explains why the third fold gives the same fraction as the recorded Bakhshālī correction. The earlier diagrams show the reasoning behind our construction.
+
+## Source notes {.unnumbered}
+
+1. **Baudhāyana, *Śulbasūtra*, 2.1, 2.5, and 2.12**, TITUS electronic transcription based on S. N. Sen and A. K. Bag's edition. The passages concern combining square areas, transforming a rectangle into a square, and the third, fourth, and thirty-fourth instruction. The numbering differs between editions. [Read the Sanskrit text](https://armazi.uni-frankfurt.de/texte/etcs/ind/aind/ved/yvs/baudhsbs/baudh002.htm).
+
+2. **G. Thibaut, *The Śulvasūtras* (1875), printed pp. 13–15.** Page 13 translates the rule and notes Āpastamba's matching instruction. The following discussion reconstructs the two-edge correction and overlap as a proposed derivation. [Read the scan and text](https://archive.org/details/ulvastras00ktgoog).
+
+3. **David W. Henderson, “Square Roots in the Sulbasutra,” in Catherine A. Gorini, ed., *Geometry at Work*, MAA Notes 53 (2000), pp. 39–45.** The author's paper presents a geometric reconstruction inspired by the texts. Figures 4–5 are especially relevant to the missing-corner arrangement. The diagrams here are newly drawn. [Read the university-hosted paper](https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/Lectures/IIT-Ropar/6/cornell_sulbh.pdf).
+
+4. **David Chivall, Virginia Lladó-Buisán, David Howell, and Gillian Evison, *Radiocarbon dating of the Bakhshālī manuscript*.** Oxford Radiocarbon Accelerator Unit and Bodleian Libraries. Used for discovery, manuscript material, script, custody, and the distinction between bark dating and composition history. [Read the Oxford report](https://ora.ox.ac.uk/objects/uuid%3A5a6d1dd7-f20c-4209-adb6-33849f5b08f4/files/snp193c210).
+
+5. **G. R. Kaye, *The Bakhshālī Manuscript*, Part I, §68, printed pp. 30–31, and §86, pp. 45–47.** Used to identify the manuscript's square-root examples. The later edition below helps verify the numerals. [Read the digitized edition](https://archive.org/details/in.ernet.dli.2015.33644).
+
+6. **Swami Satya Prakash Sarasvati and Usha Jyotishmati, *The Bakhshali Manuscript: An Ancient Treatise of Indian Arithmetic* (1979), printed pp. 38–39 and 44.** The edition gives 11833/1848 for 41 and 10 + 81/328 for 105. Page 44, associated with folio 56 recto and verso, gives 424642/19362 for 481, beginning from 21 and remainder 40. Decimal comparisons in this chapter were independently recalculated. [Read pp. 38–39](https://pparihar.com/wp-content/uploads/2015/07/bakhshali-manuscript.pdf#page=53) and [p. 44](https://pparihar.com/wp-content/uploads/2015/07/bakhshali-manuscript.pdf#page=59).
+
+7. **David H. Bailey and Jonathan M. Borwein, *Ancient Indian Square Roots: An Exercise in Forensic Paleo-Mathematics*, §§4.1–4.2.** Gives the translated Bakhshālī instruction and distinguishes its recorded single use from a modern iterative extension. [Read the authors' paper](https://www.davidhbailey.com/dhbpapers/india-sqrt.pdf).
+
+8. ***Sūrya Siddhānta*, III.8**, in the 1861 English translation, printed p. 29. Used for the gnomon-and-shadow application. [Read the scanned page](https://en.wikisource.org/wiki/Page:English_translation_of_the_Surya_Siddhanta_and_the_Siddhanta_Siromani_by_Sastri,_1861.djvu/39).
