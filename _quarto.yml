@@ -15,7 +15,9 @@ website:
           - href: bhadra-002.qmd
             text: "002 - Proportionality and Transformation"
           - href: bhadra-rotational-square-toeplitz.qmd
-            text: "Rotational Square Geometry and Toeplitz Conjecture" 
+            text: "Rotational Square Geometry and Toeplitz Conjecture"
+          - href: bhadra-ardhaccheda.qmd
+            text: "Ardhaccheda — Positional Computation" 
       - href: about.qmd
         text: About
 
