@@ -16,6 +16,8 @@ website:
             text: "002 - Proportionality and Transformation"
           - href: bhadra-rotational-square-toeplitz.qmd
             text: "Rotational Square Geometry and Toeplitz Conjecture"
+          - href: bhadra-square-roots.qmd
+            text: "From Two Squares to Square Roots"
           - href: bhadra-ardhaccheda.qmd
             text: "Ardhaccheda — Positional Computation" 
       - href: about.qmd
