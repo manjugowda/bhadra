@@ -1,0 +1,1407 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Manjunath Gowda">
+<meta name="dcterms.date" content="2026-12-12">
+<meta name="description" content="A geometric study of the Śulba approximation for √2 and the Bakhshālī example of √41, with seven illustrations and four nested fractions.">
+
+<title>From Two Squares to Square Roots – Bhadra - Geometry of Nature</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="site_libs/quarto-contrib/glightbox/glightbox.min.js"></script>
+<link href="site_libs/quarto-contrib/glightbox/glightbox.min.css" rel="stylesheet">
+<link href="site_libs/quarto-contrib/glightbox/lightbox.css" rel="stylesheet">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Bhadra - Geometry of Nature</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="./triangle-to-circle.html">
+ <span class="dropdown-text">001 - From Triangle to Circle</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bhadra-002.html">
+ <span class="dropdown-text">002 - Proportionality and Transformation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bhadra-rotational-square-toeplitz.html">
+ <span class="dropdown-text">Rotational Square Geometry and Toeplitz Conjecture</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">In this article</h2>
+   
+  <ul>
+  <li><a href="#begin-with-the-field" id="toc-begin-with-the-field" class="nav-link active" data-scroll-target="#begin-with-the-field">Begin with the field</a></li>
+  <li><a href="#the-śulba-construction-for-two" id="toc-the-śulba-construction-for-two" class="nav-link" data-scroll-target="#the-śulba-construction-for-two"><span class="header-section-number">1</span> The Śulba construction for two</a>
+  <ul class="collapse">
+  <li><a href="#add-two-strips-and-fill-their-corner" id="toc-add-two-strips-and-fill-their-corner" class="nav-link" data-scroll-target="#add-two-strips-and-fill-their-corner"><span class="header-section-number">1.1</span> Add two strips and fill their corner</a></li>
+  <li><a href="#use-the-two-remaining-pieces" id="toc-use-the-two-remaining-pieces" class="nav-link" data-scroll-target="#use-the-two-remaining-pieces"><span class="header-section-number">1.2</span> Use the two remaining pieces</a></li>
+  <li><a href="#let-the-small-corner-determine-the-correction" id="toc-let-the-small-corner-determine-the-correction" class="nav-link" data-scroll-target="#let-the-small-corner-determine-the-correction"><span class="header-section-number">1.3</span> Let the small corner determine the correction</a></li>
+  <li><a href="#move-the-measured-area-into-the-corner" id="toc-move-the-measured-area-into-the-corner" class="nav-link" data-scroll-target="#move-the-measured-area-into-the-corner"><span class="header-section-number">1.4</span> Move the measured area into the corner</a></li>
+  <li><a href="#complete-the-first-construction" id="toc-complete-the-first-construction" class="nav-link" data-scroll-target="#complete-the-first-construction"><span class="header-section-number">1.5</span> Complete the first construction</a></li>
+  </ul></li>
+  <li><a href="#a-geometric-model-for-bakhshālīs-example-of-41" id="toc-a-geometric-model-for-bakhshālīs-example-of-41" class="nav-link" data-scroll-target="#a-geometric-model-for-bakhshālīs-example-of-41"><span class="header-section-number">2</span> A geometric model for Bakhshālī’s example of 41</a>
+  <ul class="collapse">
+  <li><a href="#why-begin-with-six" id="toc-why-begin-with-six" class="nav-link" data-scroll-target="#why-begin-with-six"><span class="header-section-number">2.1</span> Why begin with six?</a></li>
+  <li><a href="#see-the-two-strips-and-their-corner" id="toc-see-the-two-strips-and-their-corner" class="nav-link" data-scroll-target="#see-the-two-strips-and-their-corner"><span class="header-section-number">2.2</span> See the two strips and their corner</a></li>
+  <li><a href="#arrange-the-three-additions-as-one-rectangle" id="toc-arrange-the-three-additions-as-one-rectangle" class="nav-link" data-scroll-target="#arrange-the-three-additions-as-one-rectangle"><span class="header-section-number">2.3</span> Arrange the three additions as one rectangle</a></li>
+  <li><a href="#let-one-approximation-supply-the-next" id="toc-let-one-approximation-supply-the-next" class="nav-link" data-scroll-target="#let-one-approximation-supply-the-next"><span class="header-section-number">2.4</span> Let one approximation supply the next</a></li>
+  <li><a href="#first-fold-with-the-two-known-lengths" id="toc-first-fold-with-the-two-known-lengths" class="nav-link" data-scroll-target="#first-fold-with-the-two-known-lengths"><span class="header-section-number">2.5</span> First fold with the two known lengths</a></li>
+  <li><a href="#second-fold-using-the-first-width" id="toc-second-fold-using-the-first-width" class="nav-link" data-scroll-target="#second-fold-using-the-first-width"><span class="header-section-number">2.6</span> Second fold using the first width</a></li>
+  <li><a href="#third-fold-using-the-second-width" id="toc-third-fold-using-the-second-width" class="nav-link" data-scroll-target="#third-fold-using-the-second-width"><span class="header-section-number">2.7</span> Third fold using the second width</a></li>
+  <li><a href="#fourth-fold-using-the-third-width" id="toc-fourth-fold-using-the-third-width" class="nav-link" data-scroll-target="#fourth-fold-using-the-third-width"><span class="header-section-number">2.8</span> Fourth fold using the third width</a></li>
+  <li><a href="#check-what-the-repetition-has-accomplished" id="toc-check-what-the-repetition-has-accomplished" class="nav-link" data-scroll-target="#check-what-the-repetition-has-accomplished"><span class="header-section-number">2.9</span> Check what the repetition has accomplished</a></li>
+  </ul></li>
+  <li><a href="#more-examples-with-our-recursive-calculation" id="toc-more-examples-with-our-recursive-calculation" class="nav-link" data-scroll-target="#more-examples-with-our-recursive-calculation"><span class="header-section-number">3</span> More examples with our recursive calculation</a>
+  <ul class="collapse">
+  <li><a href="#a-square-of-area-105" id="toc-a-square-of-area-105" class="nav-link" data-scroll-target="#a-square-of-area-105"><span class="header-section-number">3.1</span> A square of area 105</a></li>
+  <li><a href="#other-starting-squares" id="toc-other-starting-squares" class="nav-link" data-scroll-target="#other-starting-squares"><span class="header-section-number">3.2</span> Other starting squares</a></li>
+  <li><a href="#put-the-length-to-work" id="toc-put-the-length-to-work" class="nav-link" data-scroll-target="#put-the-length-to-work"><span class="header-section-number">3.3</span> Put the length to work</a></li>
+  </ul></li>
+  <li><a href="#compare-the-constructions-and-the-recorded-result" id="toc-compare-the-constructions-and-the-recorded-result" class="nav-link" data-scroll-target="#compare-the-constructions-and-the-recorded-result"><span class="header-section-number">4</span> Compare the constructions and the recorded result</a>
+  <ul class="collapse">
+  <li><a href="#what-each-route-carries-into-its-next-step" id="toc-what-each-route-carries-into-its-next-step" class="nav-link" data-scroll-target="#what-each-route-carries-into-its-next-step"><span class="header-section-number">4.1</span> What each route carries into its next step</a></li>
+  <li><a href="#the-śulba-result-for-an-area-of-two" id="toc-the-śulba-result-for-an-area-of-two" class="nav-link" data-scroll-target="#the-śulba-result-for-an-area-of-two"><span class="header-section-number">4.2</span> The Śulba result for an area of two</a></li>
+  <li><a href="#how-the-bakhshālī-manuscript-obtains-the-result" id="toc-how-the-bakhshālī-manuscript-obtains-the-result" class="nav-link" data-scroll-target="#how-the-bakhshālī-manuscript-obtains-the-result"><span class="header-section-number">4.3</span> How the Bakhshālī manuscript obtains the result</a></li>
+  <li><a href="#compare-our-third-and-fourth-folds-with-the-reference-value" id="toc-compare-our-third-and-fourth-folds-with-the-reference-value" class="nav-link" data-scroll-target="#compare-our-third-and-fourth-folds-with-the-reference-value"><span class="header-section-number">4.4</span> Compare our third and fourth folds with the reference value</a></li>
+  <li><a href="#third-and-fourth-results-for-the-other-examples" id="toc-third-and-fourth-results-for-the-other-examples" class="nav-link" data-scroll-target="#third-and-fourth-results-for-the-other-examples"><span class="header-section-number">4.5</span> Third and fourth results for the other examples</a></li>
+  <li><a href="#apply-our-recursive-calculation-to-an-area-of-two" id="toc-apply-our-recursive-calculation-to-an-area-of-two" class="nav-link" data-scroll-target="#apply-our-recursive-calculation-to-an-area-of-two"><span class="header-section-number">4.6</span> Apply our recursive calculation to an area of two</a></li>
+  </ul></li>
+  <li><a href="#optional-record-in-modern-symbols" id="toc-optional-record-in-modern-symbols" class="nav-link" data-scroll-target="#optional-record-in-modern-symbols">Optional record in modern symbols</a></li>
+  <li><a href="#source-notes" id="toc-source-notes" class="nav-link" data-scroll-target="#source-notes">Source notes</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">From Two Squares to Square Roots</h1>
+<p class="subtitle lead">Śulba square construction, recursive folding, and the Bakhshālī result</p>
+</div>
+
+<div>
+  <div class="description">
+    A geometric study of the Śulba approximation for √2 and the Bakhshālī example of √41, with seven illustrations and four nested fractions.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Manjunath Gowda </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">12 December 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="bhadra-square-roots-assets/Bhadra-Square-Roots.pdf" class="btn btn-outline-primary" download="Bhadra-Square-Roots.pdf">Download the illustrated PDF</a></p>
+<p>How much longer must the side of a square become to double its area? We begin with two equal squares and follow each piece until the small gap at one corner explains the Śulba approximation for √2. We then turn to √41, a worked example in the Bakhshālī Manuscript. Two strips and their corner form a rectangle whose width gives us a repeating calculation. Its third step reproduces the manuscript’s fraction exactly. A fourth brings us closer still.</p>
+<section id="begin-with-the-field" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="begin-with-the-field">Begin with the field</h2>
+<p>Suppose we want to lay out one square field with the same area as two existing equal square fields. The amount of land is already known. The length of the new square’s side is what we need to discover.</p>
+<p>Two equal paper squares can stand for the two fields. We can cut and rearrange them to change their outline while keeping every part of the original area.</p>
+<p>Use the side of either original square as <strong>one unit of length</strong>. Each square then covers one square unit. Together they contain two square units. These are the lengths and areas marked in the first diagram.</p>
+<p>Place the two squares side by side. Together they make a rectangle, twice as long as either square and the same height. The full area is present, but the two dimensions are unequal. To obtain a square, we must redistribute the same material until the length and breadth agree.</p>
+<p>Simply doubling both dimensions would give enough room for four original squares. We have only two. The new side must therefore be longer than one original side and shorter than two. The geometry will determine how much longer.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bhadra-square-roots-assets/field_context.png" class="lightbox" data-gallery="quarto-lightbox-gallery-1" title="The same total area in three arrangements. The two fields make a rectangle. The last panel shows the square we want to construct."><img src="bhadra-square-roots-assets/field_context.png" class="img-fluid figure-img" style="width:100.0%" alt="The same total area in three arrangements. The two fields make a rectangle. The last panel shows the square we want to construct."></a></p>
+<figcaption>The same total area in three arrangements. The two fields make a rectangle. The last panel shows the square we want to construct.</figcaption>
+</figure>
+</div>
+<p><strong>Area is sacred.</strong> In this first construction, that phrase names a condition we keep fixed. Every piece of the original area must remain accounted for. The outside boundary can change. The pieces can turn, separate, and meet different neighbours. Their combined area stays the same. A quantity kept unchanged through an operation is called an <em>invariant</em>. Here the invariant is the total area.</p>
+<p>This gives us a way to judge every step. A piece left outside the square is area still to be placed. An empty corner is space still to be filled. An overlap counts the same location twice. Each of these is visible in the arrangement and tells us what the next operation must address.</p>
+<p><strong>The square supplies the condition on the shape.</strong> Its adjacent sides are equal and perpendicular. When we enlarge it, matching additions must go along both directions. Where those additions meet, a corner square must also be supplied. We begin by arranging these additions around the first unit square.</p>
+<p><strong>Rectangular strips let us move a known amount of area into the required position.</strong> A strip keeps its own length, width, and area when it is turned. Several strips of equal width can be joined end to end to reach a longer edge. A long strip can be divided into equal rows and rearranged around a corner. These operations let us see how a short square can supply a long, thin band without any change in its area.</p>
+<p>The <em>Śulbasūtras</em> are Sanskrit texts containing geometric instructions for laying out ritual structures. They include constructions for combining square areas and transforming a rectangle into a square [1–3]. In each problem we know the area and the required shape. We must find a length. Our two fields provide a simple way into that problem. We work through the pieces so that the reason for each numerical step remains visible.</p>
+<p>When that same total area of two fills a single square, its side is the length we call <strong>the square root of two</strong>. The construction will give us a fraction that approximates this length.</p>
+<p>The same arrangement can be enlarged or reduced with all its proportions intact. The ratio between the new square’s side and an original side stays the same. In this sense, the square root of two is the fixed ratio of side lengths when a square’s area is doubled.</p>
+<p><strong>We will preserve the area, construct the new boundary, and then record the length. The number comes after the geometry.</strong></p>
+<p>The chapter follows two routes in full. We first complete the Śulba construction for an area of two. We then take forty-one, a square-root example recorded in the Bakhshālī Manuscript [6], and build the geometry that leads to our recursive calculation. The final section sets out the manuscript’s own instruction and compares its result with our third and fourth folds.</p>
+</section>
+<section id="the-śulba-construction-for-two" class="level2" data-number="1">
+<h2 data-number="1" class="anchored" data-anchor-id="the-śulba-construction-for-two"><span class="header-section-number">1</span> The Śulba construction for two</h2>
+<p>Return to the two equal paper squares. Keep the first whole. We will use the second to enlarge it while preserving their combined area of two.</p>
+<p>The first square supplies a known centre for the work. The second must provide a strip along one edge, a matching strip along the next edge, and material for their meeting corner. We begin with pieces large enough to place easily, then let the remaining material guide the finer divisions.</p>
+<section id="add-two-strips-and-fill-their-corner" class="level3" data-number="1.1">
+<h3 data-number="1.1" class="anchored" data-anchor-id="add-two-strips-and-fill-their-corner"><span class="header-section-number">1.1</span> Add two strips and fill their corner</h3>
+<p>Divide the second square into <strong>three equal strips</strong>. Two strips can supply the two edge additions. The third will supply the corner and leave material for the next step. Each strip is one unit long and one-third of a unit wide.</p>
+<p>Place one strip along the right edge of the first square. Turn another strip and place it along the top edge. The arrangement now extends one-third farther to the right and one-third farther upwards. A little square is missing where those extensions meet.</p>
+<p>We still have the third strip. Divide it into <strong>three small squares</strong>, each one-third along its sides. One of these small squares fits the empty corner exactly. Put it there.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bhadra-square-roots-assets/sqrt2_thirds.png" class="lightbox" data-gallery="quarto-lightbox-gallery-2" title="The first square stays whole. Two strips and one small square enlarge it. Two small squares remain available."><img src="bhadra-square-roots-assets/sqrt2_thirds.png" class="img-fluid figure-img" style="width:100.0%" alt="The first square stays whole. Two strips and one small square enlarge it. Two small squares remain available."></a></p>
+<figcaption>The first square stays whole. Two strips and one small square enlarge it. Two small squares remain available.</figcaption>
+</figure>
+</div>
+<p>We now have a complete square whose side is one unit plus one-third. Two small squares remain to be used. The larger square and these two pieces account for all the original paper.</p>
+</section>
+<section id="use-the-two-remaining-pieces" class="level3" data-number="1.2">
+<h3 data-number="1.2" class="anchored" data-anchor-id="use-the-two-remaining-pieces"><span class="header-section-number">1.2</span> Use the two remaining pieces</h3>
+<p>The enlarged square has a side of one unit plus one-third. Along this edge we can count <strong>four lengths of one-third</strong>. Each remaining small square has a side of one-third. To make a band reaching the full enlarged edge, we therefore need four short lengths placed end to end.</p>
+<p>Take one remaining small square and draw three parallel lines to divide it into <strong>four equal strips</strong>. Do the same with the other small square. There are now eight strips altogether.</p>
+<p>The length of each strip is still one-third. Its width is a fourth of that third, or <strong>one-twelfth of the original unit</strong>.</p>
+<p>Join four strips end to end. Four lengths of one-third make one-and-one-third, exactly the side of the square we have already assembled. The other four strips make a second band of the same length.</p>
+<p>Place one band along the right edge and the other along the top edge. Both outside dimensions increase by one-twelfth.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bhadra-square-roots-assets/sqrt2_fourths.png" class="lightbox" data-gallery="quarto-lightbox-gallery-3" title="The eight strips become two edge bands. After placing both bands, all the paper is in the arrangement, but their meeting corner is empty."><img src="bhadra-square-roots-assets/sqrt2_fourths.png" class="img-fluid figure-img" style="width:80.0%" alt="The eight strips become two edge bands. After placing both bands, all the paper is in the arrangement, but their meeting corner is empty."></a></p>
+<figcaption>The eight strips become two edge bands. After placing both bands, all the paper is in the arrangement, but their meeting corner is empty.</figcaption>
+</figure>
+</div>
+<p>The outside edge now consists of one unit, one-third, and one-twelfth. We can record the length we have just made.</p>
+<p><span class="math display">\[
+1+\frac13+\frac1{12}.
+\]</span></p>
+<p>Look again at the upper-right corner. The last two bands meet around an <strong>empty square</strong>, one-twelfth wide and one-twelfth high. We have used all the paper. There is no loose piece left to put into that hole.</p>
+<p>The arrangement therefore contains exactly two square units of paper, but it does not yet fill its square outline. If we filled the hole with additional paper, the area would exceed two. We need to move some of the existing paper into the hole and allow the outside square to become a little smaller.</p>
+</section>
+<section id="let-the-small-corner-determine-the-correction" class="level3" data-number="1.3">
+<h3 data-number="1.3" class="anchored" data-anchor-id="let-the-small-corner-determine-the-correction"><span class="header-section-number">1.3</span> Let the small corner determine the correction</h3>
+<p>The outside edge has now been built from one unit, one-third, and one-twelfth. The paper still contains two square units, and a small square is missing at the upper-right corner. We need a way to fill that corner using the material we already have.</p>
+<p>Begin with the corner itself. Trace a square of the same size on a separate working sheet. This <strong>measuring pattern</strong> tells us how much paper to transfer from the existing arrangement and how thin to make the strips.</p>
+<p><strong>Match the small square to one full edge.</strong> Use the corner’s width, one-twelfth, as a short measuring step. Twelve such steps span the original unit. Four more span the added third. One more spans the final twelfth. The full outside edge therefore contains <strong>seventeen corner-widths</strong>. Each is one-twelfth of the original unit, so we can now record the full edge as seventeen-twelfths, or <strong>17/12</strong>.</p>
+<p>That comparison gives a reason for the next division. Divide the corner pattern into <strong>seventeen equal horizontal rows</strong>. Each row is as long as the corner is wide. Arrange those seventeen rows end to end on the working sheet. Together they reach exactly along one complete outside edge.</p>
+<p>We have changed a short square into a long band of the <strong>same area</strong>. The band is seventeen times as long as the small square, so its width is one seventeenth of the small square’s height. Every row is still present.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bhadra-square-roots-assets/corner_to_bands.png" class="lightbox" data-gallery="quarto-lightbox-gallery-4" title="Start with a pattern of the missing corner. Seventeen rows make one band reaching the full edge. Splitting that band lengthwise gives two matching bands with the same combined area as the corner."><img src="bhadra-square-roots-assets/corner_to_bands.png" class="img-fluid figure-img" style="width:100.0%" alt="Start with a pattern of the missing corner. Seventeen rows make one band reaching the full edge. Splitting that band lengthwise gives two matching bands with the same combined area as the corner."></a></p>
+<figcaption>Start with a pattern of the missing corner. Seventeen rows make one band reaching the full edge. Splitting that band lengthwise gives two matching bands with the same combined area as the corner.</figcaption>
+</figure>
+</div>
+<p><strong>Share that band between two edges.</strong> To keep the outside outline square, we must shorten its width and height equally. We therefore need matching bands along the bottom and left edges. Split the long band <strong>lengthwise into two equal bands</strong>. Each still reaches the full length of an edge, but each is now half as wide.</p>
+<p>This is where thirty-four appears. The corner was divided into seventeen rows, and the width of every row has now been halved. Each final band is <strong>one thirty-fourth of the corner’s height</strong>. Cut back into short pieces, the two bands would provide seventeen rows each, or thirty-four rows altogether.</p>
+<p>We can now express the new width in our original unit. The corner’s height is one-twelfth of that unit. A whole unit therefore contains twelve corner-heights, each holding thirty-four of the new narrow widths. Twelve groups of thirty-four make 408.</p>
+<p>The width to take from each edge is consequently <strong>one four-hundred-and-eighth of the original unit</strong>.</p>
+<p><span class="math display">\[
+\text{Band width}=\frac1{34}\text{ of }\frac1{12}=\frac1{408}.
+\]</span></p>
+<p>Seventeen came from the full edge compared with the corner’s width. Thirty-four came from sharing one band between two edges. Four hundred and eight records that width in the original unit. Every number describes a change already made in the geometric pattern.</p>
+</section>
+<section id="move-the-measured-area-into-the-corner" class="level3" data-number="1.4">
+<h3 data-number="1.4" class="anchored" data-anchor-id="move-the-measured-area-into-the-corner"><span class="header-section-number">1.4</span> Move the measured area into the corner</h3>
+<p>Copy the new band width to the bottom and left edges of the actual paper arrangement. Take the bottom band first, then the left band above it. Shortening both outside dimensions by the same width keeps the outline square.</p>
+<p>Cut the removed bands into short pieces as long as the corner is wide. Turn and stack those pieces inside the empty corner. The original paper has been redistributed. Its total area remains two.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bhadra-square-roots-assets/bands_to_edges.png" class="lightbox" data-gallery="quarto-lightbox-gallery-5" title="Use the pattern to mark the two edge bands, then move their actual paper into the hole. The shared lower-left piece occurs only once, leaving a much smaller empty corner after the transfer. Thin widths are enlarged in the diagram."><img src="bhadra-square-roots-assets/bands_to_edges.png" class="img-fluid figure-img" style="width:100.0%" alt="Use the pattern to mark the two edge bands, then move their actual paper into the hole. The shared lower-left piece occurs only once, leaving a much smaller empty corner after the transfer. Thin widths are enlarged in the diagram."></a></p>
+<figcaption>Use the pattern to mark the two edge bands, then move their actual paper into the hole. The shared lower-left piece occurs only once, leaving a much smaller empty corner after the transfer. Thin widths are enlarged in the diagram.</figcaption>
+</figure>
+</div>
+<p>There is one small detail in the actual cutting. The bottom and left bands share a corner. Taking the bottom band carries that little square with it. One of the left band’s short pieces is therefore missing the tiny shared corner at one end. Place this shortened row last, at the top of the hole. <strong>One tiny square remains empty at the upper right.</strong> Its side is the new band width, one four-hundred-and-eighth.</p>
+<p>We can now record the outside length. We added a third, added a fourth of that third, and then shortened each side by the width just constructed.</p>
+<p><span class="math display">\[
+1+\frac13+\frac1{12}-\frac1{408}
+=\frac{577}{408}.
+\]</span></p>
+<p>The paper still has area two. The tiny remaining hole explains why the outside length is a little larger than the side of a completely filled square of area two.</p>
+<p>The constructed side is <strong>1.414215686274…</strong> The final comparison will place this result alongside a high-precision value of the square root of two.</p>
+</section>
+<section id="complete-the-first-construction" class="level3" data-number="1.5">
+<h3 data-number="1.5" class="anchored" data-anchor-id="complete-the-first-construction"><span class="header-section-number">1.5</span> Complete the first construction</h3>
+<p>This completes our geometric explanation of the Śulba approximation. We started with the same two square units, rearranged their paper, and used the small gap to measure the narrow bands removed from two edges. The remaining tiny gap gives a direct check on the result.</p>
+<p>The factor thirty-four was determined by that arrangement. Further transfers could refine this construction by using its smaller remaining gap. We have used the shape to approach the side of a square of area two. The next section asks how the same concern with area and side length can guide a different procedure, using the example of forty-one preserved in the Bakhshālī Manuscript.</p>
+</section>
+</section>
+<section id="a-geometric-model-for-bakhshālīs-example-of-41" class="level2" data-number="2">
+<h2 data-number="2" class="anchored" data-anchor-id="a-geometric-model-for-bakhshālīs-example-of-41"><span class="header-section-number">2</span> A geometric model for Bakhshālī’s example of 41</h2>
+<p>The Śulba construction began with two equal square areas and approximated the side of a square containing their combined area. Its remaining corner showed how much the construction still needed to adjust. <strong>When the area is known, how can the shape guide us to the side of its square?</strong></p>
+<p>For the next investigation, we choose <strong>forty-one because it is a worked square-root example in the Bakhshālī Manuscript</strong> [6]. It gives us a recorded numerical result against which to compare our construction. The required square now has area forty-one, so our first task is to find a suitable known square from which to begin.</p>
+<p>The <em>Bakhshālī Manuscript</em> is a collection of mathematical rules and worked examples written on birch bark in the Śāradā script. It takes its name from the village in present-day Pakistan where the leaves were discovered in 1881. Oxford’s Bodleian Library has held them since 1902. The dates of composition and copying remain a subject of debate [4].</p>
+<p>The Śulba example above reached its approximation by rearranging a fixed area and using the remaining gap. For forty-one, we will keep a known square as our starting piece, identify the additions needed around it, and use their proportions to calculate an added width repeatedly. <strong>The geometric model and recursive folds developed here are our explanatory construction.</strong> The manuscript’s own numerical instruction is worked separately in the closing comparison.</p>
+<section id="why-begin-with-six" class="level3" data-number="2.1">
+<h3 data-number="2.1" class="anchored" data-anchor-id="why-begin-with-six"><span class="header-section-number">2.1</span> Why begin with six?</h3>
+<p>Look at the whole-number squares on either side of forty-one. A square six units along each side has area thirty-six. A square seven units along each side has area forty-nine.</p>
+<p><span class="math display">\[
+6\times6=36&lt;41&lt;49=7\times7.
+\]</span></p>
+<p>The side we need must therefore lie <strong>between six and seven</strong>. Six provides the whole-number part we already know. We keep the six-by-six square and find the small length to add to its side.</p>
+<p>The known square supplies thirty-six of the required forty-one square units. The difference gives the area we must add.</p>
+<p><span class="math display">\[
+41-36=5.
+\]</span></p>
+<p>These five units describe the <strong>area still to be supplied</strong>. Our task is to find the added length that will supply it while keeping the outside shape square.</p>
+</section>
+<section id="see-the-two-strips-and-their-corner" class="level3" data-number="2.2">
+<h3 data-number="2.2" class="anchored" data-anchor-id="see-the-two-strips-and-their-corner"><span class="header-section-number">2.2</span> See the two strips and their corner</h3>
+<p>To enlarge the six-by-six square, increase its width and height by the same small length. Call that additional length <strong><span class="math inline">\(c\)</span></strong>. The letter simply labels the length we still need to find. The completed square will have side <strong><span class="math inline">\(6+c\)</span></strong>.</p>
+<p>The new area occupies three places. Along the top is a strip six units long and <span class="math inline">\(c\)</span> wide. Along the right is another strip with the same dimensions. Where the extensions meet, a small square of side <span class="math inline">\(c\)</span> completes the corner.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bhadra-square-roots-assets/square41_regions.png" class="lightbox" data-gallery="quarto-lightbox-gallery-6" title="The known square supplies area 36. The top and right strips each supply area 6c, and the corner supplies c^2. The same width c occurs in both directions."><img src="bhadra-square-roots-assets/square41_regions.png" class="img-fluid figure-img" style="width:95.0%" alt="The known square supplies area 36. The top and right strips each supply area 6c, and the corner supplies c^2. The same width c occurs in both directions."></a></p>
+<figcaption>The known square supplies area 36. The top and right strips each supply area <span class="math inline">\(6c\)</span>, and the corner supplies <span class="math inline">\(c^2\)</span>. The same width <span class="math inline">\(c\)</span> occurs in both directions.</figcaption>
+</figure>
+</div>
+<p>Each strip has area six times its width, written <strong><span class="math inline">\(6c\)</span></strong>. The corner has area <span class="math inline">\(c\)</span> times itself, written <strong><span class="math inline">\(c^2\)</span></strong>. Add the original square and all three additions.</p>
+<p><span class="math display">\[
+6^2+6c+6c+c^2=41.
+\]</span></p>
+<p>This is a record of the four regions in the picture. The original square already supplies thirty-six. The two strips and the small square must together supply the remaining five.</p>
+</section>
+<section id="arrange-the-three-additions-as-one-rectangle" class="level3" data-number="2.3">
+<h3 data-number="2.3" class="anchored" data-anchor-id="arrange-the-three-additions-as-one-rectangle"><span class="header-section-number">2.3</span> Arrange the three additions as one rectangle</h3>
+<p>Keep the original square aside and look at the three added pieces. They all share the same width, <span class="math inline">\(c\)</span>. Turn the right-hand strip so that its six-unit length runs horizontally. Place it after the top strip, then place the small corner square at the end.</p>
+<p>We have rearranged the same three pieces into one rectangle. Their positions have changed, while their combined area remains the five square units required by the enlargement.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><a href="bhadra-square-roots-assets/square41_rectangle.png" class="lightbox" data-gallery="quarto-lightbox-gallery-7" title="The same three additions are laid end to end. Their common width is c. Their lengths are six, six, and c. The required total area is five."><img src="bhadra-square-roots-assets/square41_rectangle.png" class="img-fluid figure-img" style="width:100.0%" alt="The same three additions are laid end to end. Their common width is c. Their lengths are six, six, and c. The required total area is five."></a></p>
+<figcaption>The same three additions are laid end to end. Their common width is <span class="math inline">\(c\)</span>. Their lengths are six, six, and <span class="math inline">\(c\)</span>. The required total area is five.</figcaption>
+</figure>
+</div>
+<p>The drawing gives us all three measurements of the rectangle.</p>
+<ul>
+<li>Its <strong>width</strong> is <span class="math inline">\(c\)</span>, shared by all three pieces.</li>
+<li>Its <strong>length</strong> is <span class="math inline">\(6+6+c\)</span>, or <span class="math inline">\(12+c\)</span>.</li>
+<li>Its <strong>area</strong> must be five square units.</li>
+</ul>
+<p>The added area can therefore be recorded as one product.</p>
+<p><span class="math display">\[
+36+\underbrace{c(6+6+c)}_{\text{two strips and corner}}=41.
+\]</span></p>
+<p>The two six-unit lengths make twelve. Since the original square supplies thirty-six, five units of area remain for the rectangle.</p>
+<p><span class="math display">\[
+\boxed{c(12+c)=5}.
+\]</span></p>
+<p>For any rectangle, dividing its area by its length gives its width. Apply that measurement to the rectangle we have just made.</p>
+<p><span class="math display">\[
+\boxed{c=\frac5{12+c}}.
+\]</span></p>
+<p>Every part of the fraction now has a place in the geometry. <strong>Five</strong> is the area to add. <strong>Twelve</strong> comes from the two six-unit strips. The extra <strong><span class="math inline">\(c\)</span> in the denominator</strong> is the length of the corner square placed after them.</p>
+<p>The same <span class="math inline">\(c\)</span> appears twice because <strong>the corner must be a square</strong>. Its length at the end of the rectangle must equal the rectangle’s width.</p>
+</section>
+<section id="let-one-approximation-supply-the-next" class="level3" data-number="2.4">
+<h3 data-number="2.4" class="anchored" data-anchor-id="let-one-approximation-supply-the-next"><span class="header-section-number">2.4</span> Let one approximation supply the next</h3>
+<p>The relationship above describes the required width exactly, but we do not yet know the value of <span class="math inline">\(c\)</span>. We do know that the two long pieces together measure twelve. Dividing five by twelve gives a first trial width.</p>
+<p>For the next calculation, use that first trial width as an estimate of the corner’s length. Add it after twelve, divide the same area of five by the new length, and obtain a new width. That result supplies the estimate for the following calculation.</p>
+<p>The first approximation leaves out the unknown end length. Each later approximation replaces that unknown length with the <strong>width calculated in the preceding round</strong>. Each round therefore uses quantities already available. We do not have to know the final width in advance.</p>
+<p>These repeated substitutions are the recursive <em>folds</em> followed below. The nested fractions leave the preceding calculation visible inside the next one. In this calculation, a fold counts one such round.</p>
+</section>
+<section id="first-fold-with-the-two-known-lengths" class="level3" data-number="2.5">
+<h3 data-number="2.5" class="anchored" data-anchor-id="first-fold-with-the-two-known-lengths"><span class="header-section-number">2.5</span> First fold with the two known lengths</h3>
+<p>Begin with the five remaining units of area and the known twelve-unit length supplied by the two strips. For this first trial, leave the unknown extra length at the rectangle’s end out of the denominator. Divide five by twelve. We call the resulting added length the first width, or <span class="math inline">\(c_1\)</span>.</p>
+<p><span class="math display">\[
+c_1=\frac5{12}=0.416666666666\ldots
+\]</span></p>
+<p>Adding this first width to six gives <strong>6.416666666666…</strong> This is our first approximation.</p>
+<p>With this width, each six-unit strip has area <strong>two and a half</strong>. The two strips therefore already use all five additional square units. Completing their corner would add a further square of side 5/12, so the resulting square is too large.</p>
+<p>The next calculation includes the corner’s estimated length, 5/12, after twelve. The same five square units are then spread over a slightly longer rectangle, giving a smaller width.</p>
+</section>
+<section id="second-fold-using-the-first-width" class="level3" data-number="2.6">
+<h3 data-number="2.6" class="anchored" data-anchor-id="second-fold-using-the-first-width"><span class="header-section-number">2.6</span> Second fold using the first width</h3>
+<p>The first answer was five-twelfths. Use it as the estimated corner length and insert that entire fraction after the same twelve.</p>
+<p><span class="math display">\[
+c_2=\frac5{12+\frac5{12}}
+=\frac{60}{149}
+=0.402684563758\ldots
+\]</span></p>
+<p>To see where <strong>60/149</strong> comes from, count in twelfths. Twelve whole units make 144 twelfths. Add five more and the length becomes 149 twelfths. Dividing five by 149 twelfths gives <span class="math inline">\(5 \times 12 / 149\)</span>, or <strong>60/149</strong>.</p>
+<p>Adding the second width to six gives <strong>6.402684563758…</strong></p>
+<p>We gave the end piece a length of 5/12. Its new width is 60/149, a little less than its length. A square cut to that width would leave a sliver unused. This explains why the second trial falls short of area forty-one. For the next fold we use the new width as the estimate of the end length.</p>
+</section>
+<section id="third-fold-using-the-second-width" class="level3" data-number="2.7">
+<h3 data-number="2.7" class="anchored" data-anchor-id="third-fold-using-the-second-width"><span class="header-section-number">2.7</span> Third fold using the second width</h3>
+<p>The second answer was five divided by the sum of twelve and the first answer. Leave that earlier calculation visible when inserting it.</p>
+<p><span class="math display">\[
+c_3=\frac5{12+\cfrac5{12+\frac5{12}}}
+=\frac5{12+\frac{60}{149}}
+=\frac{745}{1848}.
+\]</span></p>
+<p>The third added length is <strong>0.403138528138…</strong> Add it to the original six.</p>
+<p><span class="math display">\[
+6+c_3=6+\frac{745}{1848}
+=\frac{11833}{1848}
+=6.403138528138\ldots
+\]</span></p>
+<p>Keep this fraction for the closing comparison. It is the value at which our recursive calculation meets the recorded Bakhshālī result. We will show the manuscript’s own route to that fraction separately.</p>
+</section>
+<section id="fourth-fold-using-the-third-width" class="level3" data-number="2.8">
+<h3 data-number="2.8" class="anchored" data-anchor-id="fourth-fold-using-the-third-width"><span class="header-section-number">2.8</span> Fourth fold using the third width</h3>
+<p>Continue the same operation. The third width now occupies the place after twelve.</p>
+<p><span class="math display">\[
+c_4=\frac5{12+\cfrac5{12+\cfrac5{12+\frac5{12}}}}
+=\frac5{12+\frac{745}{1848}}
+=\frac{9240}{22921}.
+\]</span></p>
+<p>The fourth added length is <strong>0.403123772959…</strong> Adding it to six gives.</p>
+<p><span class="math display">\[
+6+c_4=6+\frac{9240}{22921}
+=\frac{146766}{22921}
+=6.403123772959\ldots
+\]</span></p>
+<p>Every denominator begins with twelve. The nested fractions show how we obtained the previous width. Each round uses <strong>only the immediately preceding width</strong>.</p>
+</section>
+<section id="check-what-the-repetition-has-accomplished" class="level3" data-number="2.9">
+<h3 data-number="2.9" class="anchored" data-anchor-id="check-what-the-repetition-has-accomplished"><span class="header-section-number">2.9</span> Check what the repetition has accomplished</h3>
+<p>We can test each proposed side by multiplying it by itself. A side for the required square should give an area of forty-one. The decimal entries below show the beginnings of the exact fractional results.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Fold</th>
+<th style="text-align: right;">Proposed side</th>
+<th style="text-align: right;">Area obtained by squaring that side</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>First</td>
+<td style="text-align: right;">6.416666666666…</td>
+<td style="text-align: right;">41.173611111111…</td>
+</tr>
+<tr class="even">
+<td>Second</td>
+<td style="text-align: right;">6.402684563758…</td>
+<td style="text-align: right;">40.994369622989…</td>
+</tr>
+<tr class="odd">
+<td>Third</td>
+<td style="text-align: right;">6.403138528138…</td>
+<td style="text-align: right;">41.000183010532…</td>
+</tr>
+<tr class="even">
+<td>Fourth</td>
+<td style="text-align: right;">6.403123772959…</td>
+<td style="text-align: right;">40.999994051836…</td>
+</tr>
+</tbody>
+</table>
+<p>The first trial gives too much area. The second gives too little. Each successive trial reduces the difference between the proposed square’s area and forty-one.</p>
+<p>Another fold remains available. Insert the fourth width after twelve, divide five by that sum, and add the new width to six. How far we continue depends on the precision needed. The final comparison will place the third and fourth results beside a high-precision reference value.</p>
+</section>
+</section>
+<section id="more-examples-with-our-recursive-calculation" class="level2" data-number="3">
+<h2 data-number="3" class="anchored" data-anchor-id="more-examples-with-our-recursive-calculation"><span class="header-section-number">3</span> More examples with our recursive calculation</h2>
+<p>The geometry for forty-one can now be used for another required square area. Begin with the largest whole-number square below it. The two added strips each have the known side as their length, and their common width is also the side of their corner square. Rearranging those three additions gives the same kind of rectangle. Keep the remaining area above the fraction line and the combined length of the two strips below it. After the first round, add the preceding width to estimate the corner’s length.</p>
+<section id="a-square-of-area-105" class="level3" data-number="3.1">
+<h3 data-number="3.1" class="anchored" data-anchor-id="a-square-of-area-105"><span class="header-section-number">3.1</span> A square of area 105</h3>
+<p>Start with a ten-by-ten square. It supplies one hundred square units, leaving <strong>five</strong>. The two strips now each have a known length of ten, so their combined length is <strong>twenty</strong>. Five and twenty take the places occupied by five and twelve in the forty-one example. The same recursive operation follows.</p>
+<p>The first width is five divided by twenty, or <strong>one-quarter</strong>. For the second width, insert that quarter after twenty.</p>
+<p><span class="math display">\[
+\text{Second width}=\frac5{20+\frac14}=\frac{20}{81}.
+\]</span></p>
+<p>The next denominator uses twenty plus the second width, <span class="math inline">\(20/81\)</span>.</p>
+<p><span class="math display">\[
+\text{Third width}=\frac5{20+\frac{20}{81}}=\frac{81}{328}.
+\]</span></p>
+<p>Add this third width to ten. The side is <strong>3361/328</strong>, or <strong>10.246951219512…</strong> A fourth round uses <span class="math inline">\(81/328\)</span> in the denominator.</p>
+<p><span class="math display">\[
+\text{Fourth width}=\frac5{20+\frac{81}{328}}=\frac{1640}{6641}.
+\]</span></p>
+<p>Adding that width to ten gives <strong>68050/6641</strong>, or <strong>10.246950760427…</strong> The final comparison places both results beside the reference value.</p>
+</section>
+<section id="other-starting-squares" class="level3" data-number="3.2">
+<h3 data-number="3.2" class="anchored" data-anchor-id="other-starting-squares"><span class="header-section-number">3.2</span> Other starting squares</h3>
+<p>We can choose the starting square in the same way for two more examples.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 26%">
+<col style="width: 20%">
+<col style="width: 26%">
+<col style="width: 26%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Required area</th>
+<th>Known square</th>
+<th style="text-align: right;">Remaining area</th>
+<th style="text-align: right;">Combined length of the two strips</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">481</td>
+<td><span class="math inline">\(21\times 21=441\)</span></td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">487</td>
+<td><span class="math inline">\(22\times 22=484\)</span></td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">44</td>
+</tr>
+</tbody>
+</table>
+<p>For <strong>481</strong>, keep forty above the fraction line and forty-two as the fixed part below it. The successive widths are <strong>20/21</strong>, <strong>420/451</strong>, and <strong>9020/9681</strong>. Adding the third width to twenty-one gives <strong>212321/9681</strong>, also written <strong>424642/19362</strong>. The manuscript edition associates this fraction with folio 56 recto and verso [5, 6].</p>
+<p>For <strong>487</strong>, keep three above the fraction line and forty-four below it. The first width is <strong>3/44</strong>. Insert it after forty-four to obtain the second, then repeat for the third and fourth. The resulting sides begin <strong>22.068076490965…</strong> and <strong>22.068076490713…</strong> respectively.</p>
+<p>The editions cited here give 481 as a worked example [5, 6]. We include 487 as a further illustration. Squaring the proposed side lets us check how much each round improves the estimate.</p>
+</section>
+<section id="put-the-length-to-work" class="level3" data-number="3.3">
+<h3 data-number="3.3" class="anchored" data-anchor-id="put-the-length-to-work"><span class="header-section-number">3.3</span> Put the length to work</h3>
+<p>A square garden of area forty-one square metres needs a side of approximately <strong>6.403124 metres</strong>. Once the calculated length is more precise than the measuring and marking tools, further rounds have little practical value for that task.</p>
+<p>The same square-root operation appears in a shadow triangle. A rod four units high and its five-unit shadow form perpendicular sides. The squares on them have areas sixteen and twenty-five, which together give forty-one. The sloping side is therefore the length we have just calculated.</p>
+<p>The <em>Sūrya Siddhānta</em> III.8 explicitly obtains a hypotenuse from the squares of a gnomon and its shadow [8]. Our four-and-five example illustrates that operation. Larger-scale applications use the same geometry after observations and a model supply the necessary lengths.</p>
+</section>
+</section>
+<section id="compare-the-constructions-and-the-recorded-result" class="level2" data-number="4">
+<h2 data-number="4" class="anchored" data-anchor-id="compare-the-constructions-and-the-recorded-result"><span class="header-section-number">4</span> Compare the constructions and the recorded result</h2>
+<p>We have followed two geometric routes. The first explains the Śulba approximation through a rearrangement of square areas. The second uses the two strips and their corner to form a rectangle, then repeatedly approximates its width. We now compare their operations, then show how the Bakhshālī manuscript’s own instruction reaches the same fraction as our third recursive fold.</p>
+<section id="what-each-route-carries-into-its-next-step" class="level3" data-number="4.1">
+<h3 data-number="4.1" class="anchored" data-anchor-id="what-each-route-carries-into-its-next-step"><span class="header-section-number">4.1</span> What each route carries into its next step</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Feature</th>
+<th>Śulba construction for two</th>
+<th>Our recursive calculation for forty-one</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Known starting point</td>
+<td>Two equal square areas</td>
+<td>A square of thirty-six and a required area of forty-one</td>
+</tr>
+<tr class="even">
+<td>What is carried forward</td>
+<td>The remaining gap and the new outside edge</td>
+<td>The preceding width, used as the next estimate of the corner’s length</td>
+</tr>
+<tr class="odd">
+<td>Next operation</td>
+<td>Use the gap to measure an area transfer from the edges</td>
+<td>Divide five by the sum of twelve and the preceding width</td>
+</tr>
+<tr class="even">
+<td>Numerical record</td>
+<td>577/408 after the explained transfer</td>
+<td>11833/1848 at the third fold and 146766/22921 at the fourth</td>
+</tr>
+<tr class="odd">
+<td>Check</td>
+<td>Account for the original area and the remaining gap</td>
+<td>Square the proposed side and compare its area with forty-one</td>
+</tr>
+</tbody>
+</table>
+<p>Each route can be continued using the result it has just produced. Their intermediate operations remain distinct. The recursive folds are our model. We work through the manuscript’s numerical instruction below.</p>
+</section>
+<section id="the-śulba-result-for-an-area-of-two" class="level3" data-number="4.2">
+<h3 data-number="4.2" class="anchored" data-anchor-id="the-śulba-result-for-an-area-of-two"><span class="header-section-number">4.2</span> The Śulba result for an area of two</h3>
+<p>The <em>Baudhāyana Śulbasūtra</em> records the use of a third, a fourth of that third, and the removal of a thirty-fourth of that fourth. The passage is numbered <strong>2.12</strong> in the TITUS transcription. Thibaut’s translation also identifies the instruction in Āpastamba [1, 2]. Our first construction gives these lengths a place in the arrangement.</p>
+<p><span class="math display">\[
+1+\frac13+\frac1{3\cdot4}-\frac1{3\cdot4\cdot34}
+=\frac{577}{408}.
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 42%">
+<col style="width: 57%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Quantity</th>
+<th style="text-align: right;">Side length</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Śulba approximation, explained by the first construction</td>
+<td style="text-align: right;">1.414215686274509803…</td>
+</tr>
+<tr class="even">
+<td>High-precision reference for the square root of two</td>
+<td style="text-align: right;">1.414213562373095048…</td>
+</tr>
+</tbody>
+</table>
+<p>The constructed side is about <strong>0.000002123901415 units larger</strong> than the required side. The exact excess area is the tiny unfilled square, whose side is 1/408.</p>
+<p>Thibaut and Henderson discuss geometric reconstructions involving the edge bands and their shared corner [2, 3]. The paper diagrams here provide an explanatory reconstruction. The Śulba text preserves the numerical instruction.</p>
+</section>
+<section id="how-the-bakhshālī-manuscript-obtains-the-result" class="level3" data-number="4.3">
+<h3 data-number="4.3" class="anchored" data-anchor-id="how-the-bakhshālī-manuscript-obtains-the-result"><span class="header-section-number">4.3</span> How the Bakhshālī manuscript obtains the result</h3>
+<p>The translated square-root instruction gives a first fraction and then a correction [7]. For forty-one we can follow its arithmetic in six steps.</p>
+<ol type="1">
+<li>Take away the nearby square, thirty-six. <strong>Five remains.</strong></li>
+<li>Divide five by twice six. The first fraction is <strong>5/12</strong>.</li>
+<li>Add that fraction to six. The sum is <strong>77/12</strong>.</li>
+<li>Square the fraction 5/12 to obtain <strong>25/144</strong>. Half of this is <strong>25/288</strong>.</li>
+<li>Divide that half-square by the sum 77/12. The correction is <strong>25/1848</strong>.</li>
+<li>Subtract the correction from 77/12. The result is <strong>11833/1848</strong>.</li>
+</ol>
+<p>The last subtraction can be checked with a common denominator.</p>
+<p><span class="math display">\[
+\frac{77}{12}-\frac{25}{1848}
+=\frac{11858-25}{1848}
+=\frac{11833}{1848}.
+\]</span></p>
+<p>This is the fraction given for forty-one in the manuscript edition [6]. Our nested calculation reaches exactly the same fraction after its third fold. The two routes can now be compared directly.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Route to the result</th>
+<th>Calculation</th>
+<th>Resulting side</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recorded Bakhshālī instruction</td>
+<td>Form 5/12, then calculate and subtract 25/1848 from six plus 5/12</td>
+<td>11833/1848</td>
+</tr>
+<tr class="even">
+<td>Our recursive model</td>
+<td>Start with 5/12. Substitute the preceding width once for the second fold and again for the third.</td>
+<td>11833/1848</td>
+</tr>
+</tbody>
+</table>
+<p>The three folds count the rounds in our geometric construction. The examples in the manuscript apply the recorded rule once [7]. <strong>The two calculations reach exactly the same fraction.</strong></p>
+</section>
+<section id="compare-our-third-and-fourth-folds-with-the-reference-value" class="level3" data-number="4.4">
+<h3 data-number="4.4" class="anchored" data-anchor-id="compare-our-third-and-fourth-folds-with-the-reference-value"><span class="header-section-number">4.4</span> Compare our third and fourth folds with the reference value</h3>
+<p>The third-fold side is <strong>11833/1848</strong>. Our fourth fold continues the nested calculation and gives <strong>146766/22921</strong>.</p>
+<p>For comparison, here are the first eighteen digits after the decimal point.</p>
+<p><span class="math display">\[
+\sqrt{41}=6.403124237432848686\ldots
+\]</span></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 21%">
+<col style="width: 28%">
+<col style="width: 28%">
+<col style="width: 21%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Result</th>
+<th style="text-align: right;">Exact side</th>
+<th style="text-align: right;">Decimal side</th>
+<th>Difference from the required side</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Bakhshālī result and our third fold</td>
+<td style="text-align: right;">11833/1848</td>
+<td style="text-align: right;">6.403138528138528138…</td>
+<td>About 0.000014290705679 units above</td>
+</tr>
+<tr class="even">
+<td>Our fourth round</td>
+<td style="text-align: right;">146766/22921</td>
+<td style="text-align: right;">6.403123772959294969…</td>
+<td>About 0.000000464473554 units below</td>
+</tr>
+</tbody>
+</table>
+<p>The fourth round’s error in the side length is about <strong>31 times smaller</strong> than the third round’s error. This is the improvement obtained by continuing our recursive calculation for this example.</p>
+<p><strong>Our third recursive fold reproduces the Bakhshālī fraction. Our fourth fold continues the same nested calculation and gives a closer value.</strong> The fractional identity is recorded in the optional note after these comparisons.</p>
+</section>
+<section id="third-and-fourth-results-for-the-other-examples" class="level3" data-number="4.5">
+<h3 data-number="4.5" class="anchored" data-anchor-id="third-and-fourth-results-for-the-other-examples"><span class="header-section-number">4.5</span> Third and fourth results for the other examples</h3>
+<p>The same comparison can be made for the further examples. The table records the results of our recursive calculation and the corresponding high-precision reference values. Decimal expansions are shown as prefixes with ellipses.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Required area</th>
+<th style="text-align: right;">Third round</th>
+<th style="text-align: right;">Fourth round</th>
+<th style="text-align: right;">Reference square root</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">105</td>
+<td style="text-align: right;">10.246951219512195…</td>
+<td style="text-align: right;">10.246950760427646…</td>
+<td style="text-align: right;">10.246950765959598…</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">481</td>
+<td style="text-align: right;">21.931721929552732…</td>
+<td style="text-align: right;">21.931711988297058…</td>
+<td style="text-align: right;">21.931712199461308…</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">487</td>
+<td style="text-align: right;">22.068076490965265…</td>
+<td style="text-align: right;">22.068076490713522…</td>
+<td style="text-align: right;">22.068076490713910…</td>
+</tr>
+</tbody>
+</table>
+<p>The manuscript editions give 105 and 481 [5, 6]. We also show 487 for comparison. The fourth fold brings us closer in all three cases. The size of the improvement depends on the starting square and the remainder.</p>
+</section>
+<section id="apply-our-recursive-calculation-to-an-area-of-two" class="level3" data-number="4.6">
+<h3 data-number="4.6" class="anchored" data-anchor-id="apply-our-recursive-calculation-to-an-area-of-two"><span class="header-section-number">4.6</span> Apply our recursive calculation to an area of two</h3>
+<p>We can also compare the results on the same target. Start with a unit square and a required area of two. The remaining area is one. Twice the known side is two. Keep one above the fraction line and two as the fixed part below it.</p>
+<p>The first width is one-half. The second is one divided by the sum of two and one-half, giving two-fifths. Each later fold adds just the preceding width to the same two in the denominator.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 27%">
+<col style="width: 36%">
+<col style="width: 36%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Fold of our recursive calculation</th>
+<th style="text-align: right;">Added length</th>
+<th style="text-align: right;">Original unit side plus that length</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>1</td>
+<td style="text-align: right;">1/2</td>
+<td style="text-align: right;">3/2</td>
+</tr>
+<tr class="even">
+<td>2</td>
+<td style="text-align: right;">2/5</td>
+<td style="text-align: right;">7/5</td>
+</tr>
+<tr class="odd">
+<td>3</td>
+<td style="text-align: right;">5/12</td>
+<td style="text-align: right;"><strong>17/12</strong></td>
+</tr>
+<tr class="even">
+<td>4</td>
+<td style="text-align: right;">12/29</td>
+<td style="text-align: right;">41/29</td>
+</tr>
+<tr class="odd">
+<td>5</td>
+<td style="text-align: right;">29/70</td>
+<td style="text-align: right;">99/70</td>
+</tr>
+<tr class="even">
+<td>6</td>
+<td style="text-align: right;">70/169</td>
+<td style="text-align: right;">239/169</td>
+</tr>
+<tr class="odd">
+<td>7</td>
+<td style="text-align: right;">169/408</td>
+<td style="text-align: right;"><strong>577/408</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Our third result matches the outside length reached during the first construction before its corner correction. The seventh matches the Śulba approximation after that correction. This is a numerical connection between the two routes. The seven folds count the steps of our comparison. The Śulba text gives its own instruction [1, 2].</p>
+<p>The first construction records its remaining mismatch as a gap in the area. Our recursive calculation checks its proposed side by squaring it. Both provide a way to judge whether further refinement is useful for the intended application.</p>
+</section>
+</section>
+<section id="optional-record-in-modern-symbols" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="optional-record-in-modern-symbols">Optional record in modern symbols</h2>
+<p>For our recursive model, let the known starting side be <span class="math inline">\(a\)</span> and the remaining area be <span class="math inline">\(r\)</span>. Thus the required area is <span class="math inline">\(a^2+r\)</span>. The worked example of forty-one used <span class="math inline">\(a=6\)</span> and <span class="math inline">\(r=5\)</span>.</p>
+<p>If <span class="math inline">\(c_n\)</span> denotes the added length obtained at fold <span class="math inline">\(n\)</span>, the next calculation is recorded below. Before the first fold there is no previous added length, which is written as <span class="math inline">\(c_0=0\)</span>.</p>
+<p><span class="math display">\[
+c_0=0,\qquad c_{n+1}=\frac{r}{2a+c_n}.
+\]</span></p>
+<p>The third recursive result equals the result of the recorded Bakhshālī correction.</p>
+<p><span class="math display">\[
+a+c_3
+=a+\frac{r}{2a}
+-\frac{\bigl(r/(2a)\bigr)^2}{2\bigl(a+r/(2a)\bigr)}.
+\]</span></p>
+<p>The nested fractions for forty-one show this recurrence with the numbers in place. The identity explains why the third fold gives the same fraction as the recorded Bakhshālī correction. The earlier diagrams show the reasoning behind our construction.</p>
+</section>
+<section id="source-notes" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="source-notes">Source notes</h2>
+<ol type="1">
+<li><p><strong>Baudhāyana, <em>Śulbasūtra</em>, 2.1, 2.5, and 2.12</strong>, TITUS electronic transcription based on S. N. Sen and A. K. Bag’s edition. The passages concern combining square areas, transforming a rectangle into a square, and the third, fourth, and thirty-fourth instruction. The numbering differs between editions. <a href="https://armazi.uni-frankfurt.de/texte/etcs/ind/aind/ved/yvs/baudhsbs/baudh002.htm">Read the Sanskrit text</a>.</p></li>
+<li><p><strong>G. Thibaut, <em>The Śulvasūtras</em> (1875), printed pp.&nbsp;13–15.</strong> Page 13 translates the rule and notes Āpastamba’s matching instruction. The following discussion reconstructs the two-edge correction and overlap as a proposed derivation. <a href="https://archive.org/details/ulvastras00ktgoog">Read the scan and text</a>.</p></li>
+<li><p><strong>David W. Henderson, “Square Roots in the Sulbasutra,” in Catherine A. Gorini, ed., <em>Geometry at Work</em>, MAA Notes 53 (2000), pp.&nbsp;39–45.</strong> The author’s paper presents a geometric reconstruction inspired by the texts. Figures 4–5 are especially relevant to the missing-corner arrangement. The diagrams here are newly drawn. <a href="https://sanskrit.uohyd.ac.in/faculty/amba/PUBLICATIONS/Lectures/IIT-Ropar/6/cornell_sulbh.pdf">Read the university-hosted paper</a>.</p></li>
+<li><p><strong>David Chivall, Virginia Lladó-Buisán, David Howell, and Gillian Evison, <em>Radiocarbon dating of the Bakhshālī manuscript</em>.</strong> Oxford Radiocarbon Accelerator Unit and Bodleian Libraries. Used for discovery, manuscript material, script, custody, and the distinction between bark dating and composition history. <a href="https://ora.ox.ac.uk/objects/uuid%3A5a6d1dd7-f20c-4209-adb6-33849f5b08f4/files/snp193c210">Read the Oxford report</a>.</p></li>
+<li><p><strong>G. R. Kaye, <em>The Bakhshālī Manuscript</em>, Part I, §68, printed pp.&nbsp;30–31, and §86, pp.&nbsp;45–47.</strong> Used to identify the manuscript’s square-root examples. The later edition below helps verify the numerals. <a href="https://archive.org/details/in.ernet.dli.2015.33644">Read the digitized edition</a>.</p></li>
+<li><p><strong>Swami Satya Prakash Sarasvati and Usha Jyotishmati, <em>The Bakhshali Manuscript: An Ancient Treatise of Indian Arithmetic</em> (1979), printed pp.&nbsp;38–39 and 44.</strong> The edition gives 11833/1848 for 41 and 10 + 81/328 for 105. Page 44, associated with folio 56 recto and verso, gives 424642/19362 for 481, beginning from 21 and remainder 40. Decimal comparisons in this chapter were independently recalculated. <a href="https://pparihar.com/wp-content/uploads/2015/07/bakhshali-manuscript.pdf#page=53">Read pp.&nbsp;38–39</a> and <a href="https://pparihar.com/wp-content/uploads/2015/07/bakhshali-manuscript.pdf#page=59">p.&nbsp;44</a>.</p></li>
+<li><p><strong>David H. Bailey and Jonathan M. Borwein, <em>Ancient Indian Square Roots: An Exercise in Forensic Paleo-Mathematics</em>, §§4.1–4.2.</strong> Gives the translated Bakhshālī instruction and distinguishes its recorded single use from a modern iterative extension. <a href="https://www.davidhbailey.com/dhbpapers/india-sqrt.pdf">Read the authors’ paper</a>.</p></li>
+<li><p><strong><em>Sūrya Siddhānta</em>, III.8</strong>, in the 1861 English translation, printed p.&nbsp;29. Used for the gnomon-and-shadow application. <a href="https://en.wikisource.org/wiki/Page:English_translation_of_the_Surya_Siddhanta_and_the_Siddhanta_Siromani_by_Sastri,_1861.djvu/39">Read the scanned page</a>.</p></li>
+</ol>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/manjugowda\.github\.io\/bhadra\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+<script>var lightboxQuarto = GLightbox({"closeEffect":"zoom","descPosition":"bottom","loop":false,"openEffect":"zoom","selector":".lightbox"});
+(function() {
+  let previousOnload = window.onload;
+  window.onload = () => {
+    if (previousOnload) {
+      previousOnload();
+    }
+    lightboxQuarto.on('slide_before_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      const href = trigger.getAttribute('href');
+      if (href !== null) {
+        const imgEl = window.document.querySelector(`a[href="${href}"] img`);
+        if (imgEl !== null) {
+          const srcAttr = imgEl.getAttribute("src");
+          if (srcAttr && srcAttr.startsWith("data:")) {
+            slideConfig.href = srcAttr;
+          }
+        }
+      } 
+    });
+  
+    lightboxQuarto.on('slide_after_load', (data) => {
+      const { slideIndex, slideNode, slideConfig, player, trigger } = data;
+      if (window.Quarto?.typesetMath) {
+        window.Quarto.typesetMath(slideNode);
+      }
+    });
+  
+  };
+  
+})();
+          </script>
+
+
+
+
+</body></html>
