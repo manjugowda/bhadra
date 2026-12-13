@@ -8,7 +8,7 @@ toc: false
 
 I am **Manjunath Gowda**, an engineering leader working in cloud computing and systems software, with a longstanding interest in mathematics, science, and the history of Indian knowledge traditions.
 
-Through **Bhadra — Geometry of Nature**, I explore mathematical ideas found in Vedic and other classical Indian texts, including the Śulba Sūtras, Jain mathematics, Āryabhaṭa, and the Bakhshālī manuscript. I am especially interested in understanding *how* earlier scholars arrived at their results: through geometry, measurement, proportionality, repeated operations, and computational methods.
+Through **Bhadra — Geometry of Nature**, I explore mathematical ideas found in Vedic and other classical Indian texts, including the Śulba Sūtras, Jain mathematics, Āryabhaṭa, the Sūrya Siddhānta, the Bakhshālī manuscript, and Bhadra Maṇḍalas. I am especially interested in understanding *how* earlier scholars arrived at their results: through geometry, measurement, proportionality, repeated operations, and computational methods.
 
 My approach is **geometry first, equations follow**. I aim to reconstruct methods clearly, test them through examples, and distinguish what the historical texts document from our modern interpretations and open questions.
 
