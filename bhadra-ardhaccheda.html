@@ -1,0 +1,1076 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ardhaccheda — From Powers of Two to Positional Computation · Bhadra</title>
+<meta name="author" content="Manjunath Gowda">
+<meta name="description" content="How could a calculator work with a number hundreds of digits long? We follow Vīrasena and Mahāvīra, then reconstruct a method for multiplying any two whole numbers.">
+<style>
+:root{--ink:#17323f;--muted:#455b62;--green:#116654;--gold:#92501c;--line:#c9dad5}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f7f3;color:var(--ink);font:18px/1.68 Georgia,"Noto Serif","Noto Sans Devanagari",serif;-webkit-font-smoothing:antialiased}
+em{font-style:italic}
+a{color:var(--green);text-decoration-color:#96b4aa;text-underline-offset:.18em;text-decoration-thickness:1px}
+a:hover{text-decoration-color:currentColor}
+p{margin:0 0 .83em}
+strong{font-weight:700;color:#143d3b}
+sup,sub{line-height:0}
+header{border-bottom:1px solid var(--line);padding-bottom:1.4em;margin-bottom:1.7em}
+.ac-brand{font:680 .72em/1.5 'Inter',system-ui,sans-serif;letter-spacing:.15em;text-transform:uppercase;color:var(--green);display:flex;gap:.8em;align-items:center}
+.ac-brand i{display:inline-block;width:1.23em;height:1.23em;background:conic-gradient(#a6c3b7 25%,#c07539 25% 50%,#116654 50% 75%,#153746 75%);transform:rotate(45deg);margin:0 .13em}
+h1,h2{font-weight:550;line-height:1.14;letter-spacing:-.028em;text-wrap:balance}
+h1{font-size:2.42em;margin:.52em 0 .38em;color:var(--ink)}
+h2{font-size:1.89em;color:var(--green);margin:0 0 .55em;line-height:1.18}
+h3{color:var(--ink);font:660 1.12em/1.35 'Inter',system-ui,sans-serif;letter-spacing:-.024em;margin:1.34em 0 .49em}
+.deck{font-size:1.12em;font-style:italic;color:#3a535b;line-height:1.5;margin-bottom:.9em}
+.by{font:520 .84em/1.42 'Inter',system-ui,sans-serif;letter-spacing:.005em;color:var(--muted)}
+.by b{font-weight:640;color:#175346}
+.by span{margin:0 .7em;color:#99815d}
+.ac-shell{max-width:1210px;display:grid;grid-template-columns:245px minmax(0,1fr);margin:0 auto}
+nav{position:sticky;top:0;height:100vh;overflow:auto;padding:2.5rem 1.2rem 3rem 1.6rem;font:500 .8em/1.42 'Inter',system-ui,sans-serif}
+nav .contents{color:var(--green);font-size:.85em;letter-spacing:.15em;text-transform:uppercase;font-weight:650}
+nav ul{list-style:none;margin:1.2em 0;padding:0;counter-reset:chapter}
+nav li{margin:.78em 0;counter-increment:chapter}
+nav a{color:#3b555b;display:flex;align-items:baseline;gap:.64em;text-decoration:none}
+nav a:before{content:counter(chapter,decimal-leading-zero);font-size:.86em;color:#996135;font-weight:550;letter-spacing:.03em}
+nav a:hover,nav a[aria-current=true]{color:var(--green);text-decoration:underline}
+main{padding:65px clamp(30px,6vw,86px) 80px;background:white;border-top:5px solid var(--green);min-width:0}
+section.level2{scroll-margin-top:2.5em}
+section.level2+section.level2{border-top:1px solid var(--line);padding-top:2.8em;margin-top:3.3em}
+#sources .level3 p{font-size:.91em;line-height:1.58;margin-bottom:.88em}
+@media screen and (max-width:950px){.ac-shell{display:block}nav{display:none}main{padding:2.8em 6vw}}
+@media screen and (max-width:600px){body{font-size:16px;line-height:1.59}main{padding:2em 5vw}h1{font-size:2.03em}h2{font-size:1.66em}.deck{font-size:1.01em}.by{font-size:.78em}h3{font-size:1.05em}.ac-brand{font-size:.64em}}
+@page{
+ size:A4;margin:21mm 21mm 21.7mm;
+ @top-left{content:"BHADRA     /     GEOMETRY OF NATURE";font:650 8.1pt "Inter",sans-serif;color:#146855;letter-spacing:.13em;vertical-align:bottom;padding-bottom:3mm;border-bottom:.6pt solid #bed1c9}
+ @top-right{content:"MATHEMATICAL STUDIES";font:500 7.6pt "Inter",sans-serif;color:#597078;letter-spacing:.105em;vertical-align:bottom;padding-bottom:3mm;border-bottom:.6pt solid #bed1c9}
+ @bottom-left{content:"MANJUNATH GOWDA      /      ARDHACCHEDA";font:540 7.7pt "Inter",sans-serif;color:#47626a;letter-spacing:.105em;vertical-align:top;padding-top:3mm;border-top:.6pt solid #bed1c9}
+ @bottom-right{content:counter(page,decimal-leading-zero) "    /    " counter(pages,decimal-leading-zero);font:580 8.6pt 'Inter',sans-serif;color:#126352;vertical-align:top;padding-top:3mm;border-top:.6pt solid #bed1c9}
+}
+@media print{
+  html,body{background:white}
+  body{font:11pt/1.53 "Noto Serif","Noto Sans Devanagari",serif;color:#1b313b;print-color-adjust:exact}
+  main,.ac-shell{background:white;display:block;max-width:none;margin:0;padding:0;border:0}
+  nav,.ac-brand{display:none}
+  header{margin:0 0 1.48em;padding-top:6mm;padding-bottom:1.06em}
+  .deck{font-size:1.04em;line-height:1.43;margin-bottom:.72em}
+  .by{font-size:9.05pt}
+  h1{font-size:24.8pt;line-height:1.14;letter-spacing:-.033em;margin:0 0 .42em;font-weight:600}
+  h2{font-size:20.1pt;line-height:1.2;letter-spacing:-.034em;margin:0 0 .61em;font-weight:600}
+  #halving h2{font-size:16pt;margin-bottom:.44em}
+  h3{font-size:12.1pt;line-height:1.26;margin:1.16em 0 .48em}
+  p{orphans:2;widows:2;margin-bottom:.76em}
+  section.level2+section.level2{break-before:page;margin:0;padding:8mm 0 0;border:none}
+  #sources .level3 p{font-size:10.35pt;line-height:1.46;margin-bottom:.85em}
+  #sources p{break-inside:avoid}
+  #shift-nine .ac-eq{margin:.65em 0;padding:.52em .55em;line-height:1.52}
+  #shift-nine h3{margin-top:.92em}
+  #shift-nine .ac-table table tr>*{padding:.35em .55em}
+  #all-numbers .ac-twelve table tr>* {padding:.32em .49em}
+  #place-value p,#place-value .ac-eq{margin-bottom:.65em}
+  #place-value .ac-eq{padding:.62em}
+  #instructions .ac-table table tr>*{padding:.3em .46em}
+  a{text-decoration:none;color:#0e6150}
+}
+</style>
+</head><body>
+<div class="ac-shell">
+<nav aria-label="Table of contents"><div class="contents">In this paper</div><ul>
+<li><a href="#halving" id="toc-halving">What does an ardhaccheda count?</a></li>
+<li><a href="#squaring" id="toc-squaring">Eight halvings, three squarings</a></li>
+<li><a href="#large" id="toc-large">How 617 digits become a count of 2,048</a></li>
+<li><a href="#area" id="toc-area">Where 49 and 512 meet</a></li>
+<li><a href="#metre" id="toc-metre">Mahāvīra’s two questions about verse</a></li>
+<li><a href="#place-value" id="toc-place-value">What is positional computation?</a></li>
+<li><a href="#all-numbers" id="toc-all-numbers">Every whole number can be represented</a></li>
+<li><a href="#recover" id="toc-recover">Going down and back up with 355</a></li>
+<li><a href="#shift-nine" id="toc-shift-nine">Why every position moves by nine</a></li>
+<li><a href="#positions" id="toc-positions">Recovering 49 from the product</a></li>
+<li><a href="#instructions" id="toc-instructions">A calculation directed by zeros and ones</a></li>
+<li><a href="#multiplication" id="toc-multiplication">Multiplication by any whole number</a></li>
+<li><a href="#carries" id="toc-carries">When two contributions occupy one place</a></li>
+<li><a href="#historical-tests" id="toc-historical-tests">Testing the method on Mahāvīra’s problems</a></li>
+<li><a href="#large-product" id="toc-large-product">Two 617-digit numbers, one exact product</a></li>
+<li><a href="#conclusion" id="toc-conclusion">Conclusion · How could they calculate such large numbers?</a></li>
+<li><a href="#sources" id="toc-sources">Sources and textual notes</a></li>
+</ul></nav>
+<main>
+<header>
+<div class="ac-brand"><i aria-hidden="true"></i>Bhadra · Geometry of Nature</div>
+<h1>Ardhaccheda — From Powers of Two to Positional Computation</h1>
+<p class="deck">An investigation into logarithmic measurement, binary representation and arithmetic transformations in ancient Indian mathematics.</p>
+<div class="by"><b>Manjunath Gowda</b><span>·</span><time datetime="2026-12-12">12 December 2026</time></div>
+</header>
+<style>
+.ac-figure,.ac-table,.ac-lab,.ac-eq,.ac-flow {
+ --ac-ink:#153746;--ac-em:#136a59;--ac-line:#c9d9d5;--ac-pale:#ebf4f0;--ac-warm:#995016;
+ font-family:"Inter","Aptos",system-ui,sans-serif;color:var(--ac-ink);font-feature-settings:"tnum" 1;
+ line-height:1.4;margin:1.22em 0;break-inside:avoid;box-sizing:border-box;
+}
+.ac-figure *,.ac-lab *,.ac-table *,.ac-flow * {box-sizing:border-box}
+.ac-figure .ac-eyebrow,.ac-lab .ac-eyebrow,.ac-flow .ac-eyebrow {display:block;font-size:.71em;font-weight:680;text-transform:uppercase;letter-spacing:.105em;color:var(--ac-em);margin-bottom:.7em}
+.ac-cutgrid {display:grid;grid-template-columns:repeat(9,1fr);gap:1.5%}
+.ac-cutgrid div {display:flex;flex-direction:column;align-items:center;gap:.36em}
+.ac-cutgrid svg {display:block;width:100%;height:auto;max-width:94px}
+.ac-cutgrid b {font-size:1.02em;font-weight:670;color:var(--ac-em)}
+.ac-cutgrid span {font-size:.79em;color:#3e5460}
+.ac-caption {margin-top:.7em;color:#4a6169;font-size:.81em;line-height:1.47}
+.ac-table {color:var(--ac-ink);font-size:.89em}
+.ac-table table {border-collapse:collapse;background:white;margin:0;width:100%;font:inherit;color:inherit;border-spacing:0;table-layout:auto;line-height:1.41}
+.ac-table table tr>* {border:0;border-bottom:1px solid var(--ac-line);text-align:left;padding:.53em .61em;box-shadow:none;vertical-align:middle;background:#fff;color:var(--ac-ink)}
+.ac-table table tr>th {font-weight:640;color:#165c50}
+.ac-table table thead tr>th {background:var(--ac-pale);border-top:1.5px solid var(--ac-em);color:#115246}
+.ac-table table .ac-on {background:#d8eee4;color:#0e5c4c;font-weight:700}
+.ac-table table .ac-alt {color:var(--ac-warm);font-weight:660}
+.ac-table.ac-center table tr>*:not(:first-child) {text-align:center}
+.ac-table.ac-compact table tr>* {padding:.36em .52em}
+.ac-eq,.ac-flow {background:#f1f6f4;border-left:3px solid var(--ac-em);padding:.85em 1em}
+.ac-eq {font-family:Georgia,"Noto Serif",serif;text-align:center;font-size:1.13em;line-height:1.72}
+.ac-eq .ac-rule {margin:0 .42em;white-space:nowrap;display:inline-block}
+.ac-eq small {display:block;font:500 .72em/1.48 "Inter",system-ui,sans-serif;color:#365961;margin-top:.26em}
+.ac-eq b,.ac-flow b {color:var(--ac-em);font-weight:670}
+.ac-eq sup,.ac-table sup {font-size:.7em;line-height:0}
+.ac-flow {display:grid;grid-template-columns:1fr 1fr;gap:1.2em;font-size:.95em}
+.ac-flow>div+div {padding-left:1.2em;border-left:1px solid var(--ac-line)}
+.ac-flow .ac-eyebrow {margin:0 0 .28em}
+.ac-flow .ac-steps {font-weight:540;line-height:1.63}
+.ac-lab {border-top:2px solid var(--ac-em);border-bottom:1px solid var(--ac-line);padding:1em 0;background:white}
+.ac-lab .ac-ui {display:flex;flex-wrap:wrap;align-items:center;gap:.5em;margin:.6em 0 1em}
+.ac-ui button {border:1px solid #a5c5be;background:white;color:#144d43;font:600 .82em/1.35 "Inter",system-ui,sans-serif;border-radius:.35em;padding:.58em .8em;cursor:pointer;min-height:42px}
+.ac-ui button:disabled {color:#718582;cursor:default;background:#f7f9f8;border-color:#d0d9d7}
+.ac-ui button:focus-visible,.ac-ui input:focus-visible{outline:3px solid #dc903d;outline-offset:3px}
+.ac-ui button:not(:disabled):hover{background:#e1f3e9}
+.ac-ui input {flex:1 1 110px;min-width:65px;width:100%;accent-color:var(--ac-em);cursor:pointer}
+.ac-lab .ac-display {display:grid;grid-template-columns:repeat(15,minmax(0,1fr));text-align:center;gap:3px;margin:.4em 0}
+.ac-lab .ac-display>div {display:flex;flex-direction:column;gap:.35em}
+.ac-display span {color:#425c68;font-size:.8em;font-weight:510}
+.ac-display b {color:#47616d;background:#e9eff1;line-height:2.3;font-size:.95em;font-weight:600}
+.ac-display .ac-new b {color:#884518;background:#fbebd8}
+.ac-display .ac-lit b {color:white;background:var(--ac-em)}
+.ac-display .ac-unused span {color:#85969c}
+.ac-display .ac-unused b {color:transparent;background:transparent;border-bottom:1px solid var(--ac-line)}
+.ac-lab .ac-display .ac-lit span {color:var(--ac-em);font-weight:750}
+.ac-lab .ac-values {border-top:1px solid var(--ac-line);margin-top:.76em;padding-top:.7em;display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:.55em}
+.ac-lab .ac-values span {font-size:.78em;color:#46616c;display:block}
+.ac-lab .ac-values strong {font-size:1.17em;font-weight:640;display:block;color:var(--ac-em)}
+.ac-lab .ac-total {font-weight:560;margin:.58em 0 0}
+.ac-lab [hidden] {display:none!important}
+.ac-lab .ac-help {font-size:.86em;line-height:1.4}
+@media screen and (max-width:650px) {
+ .ac-cutgrid {grid-template-columns:repeat(3,1fr);gap:.72em 1.4em}
+ .ac-cutgrid svg {max-width:70px}
+ .ac-cutgrid div {gap:.12em}
+ .ac-flow {grid-template-columns:1fr;gap:.6em;font-size:.92em}
+ .ac-flow>div+div {padding:.6em 0 0;border-left:0;border-top:1px solid var(--ac-line)}
+ .ac-table {font-size:.77em}
+ .ac-table table tr>*,.ac-table.ac-compact table tr>* {padding:.43em .28em;word-break:normal;overflow-wrap:normal}
+ .ac-table.ac-center table tr>* {padding-left:.2em;padding-right:.2em}
+ .ac-eq {padding:.5em .3em;font-size:1em}
+ .ac-lab .ac-display {gap:2px;font-size:.87em}
+ .ac-lab .ac-values {grid-template-columns:1fr 1fr}
+ .ac-ui input {flex-basis:100%;order:-1;min-height:32px}
+ .ac-ui button {flex:1 1 auto;padding:.53em .38em}
+}
+@media print {
+ .ac-lab .ac-ui,.ac-lab .ac-help {display:none!important}
+ .ac-figure,.ac-table,.ac-lab,.ac-flow,.ac-eq {margin:.95em 0;print-color-adjust:exact}
+}
+.ac-demo {padding:1.2em 0}
+.ac-demo .ac-presets {margin:.85em 0;gap:.32em}
+.ac-demo .ac-presets button {font-size:.79em;min-height:36px;padding:.37em .68em}
+.ac-demo .ac-numbers {display:flex;flex-wrap:wrap;gap:.66em;align-items:flex-end;margin:0 0 .76em}
+.ac-numbers label {display:block;min-width:0;flex:1 1 155px;font:550 .85em/1.4 Inter,system-ui,sans-serif;color:#274656}
+.ac-numbers input,.ac-numbers button {display:block;width:100%;margin-top:.27em;padding:.64em;font-weight:530;font-family:inherit;font-size:1em;line-height:1.35;color:#153746;border:1px solid #7ba697;border-radius:.35em;background:#fff;min-height:44px}
+.ac-numbers button {width:auto;background:#115d4d;color:white;font-size:.86em;cursor:pointer;padding:.62em 1em}
+.ac-demo button:focus-visible,.ac-demo input:focus-visible,.ac-demo summary:focus-visible{outline:3px solid #c98231;outline-offset:2px}
+.ac-error {font-size:.9em;color:#95350a}
+.ac-demo .ac-error:empty{display:none}
+.ac-message,.ac-detail,.ac-demo summary,.ac-runtime table tr>* {overflow-wrap:anywhere}
+.ac-message {font-size:.92em;background:#eff6f3;padding:.8em 1em;line-height:1.55}
+.ac-message>strong {color:var(--ac-em);font-size:1.16em}
+.ac-demo details {padding:0;border:0;margin:.28em 0}
+.ac-demo summary{font-weight:560;color:#145645;cursor:pointer;margin:0}
+.ac-detail{padding:.12em 0 .36em .9em}
+.ac-runtime table {table-layout:fixed;font-size:.94em}
+.ac-runtime table tr>* {overflow-wrap:anywhere!important}
+.ac-runtime table tr>*:first-child {width:13%}
+.ac-runtime details {font-size:.92em}
+.ac-demo .ac-pager{justify-content:space-between;font-size:.88em}
+.ac-runtime table tr>td details[open]>span{display:block;line-height:1.4;max-height:14em;overflow:auto}
+@media screen and (max-width:650px){
+ .ac-twelve table tr>*:nth-child(3){display:none}
+ .ac-twelve table tr>*,.ac-decimal table tr>*,.ac-reverse table tr>* {font-size:.92em}
+ .ac-twelve table tr>td:nth-child(2) {width:44%}
+ .ac-decimal table,.ac-reverse table {font-size:.93em}
+ .ac-decimal table tr>*{font-size:.84em}
+ .ac-demo .ac-ui button{flex:0 1 auto}
+ .ac-demo .ac-numbers label {flex:1 1 128px}
+ .ac-demo .ac-numbers button {width:100%}
+ .ac-runtime table {font-size:.95em}
+ .ac-runtime table tr>th {overflow-wrap:anywhere!important}
+ .ac-demo .ac-pager {font-size:.8em}
+}
+@media print{.ac-demo{display:none!important}}
+@media screen and (max-width:350px){
+ .ac-trace table tr>*,#historical-tests .ac-compact table tr>*{font-size:.90em;padding:.41em .17em}
+ .ac-runtime table tr>*{font-size:.96em}
+}
+@media screen and (max-width:650px){
+ .ac-twelve table,.ac-twelve table tbody,.ac-twelve table thead{display:block}
+ .ac-twelve table tr{display:grid;grid-template-columns:19% 48% 33%;border-bottom:1px solid #c9d9d5}
+ .ac-twelve table tr>*{border-bottom:0!important}
+ .ac-twelve table tr>td:nth-child(2){width:auto}
+ .ac-twelve table tbody tr>td:nth-child(3){display:block;grid-row:2;grid-column:2/4;padding-top:0;color:#486269;font-size:.89em}
+ .ac-twelve table tbody tr>td:nth-child(3)::before{content:"= "}
+ .ac-twelve table tbody tr>td:nth-child(4){grid-column:3;grid-row:1}
+}
+</style>
+<section id="halving" class="level2">
+<h2>What does an ardhaccheda count?</h2>
+<p>Draw a square sixteen cells wide and sixteen cells high. Cut it down the middle and keep one half. Cut the remaining rectangle across its width. We have a square again, eight cells on a side. <strong>How many cuts will leave us with a single cell?</strong></p>
+<p>The Jain monk Vīrasena gives us a way to count these cuts. The word <em>ardhaccheda</em> joins <em>ardha</em>, “half,” with <em>cheda</em>, “cut” or “division.” For the powers of two we use here, count how many times we can halve the quantity exactly until we reach one. Can a record of such cuts also tell us how to multiply any two whole numbers?</p>
+<div class="ac-figure" role="group" aria-label="Halving a 16 by 16 square, from 256 cells to one">
+<span class="ac-eyebrow">Cells remaining after each cut</span><div class="ac-cutgrid">
+<div><b>256</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="80" height="80" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="80" height="80" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>0 cuts</span></div>
+<div><b>128</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="40" height="80" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="40" height="80" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>1 cut</span></div>
+<div><b>64</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="40" height="40" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="40" height="40" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>2 cuts</span></div>
+<div><b>32</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="20" height="40" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="20" height="40" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>3 cuts</span></div>
+<div><b>16</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="20" height="20" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="20" height="20" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>4 cuts</span></div>
+<div><b>8</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="10" height="20" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="10" height="20" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>5 cuts</span></div>
+<div><b>4</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="10" height="10" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="10" height="10" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>6 cuts</span></div>
+<div><b>2</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="5" height="10" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="5" height="10" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>7 cuts</span></div>
+<div><b>1</b><svg viewBox="-1 -1 82 82" aria-hidden="true" focusable="false">
+<rect width="80" height="80" fill="#e2ebe8"/><rect width="5" height="5" fill="#146b58"/>
+<path d="M5 0v80M0 5h80M10 0v80M0 10h80M15 0v80M0 15h80M20 0v80M0 20h80M25 0v80M0 25h80M30 0v80M0 30h80M35 0v80M0 35h80M40 0v80M0 40h80M45 0v80M0 45h80M50 0v80M0 50h80M55 0v80M0 55h80M60 0v80M0 60h80M65 0v80M0 65h80M70 0v80M0 70h80M75 0v80M0 75h80" fill="none" stroke="white" stroke-opacity=".75" stroke-width=".57"/>
+<rect width="80" height="80" fill="none" stroke="#c1d1cb" stroke-width="1"/>
+<rect width="5" height="5" fill="none" stroke="#114c42" stroke-width=".8"/></svg><span>8 cuts</span></div>
+</div><div class="ac-caption">Each green region is half the preceding one. After every second cut the retained cells form a square.</div></div>
+<p>Read from left to right. We see nine quantities and <strong>eight cuts</strong>. Read backwards and we build the square in eight doublings. We shall call these directions <em>going down</em> and <em>going up</em>.</p>
+<section id="why-would-a-jain-commentator-count-halvings" class="level3">
+<h3>Why would a Jain commentator count halvings?</h3>
+<p>Around the turn of the ninth century, in the Rāṣṭrakūṭa Deccan, Vīrasena wrote the <em>Dhavalā</em>, a commentary on the <em>Ṣaṭkhaṇḍāgama</em> of Puṣpadanta and Bhūtabali. The National Museum records a palm-leaf copy from Moodabidri in Karnataka, dated 1113, with Prakrit and Sanskrit in Kannada script. [1, 8]</p>
+<p>In Jain cosmology, how does the number of living beings in one class compare with the number in another? For certain comparisons Vīrasena gives a practical rule. Take the halving count of a multiplier and double the starting quantity that many times. To divide by the same factor, go back by halving. The count has become an instruction. [1]</p>
+</section>
+</section>
+<section id="squaring" class="level2">
+<h2>Eight halvings, three squarings</h2>
+<p>What does a square of 256 cells tell us? The answer depends on the operation we choose.</p>
+<div class="ac-table ">
+<table aria-label="Four operations on 256">
+<thead>
+<tr><th scope="col">Operation</th><th scope="col">Question about 256</th><th scope="col">Result</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Ardhaccheda</th><td>How many exact halvings take us to one?</td><td>8</td></tr>
+<tr><th scope="row">Varga</th><td>What is 256 multiplied by itself?</td><td>65,536</td></tr>
+<tr><th scope="row">Vargamūla</th><td>What number multiplied by itself gives 256?</td><td>16</td></tr>
+<tr><th scope="row">Vargaśalākā</th><td>How many halvings take the count of eight to one?</td><td>3</td></tr>
+</tbody></table>
+</div>
+<p>Halving 256 gives 128 cells. Taking the square root of 256 gives the side length, 16. Doubling and squaring also do different jobs. Double four and we get eight. Square four and we get sixteen.</p>
+<section id="counting-the-count" class="level3">
+<h3>Counting the count</h3>
+<p>The <em>vargaśalākā</em> takes the halving count a second time. The first count gives eight. Halve that count through 8 → 4 → 2 → 1. We have made three cuts. Now go up from two. [2]</p>
+<div class="ac-flow"><div><span class="ac-eyebrow">Go up · square each time</span><div class="ac-steps">2 → 4 → 16 → <b>256</b></div></div>
+<div><span class="ac-eyebrow">Go down · take the square root</span><div class="ac-steps">256 → 16 → 4 → <b>2</b></div></div></div>
+<p>Each squaring doubles the halving count, from one to two to four to eight. That is why <strong>three squarings from two</strong> and <strong>eight doublings from one</strong> meet at 256.</p>
+</section>
+<section id="where-the-logarithm-enters" class="level3">
+<h3>Where the logarithm enters</h3>
+<p>Write the count as <em>A</em>. Starting from one, three doublings give eight. Multiplying by 32 takes five more doublings. The counts add. Going back, they subtract.</p>
+<div class="ac-eq"><span class="ac-rule"><i>A</i>(8 × 32) = 3 + 5 = <b>8</b></span><span class="ac-rule"><i>A</i>(256 ÷ 32) = 8 − 5 = <b>3</b></span><small>For any whole number n, A(2ⁿ) = n. In particular, A(1) = 0.</small></div>
+<p>For powers of two, this count is exactly the base-two logarithm. Other cuts give other counts. Four divisions by three bring 81 to one (<em>trikaccheda</em>). Four divisions by four bring 256 to one (<em>caturthaccheda</em>). [1, 2]</p>
+</section>
+</section>
+<section id="large" class="level2">
+<h2>How 617 digits become a count of 2,048</h2>
+<p>The printed edition of the <em>Dhavalā</em> illustrates a further operation, <em>vargita-saṃvargita</em>. At each step we raise a number to a power equal to itself. Starting with two, we get two to the power two, then four to the power four. We have already reached 256. The next step asks for <strong>256 factors of 256</strong>. [1]</p>
+<p>One factor contributes eight doublings. What does each additional factor contribute?</p>
+<div class="ac-table ac-center ac-compact">
+<table aria-label="Each additional factor contributes eight doublings">
+<thead>
+<tr><th scope="col">Factors</th><th scope="col">Product</th><th scope="col">Doublings</th><th scope="col">Count</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">1</th><td>256</td><td>1 × 8</td><td class="ac-alt">8</td></tr>
+<tr><th scope="row">2</th><td>256<sup>2</sup></td><td>2 × 8</td><td class="ac-alt">16</td></tr>
+<tr><th scope="row">3</th><td>256<sup>3</sup></td><td>3 × 8</td><td class="ac-alt">24</td></tr>
+<tr><th scope="row">4</th><td>256<sup>4</sup></td><td>4 × 8</td><td class="ac-alt">32</td></tr>
+<tr><th scope="row">5</th><td>256<sup>5</sup></td><td>5 × 8</td><td class="ac-on">40</td></tr>
+<tr><th scope="row">6</th><td>256<sup>6</sup></td><td>6 × 8</td><td class="ac-alt">48</td></tr>
+<tr><th scope="row">7</th><td>256<sup>7</sup></td><td>7 × 8</td><td class="ac-alt">56</td></tr>
+<tr><th scope="row">8</th><td>256<sup>8</sup></td><td>8 × 8</td><td class="ac-alt">64</td></tr>
+</tbody></table>
+</div>
+<p>Going from four factors to five adds eight doublings, taking us from 32 to 40. Going directly from four to eight squares the entire product. That doubles the count from 32 to 64.</p>
+<div class="ac-eq">256<sup>256</sup> = (2<sup>8</sup>)<sup>256</sup> = 2<sup>2048</sup><br>
+<i>A</i>(256<sup>256</sup>) = 256 × 8 = <b>2,048</b></div>
+<p>We know the count before writing a single digit of the expanded product. To check its length in modern decimal notation, multiply 2,048 by log₁₀ 2. The result lies between 616 and 617, so the whole number has 617 digits.</p>
+<section id="what-can-we-do-with-that-count" class="level3">
+<h3>What can we do with that count?</h3>
+<p>To multiply any whole number by 256, double it eight times. Eight halvings undo the multiplication. The count belongs to the <strong>factor</strong>. The starting number can even be 49, which we cannot halve into two equal whole numbers. A question about area gives us a reason to choose precisely 49.</p>
+</section>
+</section>
+<section id="area" class="level2">
+<h2>Where 49 and 512 meet</h2>
+<p>In a discussion of the extent of a region, the <em>Dhavalā</em> gives a rule for a circle. The Hindi exposition printed alongside the commentary works through a numerical example. On page 210 of volume IV, the denominator <strong>25,088</strong> appears in the calculation. We can follow its two factors back to the geometry. [3, 4]</p>
+<section id="from-a-diameter-to-a-share-of-an-area" class="level3">
+<h3>From a diameter to a share of an area</h3>
+<p>The diameter is 3/8 of a <em>rajju</em>, a unit of length in Jain cosmology. The rule takes the square root of ten times the squared diameter. In effect, the calculation multiplies the diameter by 19/6, an approximation to √10. We can picture this approximation with a square of side three. Add a strip of width 1/6 along each of two adjacent sides. Together the strips add one unit of area to nine. Fill the tiny corner and the area is 10 + 1/36. The new side is 3 + 1/6, or 19/6.</p>
+<div class="ac-table ">
+<table aria-label="How 49 times 512 enters the denominator">
+<thead>
+<tr><th scope="col">Measure</th><th scope="col">Calculation</th><th scope="col">Result</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Circumference</th><td>3/8 × 19/6</td><td>19/16</td></tr>
+<tr><th scope="row">One fourth of the diameter</th><td>3/8 ÷ 4</td><td>3/32</td></tr>
+<tr><th scope="row">Circular area</th><td>19/16 × 3/32</td><td>57/512</td></tr>
+<tr><th scope="row">Share of the reference area</th><td>57/512 ÷ 49</td><td class="ac-on">57/25,088</td></tr>
+</tbody></table>
+</div>
+<p>The area calculated with this approximation is 57/512 of a square <em>rajju</em>. To express it as a share of a reference area of 49 square <em>rajjus</em>, divide by 49. That is how the denominator becomes 512 × 49. One factor came from the fractions in the circle calculation, the other from the area used for comparison.</p>
+</section>
+<section id="reading-the-same-product-in-two-directions" class="level3">
+<h3>Reading the same product in two directions</h3>
+<p>The multiplier 512 takes nine halvings to reach one. Apply Vīrasena’s rule for doubling to 49 and follow all nine steps.</p>
+<div class="ac-flow"><div><span class="ac-eyebrow">First four doublings</span><div class="ac-steps">49 → 98 → 196 → 392 → <b>784</b></div></div>
+<div><span class="ac-eyebrow">Five more doublings</span><div class="ac-steps">784 → 1,568 → 3,136 → 6,272 → 12,544 → <b>25,088</b></div></div></div>
+<p>Read backwards from 25,088 and nine exact halvings recover 49. We now know how to separate the factor 512 from the product. But if all we kept was the number nine, we could just as easily have started at 51 and reached 26,112. <strong>What record would let us recover the starting quantity as well?</strong></p>
+</section>
+</section>
+<section id="metre" class="level2">
+<h2>Mahāvīra’s two questions about verse</h2>
+<p>In the ninth century the Jain mathematician Mahāvīrācārya wrote the <em>Gaṇitasārasaṅgraha</em> during the reign of the Rāṣṭrakūṭa king Amoghavarṣa. His compendium of mathematics includes two problems from the Indian study of poetic metre, a tradition associated with Piṅgala. These problems give us a reason to keep a record at every step. [5–7]</p>
+<p>Imagine a line of six syllables. Each syllable may be heavy (<em>guru</em>, G) or light (<em>laghu</em>, L). Two choices at each place give 64 possible patterns. Their ordered listing is a <em>prastāra</em>. We can ask for a pattern by its number in the list, or for the number of a pattern already in front of us.</p>
+<section id="naṣṭa-given-the-rank-recover-the-pattern" class="level3">
+<h3>Naṣṭa · Given the rank, recover the pattern</h3>
+<p>Take the fiftieth pattern. At an even rank, write L and halve the rank. At an odd rank, write G, add one and then halve. For instance, 50 gives L and takes us to 25. That odd rank gives G and takes us to 13, half of 26. Continue until all six places have been filled. [5]</p>
+<div class="ac-table ac-center ac-compact">
+<table aria-label="Recover the six syllables from rank 50">
+<thead>
+<tr><th scope="col">Place in the line</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Rank before</th><td>50</td><td>25</td><td>13</td><td>7</td><td>4</td><td>2</td></tr>
+<tr><th scope="row">Syllable</th><td class="ac-on">L</td><td>G</td><td>G</td><td>G</td><td class="ac-on">L</td><td class="ac-on">L</td></tr>
+<tr><th scope="row">Rank after</th><td>25</td><td>13</td><td>7</td><td>4</td><td>2</td><td>1</td></tr>
+</tbody></table>
+</div>
+</section>
+<section id="uddiṣṭa-given-the-pattern-recover-the-rank" class="level3">
+<h3>Uddiṣṭa · Given the pattern, recover the rank</h3>
+<p>Write one below the first syllable. Double at each following place. Add the numbers under the light syllables and increase the sum by one. [5]</p>
+<div class="ac-table ac-center">
+<table aria-label="Sum the weights of the light syllables">
+<tbody>
+<tr><th scope="row">Syllable</th><td class="ac-on">L</td><td>G</td><td>G</td><td>G</td><td class="ac-on">L</td><td class="ac-on">L</td></tr>
+<tr><th scope="row">Weight</th><td class="ac-on">1</td><td>2</td><td>4</td><td>8</td><td class="ac-on">16</td><td class="ac-on">32</td></tr>
+</tbody></table>
+</div>
+<p>The light syllables select 1, 16 and 32. Their sum is <strong>49</strong>. The list starts with the all-heavy pattern at rank one, so our pattern has <strong>rank 50</strong>. The extra one is essential. Without it the two procedures would fail to take us back to the same row.</p>
+<p>We must keep the length as well as the marks. With a seventh syllable, the fiftieth pattern would end in an extra G. Its sum would still be 49. What would happen if we put that G at the <strong>beginning</strong> instead?</p>
+</section>
+</section>
+<section id="place-value" class="level2">
+<h2>What is positional computation?</h2>
+<p>The two fives in 355 stand for five tens and five units. Move either one place to the left and its contribution increases tenfold. <strong>Positional computation uses the weight of a place to do arithmetic.</strong></p>
+<p>Mahāvīrācārya names the decimal places in his first chapter. In his rule for squaring he explicitly moves figures by one place. [9]</p>
+<p>Now use his weights for verse. Each step doubles the weight. A mark at place zero contributes one. At place three it contributes eight. A place is <em>occupied</em> when its weight enters the sum.</p>
+<div class="ac-table ac-compact ac-center">
+<table aria-label="How four places give the value thirteen">
+<thead>
+<tr><th scope="col">Position</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Weight</th><td>1</td><td>2</td><td>4</td><td>8</td></tr>
+<tr><th scope="row">Mark for 13</th><td class="ac-on">L</td><td>G</td><td class="ac-on">L</td><td class="ac-on">L</td></tr>
+<tr><th scope="row">Contribution</th><td>1</td><td>0</td><td>4</td><td>8</td></tr>
+</tbody></table>
+</div>
+<section id="how-do-we-find-the-occupied-places" class="level3">
+<h3>How do we find the occupied places?</h3>
+<p>Pair the thirteen units. We get six pairs and one loose unit, so we keep place zero. The six pairs make three fours with no pair left over. Place one stays empty.</p>
+<div class="ac-table ac-compact ac-center">
+<table aria-label="Each remainder determines one position">
+<thead>
+<tr><th scope="col">Place</th><th scope="col">Divide into pairs</th><th scope="col">Remainder</th><th scope="col">Keep</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">0</th><td>13 = 2 × 6 + 1</td><td>1</td><td class="ac-on">1</td></tr>
+<tr><th scope="row">1</th><td>6 = 2 × 3 + 0</td><td>0</td><td>—</td></tr>
+<tr><th scope="row">2</th><td>3 = 2 × 1 + 1</td><td>1</td><td class="ac-on">4</td></tr>
+<tr><th scope="row">3</th><td>1 = 2 × 0 + 1</td><td>1</td><td class="ac-on">8</td></tr>
+</tbody></table>
+</div>
+<p>We have one unit, no twos, one four and one eight. In increasing order of position we write <strong>{0, 2, 3}</strong>. The braces contain place numbers. To read the number, add the weights in those places.</p>
+<div class="ac-eq">{0, 2, 3} &nbsp;→&nbsp; 2<sup>0</sup> + 2<sup>2</sup> + 2<sup>3</sup> &nbsp;=&nbsp; 1 + 4 + 8 &nbsp;=&nbsp; <b>13</b></div>
+</section>
+<section id="how-this-follows-from-mahāvīras-rule" class="level3">
+<h3>How this follows from Mahāvīra’s rule</h3>
+<p>For 13, the ranks are 14 → 7 → 4 → 2 → 1. Subtract one from each to get 13 → 6 → 3 → 1 → 0. An even rank gives an odd value with one left over. An odd rank gives an even value. The marks L, G, L, L preserve exactly those remainders.</p>
+</section>
+</section>
+<section id="all-numbers" class="level2">
+<h2>Every whole number can be represented</h2>
+<p><strong>Only the weights have to be powers of two. The number we are building can be any whole number.</strong> Keep the row of weights and change the selection.</p>
+<p>Start with 3. It takes a two and a one. To make 5, keep the one and replace the two with a four. To make 7, keep all three weights. The positions start at zero because the first weight is 2<sup>0</sup>, or one.</p>
+<div class="ac-table ac-twelve ac-compact">
+<table aria-label="Twelve numbers and the places that construct them">
+<thead>
+<tr><th scope="col">Number</th><th scope="col">Selected powers of two</th><th scope="col">Add the weights</th><th scope="col">Occupied positions</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">3</th><td>2<sup>1</sup> + 2<sup>0</sup></td><td>2 + 1</td><td>{0, 1}</td></tr>
+<tr><th scope="row">5</th><td>2<sup>2</sup> + 2<sup>0</sup></td><td>4 + 1</td><td>{0, 2}</td></tr>
+<tr><th scope="row">7</th><td>2<sup>2</sup> + 2<sup>1</sup> + 2<sup>0</sup></td><td>4 + 2 + 1</td><td>{0, 1, 2}</td></tr>
+<tr><th scope="row">10</th><td>2<sup>3</sup> + 2<sup>1</sup></td><td>8 + 2</td><td>{1, 3}</td></tr>
+<tr><th scope="row">13</th><td>2<sup>3</sup> + 2<sup>2</sup> + 2<sup>0</sup></td><td>8 + 4 + 1</td><td>{0, 2, 3}</td></tr>
+<tr><th scope="row">19</th><td>2<sup>4</sup> + 2<sup>1</sup> + 2<sup>0</sup></td><td>16 + 2 + 1</td><td>{0, 1, 4}</td></tr>
+<tr><th scope="row">41</th><td>2<sup>5</sup> + 2<sup>3</sup> + 2<sup>0</sup></td><td>32 + 8 + 1</td><td>{0, 3, 5}</td></tr>
+<tr><th scope="row">49</th><td>2<sup>5</sup> + 2<sup>4</sup> + 2<sup>0</sup></td><td>32 + 16 + 1</td><td>{0, 4, 5}</td></tr>
+<tr><th scope="row">113</th><td>2<sup>6</sup> + 2<sup>5</sup> + 2<sup>4</sup> + 2<sup>0</sup></td><td>64 + 32 + 16 + 1</td><td>{0, 4, 5, 6}</td></tr>
+<tr><th scope="row">355</th><td>2<sup>8</sup> + 2<sup>6</sup> + 2<sup>5</sup> + 2<sup>1</sup> + 2<sup>0</sup></td><td>256 + 64 + 32 + 2 + 1</td><td>{0, 1, 5, 6, 8}</td></tr>
+<tr><th scope="row">512</th><td>2<sup>9</sup></td><td>512</td><td>{9}</td></tr>
+<tr><th scope="row">25,088</th><td>2<sup>14</sup> + 2<sup>13</sup> + 2<sup>9</sup></td><td>16,384 + 8,192 + 512</td><td>{9, 13, 14}</td></tr>
+</tbody></table>
+</div>
+<section id="reading-the-gaps" class="level3">
+<h3>Reading the gaps</h3>
+<p><strong>10 and 13.</strong> Ten has no unit and no four. It uses the two and the eight. Thirteen keeps the eight, exchanges the two for a four and adds a unit. The gaps tell us exactly which weights to leave out.</p>
+<p><strong>19, 41 and 49.</strong> All three use three places. For 19, begin with 16 and make the remaining three from 2 and 1. For 41 and 49, begin with 32 and 1. The third weight is eight in one case and sixteen in the other. Moving just that mark changes 41 to 49.</p>
+<p><strong>113 and 355.</strong> Adding the next weight, 64, to 49 gives 113. For 355 the largest weight is 256. The remaining 99 consists of 64, 32, 2 and 1. We will recover those weights directly by halving.</p>
+<p><strong>512 and 25,088.</strong> One place is enough for 512, fewer than for 355. Three places suffice for 25,088. Zero needs no occupied places at all.</p>
+</section>
+</section>
+<section id="recover" class="level2">
+<h2>Going down and back up with 355</h2>
+<p>How would we find the five positions of 355 without knowing any of them in advance? Begin at position zero. Divide by two and keep the whole-number quotient for the next row. If one is left over, mark the current position. Move up one place after every division, including divisions that leave nothing over.</p>
+<div class="ac-table ac-center ac-compact ac-trace">
+<table aria-label="Nine divisions discover the places in 355">
+<thead>
+<tr><th scope="col">Place</th><th scope="col">Number</th><th scope="col">Quotient</th><th scope="col">Remainder</th><th scope="col">Weight kept</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">0</th><td>355</td><td>177</td><td class="ac-on">1</td><td class="ac-on">1</td></tr>
+<tr><th scope="row">1</th><td>177</td><td>88</td><td class="ac-on">1</td><td class="ac-on">2</td></tr>
+<tr><th scope="row">2</th><td>88</td><td>44</td><td>0</td><td>—</td></tr>
+<tr><th scope="row">3</th><td>44</td><td>22</td><td>0</td><td>—</td></tr>
+<tr><th scope="row">4</th><td>22</td><td>11</td><td>0</td><td>—</td></tr>
+<tr><th scope="row">5</th><td>11</td><td>5</td><td class="ac-on">1</td><td class="ac-on">32</td></tr>
+<tr><th scope="row">6</th><td>5</td><td>2</td><td class="ac-on">1</td><td class="ac-on">64</td></tr>
+<tr><th scope="row">7</th><td>2</td><td>1</td><td>0</td><td>—</td></tr>
+<tr><th scope="row">8</th><td>1</td><td>0</td><td class="ac-on">1</td><td class="ac-on">256</td></tr>
+</tbody></table>
+</div>
+<p>Why does the leftover at row five count as 32? By then we have grouped the units into pairs five times. Each of the eleven groups in that row is worth 32 original units. Ten groups pair off to form five groups of 64. The unpaired group contributes 32.</p>
+<p>The marked rows are <strong>{0, 1, 5, 6, 8}</strong>. Add their weights to recover 355. There is another way to check the answer without writing out the powers of two.</p>
+<section id="read-the-remainders-backwards" class="level3">
+<h3>Read the remainders backwards</h3>
+<p>Start at zero. Double the running value at each step and add the next remainder. A zero matters just as much as a one. It tells us to double and continue.</p>
+<div class="ac-table ac-center ac-compact ac-reverse">
+<table aria-label="Building 355 from the remainders read from last to first">
+<tbody>
+<tr><th scope="row">Next mark</th><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><th scope="row">New value</th><td>1</td><td>2</td><td>5</td><td>11</td><td>22</td><td>44</td><td>88</td><td>177</td><td class="ac-on">355</td></tr>
+</tbody></table>
+</div>
+<p>Each step undoes one division because the old number was twice the quotient plus the remainder. At the last step, twice 177 plus one returns us to 355. This also explains why two different numbers cannot have the same complete pattern.</p>
+<div id="ac-reader" class="ac-lab ac-demo" hidden>
+<div class="ac-eyebrow">Discover the places of any whole number</div>
+<div class="ac-help">Choose an example or enter a number of up to 2,000 digits. Read down to find its places and up to rebuild it.</div>
+<div class="ac-ui ac-presets" aria-label="Examples"><button type="button" data-pick="3">3</button><button type="button" data-pick="5">5</button><button type="button" data-pick="7">7</button><button type="button" data-pick="10">10</button><button type="button" data-pick="13">13</button><button type="button" data-pick="19">19</button><button type="button" data-pick="41">41</button><button type="button" data-pick="49">49</button><button type="button" data-pick="113">113</button><button type="button" data-pick="355">355</button><button type="button" data-pick="512">512</button><button type="button" data-pick="25088">25,088</button></div>
+<form class="ac-numbers" novalidate><label>Whole number<input name="a" value="355" type="text" inputmode="numeric" autocomplete="off" maxlength="2700" spellcheck="false"></label>
+<button type="submit">Find places</button></form>
+<p class="ac-error" role="alert"></p>
+<div class="ac-message" aria-live="polite"></div>
+<div class="ac-page-table"></div>
+<div class="ac-ui ac-pager" hidden>
+<button type="button" data-step="-1">Previous rows</button><span></span><button type="button" data-step="1">Next rows</button></div>
+<div class="ac-caption ac-end"></div>
+</div>
+<script>
+(function(){
+ 'use strict';
+ const type='reader', mul=type==='multiply', box=document.getElementById('ac-'+type);
+ if(!box || typeof BigInt!=='function') return;
+ const el=(name)=>box.querySelector(name), form=el('form'), a=form.elements.a,b=form.elements.b,
+     msg=el('.ac-message'), host=el('.ac-page-table'), pager=el('.ac-pager'),
+     err=el('.ac-error'), end=el('.ac-end'), pageSize=12;
+ const make=(tag,content,cl)=>{const t=document.createElement(tag); t.textContent=content;if(cl)t.className=cl;return t;};
+ const format=n=>n.toLocaleString('en-US');
+ const value=t=>{
+   let s=t.value.trim();
+   if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(s))throw Error('Use whole numbers from zero upwards. Commas may separate groups of three digits.');
+   s=s.replaceAll(',','');
+   if(s.length>2000) throw Error('Please use up to 2,000 digits per number for this demonstration.');
+   return BigInt(s);
+ };
+ const places=p=>p.length?'{'+p.join(', ')+'}':'∅';
+ function detail(title,body,open=false){
+    const d=document.createElement('details'); d.open=open;
+    d.append(make('summary',title),make('div',body,'ac-detail')); msg.append(d);
+ }
+ function readable(n){const s=String(n);return s.length<19 ? format(n):s.slice(0,7)+'…'+s.slice(-6);}
+ function put(tr,n,on){
+   const x=make('td',typeof n==='bigint'?readable(n):String(n),on?'ac-on':'');
+   if(typeof n==='bigint' && String(n).length>=19){
+      const details=document.createElement('details');
+      details.append(make('summary',readable(n)),make('span',format(n)));
+      x.replaceChildren(details);
+   }
+   tr.append(x);
+ }
+ let offset=0, L=0, X=0n, Y=0n, rev='';
+ function show(){
+    const wrap=make('div','','ac-table ac-compact ac-center ac-runtime');
+    const tbl=document.createElement('table'),head=tbl.createTHead().insertRow(),body=tbl.createTBody();
+    tbl.setAttribute('aria-label',mul?'Halving, doubling and selecting the sum':'All division steps and the weights selected');
+    const labels=mul?['Place','Halve','Double','Keep','Saved sum']:['Place','Number','Quotient','Remainder','Keep'];
+    labels.forEach(v=>{let th=make('th',v);th.scope='col';head.append(th);});
+    let m=Y>>BigInt(offset), w=1n<<BigInt(offset), saved=X*(Y%w);
+    for(let i=offset;i<Math.min(L,offset+pageSize);i++){
+        const tr=body.insertRow(),odd=Boolean(m%2n),q=m/2n,z=X*w;
+        let th=make('th',i);th.scope='row';tr.append(th);put(tr,m,false);
+        if(mul){
+            if(odd)saved+=z;
+            put(tr,z,false);put(tr,odd?'Yes':'—',odd);put(tr,saved,false);
+        }else{put(tr,q,false);put(tr,odd?1:0,odd);put(tr,odd?w:'—',odd);}
+        w*=2n;m=q;
+    }
+    wrap.append(tbl);host.replaceChildren(wrap);pager.hidden=L<=pageSize;
+    pager.querySelector('span').textContent=(offset+1)+'–'+Math.min(L,offset+pageSize)+' of '+L;
+    pager.querySelector('button').disabled=offset===0;
+    pager.querySelector('button:last-child').disabled=offset+pageSize>=L;
+ }
+ function calculate(){
+   msg.replaceChildren();host.replaceChildren();end.textContent='';err.textContent='';pager.hidden=true;
+   try{
+      X=mul?value(a):1n; Y=mul?value(b):value(a);
+      const pos=[];let total=0n,q=Y,v=X;
+      for(let j=0;q;j++){
+          if(q%2n){pos.push(j);total+=v;}
+          q/=2n;v+=v;
+      }
+      const amount=total.toString(),res=amount.length<45?format(total):format(amount.length)+' digits';
+      msg.append(make('strong',(mul?'Product  ·  ':'Recovered value  ·  ')+res));
+      if(amount.length>=45)detail('Read every digit',amount);
+      detail((mul?'Multiplier':'Number')+'  ·  '+pos.length+' occupied '+(pos.length===1?'place':'places'),places(pos),pos.length<22);
+      if(mul){
+         if(pos.length&&pos.length<=16&&amount.length<40)msg.append(make('div',pos.map(k=>format(X<<BigInt(k))).join(' + ')+' = '+format(total)));
+         let outPos=[]; for(let j=0,t=total;t;j++,t>>=1n){if(t%2n)outPos.push(j)}
+         detail('Positions of the product',places(outPos),outPos.length<22);
+      } else {
+         const symbols=Y===0n?'0':Y.toString(2).split('').reverse().join('');
+         detail('Remainders from low to high',Array.from(symbols).join('  '),symbols.length<28);
+         if(symbols.length<=48){
+            let r=0n,seq=['0'];for(const z of [...symbols].reverse()){r=2n*r+BigInt(z);seq.push(format(r));}
+            detail('Rebuild by doubling and adding each mark',seq.join(' → '),symbols.length<=16);
+         }
+      }
+      if(Y===0n){end.textContent='Zero selects no weights. The empty sum is zero.';return;}
+      offset=0;L=Y.toString(2).length;show();
+      end.textContent=mul?'Every odd entry in the halving column selects the doubled amount beside it.':'An odd number leaves one group at the current weight. Read the kept weights to reconstruct the number.';
+      if(Math.max(String(X).length,amount.length,String(Y).length)>18)end.textContent+=' Select any shortened entry to expand it.';
+   }catch(error){err.textContent=error.message;}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();calculate();});
+ box.querySelectorAll('[data-pick]').forEach(btn=>btn.addEventListener('click',()=>{
+   let choice=btn.dataset.pick;
+   if(choice==='large'){
+      const T=1n<<2048n;a.value=String(T+49n);b.value=String(T+515n);
+   }else{let pair=choice.split(',');a.value=pair[0];if(mul)b.value=pair[1];}
+   calculate();
+ }));
+ box.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>{
+   offset+=Number(btn.dataset.step)*pageSize;show();
+ }));
+ box.hidden=false;calculate();
+})();
+</script>
+</section>
+</section>
+<section id="shift-nine" class="level2">
+<h2>Why every position moves by nine</h2>
+<p>To calculate <strong>49 × 512</strong>, use 49 to choose the places and 512 to set the distance.</p>
+<section id="which-places-make-49" class="level3">
+<h3>Which places make 49?</h3>
+<p>Take 32 out of 49. Seventeen remains. Take 16 out of 17, leaving one. Write <em>P</em>(49) for the positions of these three weights.</p>
+<div class="ac-eq">49 = 1 + 16 + 32 = 2<sup>0</sup> + 2<sup>4</sup> + 2<sup>5</sup><br>
+<i>P</i>(49) = <b>{0, 4, 5}</b></div>
+</section>
+<section id="how-far-does-512-move-them" class="level3">
+<h3>How far does 512 move them?</h3>
+<p>Halve 512 until one remains. Count the arrows, including the last arrow from two to one.</p>
+<div class="ac-eq">512 → 256 → 128 → 64 → 32 → 16 → 8 → 4 → 2 → 1<br>
+<b>512 = 2<sup>9</sup></b> &nbsp;&nbsp; and &nbsp;&nbsp; <i>A</i>(512) = <b>9</b></div>
+<p>One doubling changes 1 to 2, 16 to 32 and 32 to 64. Each mark moves one place. Nine doublings therefore add nine to <strong>each position</strong>. For example, 16 is the result of four doublings from one. Follow those four with nine more. Thirteen doublings give us 16 × 512 = 2<sup>13</sup>.</p>
+<div class="ac-table ac-center">
+<table aria-label="Each original weight moves by nine positions">
+<thead>
+<tr><th scope="col">Start</th><th scope="col">Old place</th><th scope="col">Add nine</th><th scope="col">New place</th><th scope="col">New weight</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">1</th><td>0</td><td>0 + 9</td><td class="ac-on">9</td><td>2<sup>9</sup> = 512</td></tr>
+<tr><th scope="row">16</th><td>4</td><td>4 + 9</td><td class="ac-on">13</td><td>2<sup>13</sup> = 8,192</td></tr>
+<tr><th scope="row">32</th><td>5</td><td>5 + 9</td><td class="ac-on">14</td><td>2<sup>14</sup> = 16,384</td></tr>
+</tbody></table>
+</div>
+<div class="ac-eq">{0 + 9, &nbsp;4 + 9, &nbsp;5 + 9} &nbsp;=&nbsp; <b>{9, 13, 14}</b></div>
+</section>
+<section id="reconstruct-the-product" class="level3">
+<h3>Reconstruct the product</h3>
+<p>Read the new positions as powers of two, then add their weights.</p>
+<div class="ac-eq">49 × 512 = 2<sup>9</sup> + 2<sup>13</sup> + 2<sup>14</sup><br>
+512 + 8,192 + 16,384 = <b>25,088</b></div>
+<p>The gaps stay the same, four places and then one. Only the scale changes.</p>
+</section>
+</section>
+<section id="positions" class="level2">
+<h2>Recovering 49 from the product</h2>
+<p>Imagine we receive the result with its positions marked, but without the multiplication written beside it. Can we tell how much of 25,088 came from doubling?</p>
+<div id="ac-shift" class="ac-lab" role="group" aria-label="Shift the six syllables for 49 by zero to nine places">
+<div class="ac-eyebrow">A fixed pattern at different scales</div>
+<div class="ac-help" hidden data-live>Select 49 to see the original six syllables. Double or halve one step at a time, or drag the slider.</div>
+<div class="ac-ui" hidden data-live>
+<button data-ac="start" type="button">49</button><button data-ac="less" type="button">÷ 2</button>
+<input data-ac="slider" aria-label="Number of doublings" type="range" min="0" max="9" step="1" value="9">
+<button data-ac="more" type="button">× 2</button><button data-ac="end" type="button">25,088</button>
+</div>
+<div class="ac-display" data-ac="places" role="img" aria-label="Nine Gs followed by L G G G L L. The Ls occupy positions 9, 13 and 14."><div class="ac-new"><span>0</span><b>G</b></div><div class="ac-new"><span>1</span><b>G</b></div><div class="ac-new"><span>2</span><b>G</b></div><div class="ac-new"><span>3</span><b>G</b></div><div class="ac-new"><span>4</span><b>G</b></div><div class="ac-new"><span>5</span><b>G</b></div><div class="ac-new"><span>6</span><b>G</b></div><div class="ac-new"><span>7</span><b>G</b></div><div class="ac-new"><span>8</span><b>G</b></div><div class="ac-lit"><span>9</span><b>L</b></div><div class=""><span>10</span><b>G</b></div><div class=""><span>11</span><b>G</b></div><div class=""><span>12</span><b>G</b></div><div class="ac-lit"><span>13</span><b>L</b></div><div class="ac-lit"><span>14</span><b>L</b></div></div>
+<div class="ac-caption">The top row numbers the places from zero. Each ochre G adds one place at the low end. The three green Ls keep their spacing.</div>
+<div aria-live="polite" aria-atomic="true">
+<div class="ac-values">
+<div><span>Doublings</span><strong data-ac="steps">9</strong></div>
+<div><span>Positions</span><strong data-ac="index">{9, 13, 14}</strong></div>
+<div><span>Value</span><strong data-ac="value">25,088</strong></div>
+<div><span>Rank</span><strong data-ac="rank">25,089</strong></div>
+</div>
+<div class="ac-total" data-ac="line">49 × 512 = 512 + 8,192 + 16,384 = 25,088</div>
+</div></div>
+<script>
+(function(){
+  'use strict';
+  const box = document.getElementById('ac-shift');
+  if(!box) return;
+  const select = name => box.querySelector('[data-ac="' + name + '"]');
+  const fmt = n => n.toLocaleString('en-US');
+  const control = select('slider'), cells = select('places').children;
+  const marks = 'LGGGLL';
+  function display(k) {
+    k = Math.max(0,Math.min(9,Math.round(k)));
+    control.value = k;
+    control.setAttribute('aria-valuetext',k+' doublings');
+    select('less').disabled = k === 0;
+    select('more').disabled = k === 9;
+    const start = 'G'.repeat(k)+marks, positions = [], powers = [];
+    for (let j=0; j<cells.length; ++j) {
+      const ch = start[j] || '';
+      const place=cells[j];
+      place.className = !ch ? 'ac-unused' : ch==='L' ? 'ac-lit' : j<k ? 'ac-new' : '';
+      place.lastElementChild.textContent=ch || ' ';
+      if(ch==='L') { positions.push(j); powers.push(2**j); }
+    }
+    const value=powers.reduce((x,y)=>x+y,0);
+    select('steps').textContent=k;
+    select('index').textContent='{'+positions.join(', ')+'}';
+    select('value').textContent=fmt(value);
+    select('rank').textContent=fmt(value+1);
+    select('line').textContent='49 × '+fmt(2**k)+' = '+powers.map(fmt).join(' + ')+' = '+fmt(value);
+    select('places').setAttribute('aria-label','Syllables in order, '+Array.from(start).join(' ')+'. Light syllables at '+positions.join(', ')+'.');
+  }
+  select('less').addEventListener('click',()=>display(+control.value-1));
+  select('more').addEventListener('click',()=>display(+control.value+1));
+  select('start').addEventListener('click',()=>display(0));
+  select('end').addEventListener('click',()=>display(9));
+  control.addEventListener('input',()=>display(+control.value));
+  box.querySelectorAll('[data-live]').forEach(el=>el.hidden=false);
+  let prev=9;
+  window.addEventListener('beforeprint',()=>{prev=+control.value;display(9);});
+  window.addEventListener('afterprint',()=>display(prev));
+  display(9);
+})();
+</script>
+<p>The smallest occupied position is nine. We can therefore remove nine factors of two from <strong>every</strong> contribution. Subtract nine from each position.</p>
+<div class="ac-eq">{9 − 9, &nbsp;13 − 9, &nbsp;14 − 9} = <b>{0, 4, 5}</b><br>
+2<sup>0</sup> + 2<sup>4</sup> + 2<sup>5</sup> = 1 + 16 + 32 = <b>49</b></div>
+<p>Place zero is now occupied, so the answer is odd. We have removed every factor of two. For an even starting number we would need the intended shift distance to identify the original input.</p>
+<section id="a-second-check-using-the-historical-rank" class="level3">
+<h3>A second check using the historical rank</h3>
+<p>In the metrical list the value 25,088 has rank <strong>25,089</strong>. Use fifteen syllables. Apply Mahāvīra’s recovery rule, adding one and halving at each odd rank. The first nine steps all give G.</p>
+<div class="ac-eq">25,089 → 12,545 → 6,273 → 3,137 → 1,569<br>
+→ 785 → 393 → 197 → 99 → <b>50</b><small>For a leading G, doubling the value takes rank R to 2R − 1. The inverse step takes R to (R + 1)/2.</small></div>
+<p>Rank 50 with six places left gives L G G G L L. We recover exactly the pattern we started with. Prosodic weights increase to the right. Binary numerals usually put the smallest weight at the right. Our move then looks like a left shift, 110001₂ → 110001000000000₂.</p>
+</section>
+</section>
+<section id="instructions" class="level2">
+<h2>A calculation directed by zeros and ones</h2>
+<p>Did an Indian mathematician use a written sequence of zeros and ones to carry out arithmetic? A passage in Mahāvīra’s chapter on arithmetic answers this question.</p>
+<p>In the <em>Gaṇitasārasaṅgraha</em> II.93–94, Mahāvīra needs a power of the common ratio to sum a geometric progression. Raṅgācārya’s translation describes a record of operations. The accompanying note illustrates the rule with twelve terms. [10]</p>
+<section id="going-down-from-twelve" class="level3">
+<h3>Going down from twelve</h3>
+<p>When the count is even, halve it and write 0. When it is odd, subtract one and write 1. Stop at zero. Each mark records one action.</p>
+<div class="ac-table ac-center ac-compact">
+<table aria-label="Record a zero for halving and a one for subtracting one">
+<tbody>
+<tr><th scope="row">Number before</th><td>12</td><td>6</td><td>3</td><td>2</td><td>1</td></tr>
+<tr><th scope="row">Action</th><td>÷ 2</td><td>÷ 2</td><td>− 1</td><td>÷ 2</td><td>− 1</td></tr>
+<tr><th scope="row">Number after</th><td>6</td><td>3</td><td>2</td><td>1</td><td>0</td></tr>
+<tr><th scope="row">Record</th><td>0</td><td>0</td><td class="ac-on">1</td><td>0</td><td class="ac-on">1</td></tr>
+</tbody></table>
+</div>
+<p>The record is <strong>0 0 1 0 1</strong>. The ordinary binary numeral for twelve is 1100₂. The difference matters. When we reach three, this rule first subtracts one and then halves two. Those are two actions. In the place table for 355 we combined both actions in a single division with a remainder.</p>
+</section>
+<section id="reading-the-same-record-in-reverse" class="level3">
+<h3>Reading the same record in reverse</h3>
+<p>Read the marks backwards. For the historical power calculation, start at one. A 1 multiplies the running value by the common ratio. A 0 squares it. Take the ratio to be two. Then try a second calculation of our own. Start at zero, add 49 for a 1 and double for a 0.</p>
+<div class="ac-table ac-center ac-compact">
+<table aria-label="Reading the operations in reverse order">
+<thead>
+<tr><th scope="col">Reverse order</th><th scope="col">Start</th><th scope="col">1</th><th scope="col">0</th><th scope="col">1</th><th scope="col">0</th><th scope="col">0</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Exponent or copies</th><td>0</td><td>1</td><td>2</td><td>3</td><td>6</td><td>12</td></tr>
+<tr><th scope="row">Power of two</th><td>1</td><td>2</td><td>4</td><td>8</td><td>64</td><td class="ac-on">4,096</td></tr>
+<tr><th scope="row">Multiples of 49</th><td>0</td><td>49</td><td>98</td><td>147</td><td>294</td><td class="ac-on">588</td></tr>
+</tbody></table>
+</div>
+<p>The first calculation gives 2<sup>12</sup> = 4,096. The second gives 49 × 12 = 588. Why does changing the operations work? Squaring a power doubles its exponent. Multiplying it by the base adds one to its exponent. Doubling a sum doubles the number of copies of 49, and adding 49 contributes one more copy.</p>
+<p>Mahāvīra supplies the procedure for powers. We have used its record a second way. <strong>The same sequence can direct a multiplication because it builds the same count of twelve.</strong></p>
+</section>
+</section>
+<section id="multiplication" class="level2">
+<h2>Multiplication by any whole number</h2>
+<p>A power of two gives us a single shift. Most multipliers occupy several places. How do we use all those places?</p>
+<p>Take two of our earlier numbers, <strong>355 and 113</strong>. The record of 113 is {0, 4, 5, 6}. It says to take one copy, sixteen copies, thirty-two copies and sixty-four copies of whatever we are multiplying. We will use 355.</p>
+<section id="let-one-number-go-down-while-the-other-goes-up" class="level3">
+<h3>Let one number go down while the other goes up</h3>
+<p>Write the multiplier on the left and halve it, keeping the quotient. Write 355 beside it and double that column. Whenever the left number is odd, keep the right number for the sum.</p>
+<div class="ac-table ac-center ac-compact">
+<table aria-label="Halving 113 and doubling 355">
+<thead>
+<tr><th scope="col">Place</th><th scope="col">Halve</th><th scope="col">Double</th><th scope="col">Keep if odd</th><th scope="col">Saved so far</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">0</th><td>113</td><td>355</td><td class="ac-on">355</td><td>355</td></tr>
+<tr><th scope="row">1</th><td>56</td><td>710</td><td>—</td><td>355</td></tr>
+<tr><th scope="row">2</th><td>28</td><td>1,420</td><td>—</td><td>355</td></tr>
+<tr><th scope="row">3</th><td>14</td><td>2,840</td><td>—</td><td>355</td></tr>
+<tr><th scope="row">4</th><td>7</td><td>5,680</td><td class="ac-on">5,680</td><td>6,035</td></tr>
+<tr><th scope="row">5</th><td>3</td><td>11,360</td><td class="ac-on">11,360</td><td>17,395</td></tr>
+<tr><th scope="row">6</th><td>1</td><td>22,720</td><td class="ac-on">22,720</td><td>40,115</td></tr>
+</tbody></table>
+</div>
+<div class="ac-eq">355 × 113 = 355 + 5,680 + 11,360 + 22,720<br>
+<b>355 × 113 = 40,115</b></div>
+</section>
+<section id="why-this-works-every-time" class="level3">
+<h3>Why this works every time</h3>
+<p>Take the first row. Of the 113 copies of 355, set aside one. The remaining 112 copies can be counted as 56 pairs. Each pair is worth 710. Thus the original question has become a smaller one, with 355 already saved.</p>
+<p>The same reasoning applies to every row. An even number of copies pairs off exactly. An odd number leaves one copy to save. At every stage, <strong>the amount saved plus the product still to be processed equals the original product</strong>. The left column eventually reaches zero, and the saved amount is the answer.</p>
+<p>This gives a multiplication procedure for any two nonnegative whole numbers. For zero, there are no copies to add. For a larger multiplier, we simply continue the rows.</p>
+<div id="ac-multiply" class="ac-lab ac-demo" hidden>
+<div class="ac-eyebrow">Multiply using selected doubles</div>
+<div class="ac-help">Try two whole numbers of up to 2,000 digits each. The right factor determines which doubles of the left factor to keep.</div>
+<div class="ac-ui ac-presets" aria-label="Examples"><button type="button" data-pick="49,512">49 × 512</button><button type="button" data-pick="355,113">355 × 113</button><button type="button" data-pick="49,515">49 × 515</button><button type="button" data-pick="1998,27">1,998 × 27</button><button type="button" data-pick="large">Two 617-digit numbers</button></div>
+<form class="ac-numbers" novalidate><label>Multiplicand<input name="a" value="355" type="text" inputmode="numeric" autocomplete="off" maxlength="2700" spellcheck="false"></label><label>Multiplier<input name="b" value="113" type="text" inputmode="numeric" autocomplete="off" maxlength="2700" spellcheck="false"></label>
+<button type="submit">Multiply</button></form>
+<p class="ac-error" role="alert"></p>
+<div class="ac-message" aria-live="polite"></div>
+<div class="ac-page-table"></div>
+<div class="ac-ui ac-pager" hidden>
+<button type="button" data-step="-1">Previous rows</button><span></span><button type="button" data-step="1">Next rows</button></div>
+<div class="ac-caption ac-end"></div>
+</div>
+<script>
+(function(){
+ 'use strict';
+ const type='multiply', mul=type==='multiply', box=document.getElementById('ac-'+type);
+ if(!box || typeof BigInt!=='function') return;
+ const el=(name)=>box.querySelector(name), form=el('form'), a=form.elements.a,b=form.elements.b,
+     msg=el('.ac-message'), host=el('.ac-page-table'), pager=el('.ac-pager'),
+     err=el('.ac-error'), end=el('.ac-end'), pageSize=12;
+ const make=(tag,content,cl)=>{const t=document.createElement(tag); t.textContent=content;if(cl)t.className=cl;return t;};
+ const format=n=>n.toLocaleString('en-US');
+ const value=t=>{
+   let s=t.value.trim();
+   if(!/^(?:[0-9]+|[0-9]{1,3}(?:,[0-9]{3})+)$/.test(s))throw Error('Use whole numbers from zero upwards. Commas may separate groups of three digits.');
+   s=s.replaceAll(',','');
+   if(s.length>2000) throw Error('Please use up to 2,000 digits per number for this demonstration.');
+   return BigInt(s);
+ };
+ const places=p=>p.length?'{'+p.join(', ')+'}':'∅';
+ function detail(title,body,open=false){
+    const d=document.createElement('details'); d.open=open;
+    d.append(make('summary',title),make('div',body,'ac-detail')); msg.append(d);
+ }
+ function readable(n){const s=String(n);return s.length<19 ? format(n):s.slice(0,7)+'…'+s.slice(-6);}
+ function put(tr,n,on){
+   const x=make('td',typeof n==='bigint'?readable(n):String(n),on?'ac-on':'');
+   if(typeof n==='bigint' && String(n).length>=19){
+      const details=document.createElement('details');
+      details.append(make('summary',readable(n)),make('span',format(n)));
+      x.replaceChildren(details);
+   }
+   tr.append(x);
+ }
+ let offset=0, L=0, X=0n, Y=0n, rev='';
+ function show(){
+    const wrap=make('div','','ac-table ac-compact ac-center ac-runtime');
+    const tbl=document.createElement('table'),head=tbl.createTHead().insertRow(),body=tbl.createTBody();
+    tbl.setAttribute('aria-label',mul?'Halving, doubling and selecting the sum':'All division steps and the weights selected');
+    const labels=mul?['Place','Halve','Double','Keep','Saved sum']:['Place','Number','Quotient','Remainder','Keep'];
+    labels.forEach(v=>{let th=make('th',v);th.scope='col';head.append(th);});
+    let m=Y>>BigInt(offset), w=1n<<BigInt(offset), saved=X*(Y%w);
+    for(let i=offset;i<Math.min(L,offset+pageSize);i++){
+        const tr=body.insertRow(),odd=Boolean(m%2n),q=m/2n,z=X*w;
+        let th=make('th',i);th.scope='row';tr.append(th);put(tr,m,false);
+        if(mul){
+            if(odd)saved+=z;
+            put(tr,z,false);put(tr,odd?'Yes':'—',odd);put(tr,saved,false);
+        }else{put(tr,q,false);put(tr,odd?1:0,odd);put(tr,odd?w:'—',odd);}
+        w*=2n;m=q;
+    }
+    wrap.append(tbl);host.replaceChildren(wrap);pager.hidden=L<=pageSize;
+    pager.querySelector('span').textContent=(offset+1)+'–'+Math.min(L,offset+pageSize)+' of '+L;
+    pager.querySelector('button').disabled=offset===0;
+    pager.querySelector('button:last-child').disabled=offset+pageSize>=L;
+ }
+ function calculate(){
+   msg.replaceChildren();host.replaceChildren();end.textContent='';err.textContent='';pager.hidden=true;
+   try{
+      X=mul?value(a):1n; Y=mul?value(b):value(a);
+      const pos=[];let total=0n,q=Y,v=X;
+      for(let j=0;q;j++){
+          if(q%2n){pos.push(j);total+=v;}
+          q/=2n;v+=v;
+      }
+      const amount=total.toString(),res=amount.length<45?format(total):format(amount.length)+' digits';
+      msg.append(make('strong',(mul?'Product  ·  ':'Recovered value  ·  ')+res));
+      if(amount.length>=45)detail('Read every digit',amount);
+      detail((mul?'Multiplier':'Number')+'  ·  '+pos.length+' occupied '+(pos.length===1?'place':'places'),places(pos),pos.length<22);
+      if(mul){
+         if(pos.length&&pos.length<=16&&amount.length<40)msg.append(make('div',pos.map(k=>format(X<<BigInt(k))).join(' + ')+' = '+format(total)));
+         let outPos=[]; for(let j=0,t=total;t;j++,t>>=1n){if(t%2n)outPos.push(j)}
+         detail('Positions of the product',places(outPos),outPos.length<22);
+      } else {
+         const symbols=Y===0n?'0':Y.toString(2).split('').reverse().join('');
+         detail('Remainders from low to high',Array.from(symbols).join('  '),symbols.length<28);
+         if(symbols.length<=48){
+            let r=0n,seq=['0'];for(const z of [...symbols].reverse()){r=2n*r+BigInt(z);seq.push(format(r));}
+            detail('Rebuild by doubling and adding each mark',seq.join(' → '),symbols.length<=16);
+         }
+      }
+      if(Y===0n){end.textContent='Zero selects no weights. The empty sum is zero.';return;}
+      offset=0;L=Y.toString(2).length;show();
+      end.textContent=mul?'Every odd entry in the halving column selects the doubled amount beside it.':'An odd number leaves one group at the current weight. Read the kept weights to reconstruct the number.';
+      if(Math.max(String(X).length,amount.length,String(Y).length)>18)end.textContent+=' Select any shortened entry to expand it.';
+   }catch(error){err.textContent=error.message;}
+ }
+ form.addEventListener('submit',e=>{e.preventDefault();calculate();});
+ box.querySelectorAll('[data-pick]').forEach(btn=>btn.addEventListener('click',()=>{
+   let choice=btn.dataset.pick;
+   if(choice==='large'){
+      const T=1n<<2048n;a.value=String(T+49n);b.value=String(T+515n);
+   }else{let pair=choice.split(',');a.value=pair[0];if(mul)b.value=pair[1];}
+   calculate();
+ }));
+ box.querySelectorAll('[data-step]').forEach(btn=>btn.addEventListener('click',()=>{
+   offset+=Number(btn.dataset.step)*pageSize;show();
+ }));
+ box.hidden=false;calculate();
+})();
+</script>
+</section>
+</section>
+<section id="carries" class="level2">
+<h2>When two contributions occupy one place</h2>
+<p>How can we do the arithmetic entirely with positions? Increase our original multiplier from 512 to <strong>515</strong>. The extra three consists of two and one, so the new multiplier occupies places {0, 1, 9}. We need three copies of the original pattern, moved by those three distances.</p>
+<div class="ac-table ac-center ac-compact">
+<table aria-label="Multiplying the occupied positions of 49 by those of 515">
+<thead>
+<tr><th scope="col">Part of 515</th><th scope="col">Places to add</th><th scope="col">Resulting positions</th><th scope="col">Contribution</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">1</th><td>0</td><td>{0, 4, 5}</td><td>49</td></tr>
+<tr><th scope="row">2</th><td>1</td><td>{1, 5, 6}</td><td>98</td></tr>
+<tr><th scope="row">512</th><td>9</td><td>{9, 13, 14}</td><td>25,088</td></tr>
+</tbody></table>
+</div>
+<section id="addition-and-carrying" class="level3">
+<h3>Addition and carrying</h3>
+<p>Collect the entries, keeping both copies of any repeated position. Crossing out a duplicate would lose part of the product.</p>
+<div class="ac-flow"><div><span class="ac-eyebrow">First carry · place 5</span><div class="ac-steps">32 + 32 = <b>64</b><br>Two marks at 5 become one at 6.</div></div>
+<div><span class="ac-eyebrow">Next carry · place 6</span><div class="ac-steps">64 + 64 = <b>128</b><br>Two marks at 6 become one at 7.</div></div></div>
+<p>The occupied positions are now <strong>{0, 1, 4, 7, 9, 13, 14}</strong>. Their weights give 1 + 2 + 16 + 128 + 512 + 8,192 + 16,384 = <strong>25,235</strong>. The product is exactly 147 more than 25,088, as the extra three copies of 49 require.</p>
+</section>
+<section id="subtraction-and-division" class="level3">
+<h3>Subtraction and division</h3>
+<p>A carry is reversible. To subtract a weight that is missing, split a larger occupied weight into two equal smaller ones. For instance, to take 32 from 128, split 128 into two 64s and split one 64 into two 32s. Remove a 32. What remains is 64 + 32 = 96.</p>
+<p>To divide 25,235 by 49, subtract the largest doubled copy of 49 that fits, then repeat with the remainder.</p>
+<div class="ac-table ac-center ac-compact">
+<table aria-label="Division by removing the largest shifted copy that fits">
+<thead>
+<tr><th scope="col">Amount</th><th scope="col">Copy removed</th><th scope="col">Subtract</th><th scope="col">Remainder</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">25,235</th><td>49 × 512</td><td>25,088</td><td>147</td></tr>
+<tr><th scope="row">147</th><td>49 × 2</td><td>98</td><td>49</td></tr>
+<tr><th scope="row">49</th><td>49 × 1</td><td>49</td><td class="ac-on">0</td></tr>
+</tbody></table>
+</div>
+<p>The quotient has positions {0, 1, 9}. It is 512 + 2 + 1 = <strong>515</strong>. For any positive divisor, stop when the amount left is smaller than the divisor. That amount is the remainder.</p>
+</section>
+</section>
+<section id="historical-tests" class="level2">
+<h2>Testing the method on Mahāvīra’s problems</h2>
+<p>A reconstruction becomes more useful when we try it on problems the author actually asked. Both examples below are from Mahāvīra’s chapter on arithmetic. The questions are his. The calculations in powers of two are ours. [9]</p>
+<section id="six-digits-given-from-the-units-place" class="level3">
+<h3>Six digits, given from the units place</h3>
+<p>In II.16, Mahāvīra gives the figures 4, 4, 1, 2, 6, 2, starting with the units. He asks the reader to multiply the resulting number by 64. The order matters. We reconstruct the decimal number as follows.</p>
+<div class="ac-table ac-center ac-compact ac-decimal">
+<table aria-label="Reading the six decimal digits from units upward">
+<tbody>
+<tr><th scope="row">Weight</th><td>1</td><td>10</td><td>100</td><td>1,000</td><td>10,000</td><td>100,000</td></tr>
+<tr><th scope="row">Digit</th><td>4</td><td>4</td><td>1</td><td>2</td><td>6</td><td>2</td></tr>
+<tr><th scope="row">Value</th><td>4</td><td>40</td><td>100</td><td>2,000</td><td>60,000</td><td>200,000</td></tr>
+</tbody></table>
+</div>
+<p>The result is 262,144. It is exactly 2<sup>18</sup>. The multiplier 64 is 2<sup>6</sup>. Once we recognise the two positions, the multiplication takes a single addition of their indices.</p>
+<div class="ac-eq">262,144 × 64 = 2<sup>18</sup> × 2<sup>6</sup> = 2<sup>24</sup> = <b>16,777,216</b></div>
+<p>The same number appears in a calculation about poetic metres. The commentary on Janāśraya’s rule 6.26 gives 16,777,216 as an intermediate quantity obtained by squaring 64 twice. These two routes meet because 6 doubled twice and 18 increased by 6 both give 24. [6]</p>
+</section>
+<section id="twenty-seven-lotuses-for-each-temple" class="level3">
+<h3>Twenty-seven lotuses for each temple</h3>
+<p>In II.5, Mahāvīra asks how many lotuses are needed to supply 1,998 temples at 27 lotuses each. Here neither factor is a power of two. The multiplier 27 uses places 0, 1, 3 and 4. The table shows the starting value and four doublings, including the amount we leave out.</p>
+<div class="ac-table ac-center ac-compact">
+<table aria-label="Select weights one, two, eight and sixteen">
+<thead>
+<tr><th scope="col">Position</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">Copies</th><td>1</td><td>2</td><td>4</td><td>8</td><td>16</td></tr>
+<tr><th scope="row">Lotuses</th><td class="ac-on">1,998</td><td class="ac-on">3,996</td><td>7,992</td><td class="ac-on">15,984</td><td class="ac-on">31,968</td></tr>
+<tr><th scope="row">Action</th><td>Keep</td><td>Keep</td><td>Skip</td><td>Keep</td><td>Keep</td></tr>
+</tbody></table>
+</div>
+<p>Adding the four selected amounts gives <strong>53,946 lotuses</strong>. The same procedure covers a single occupied position in the first problem and four occupied positions in the second. The arithmetic follows the pattern of the multiplier.</p>
+</section>
+</section>
+<section id="large-product" class="level2">
+<h2>Two 617-digit numbers, one exact product</h2>
+<p>Return to the original power of 256. Each additional factor contributes eight doublings. Starting with 49, we can add the same eight to each of its occupied positions.</p>
+<div class="ac-table ac-compact">
+<table aria-label="How powers of 256 act on the positions in 49">
+<thead>
+<tr><th scope="col">Quantity</th><th scope="col">Places moved</th><th scope="col">Occupied positions</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row">49</th><td>0</td><td>{0, 4, 5}</td></tr>
+<tr><th scope="row">49 × 256</th><td>8</td><td>{8, 12, 13}</td></tr>
+<tr><th scope="row">49 × 256<sup>2</sup></th><td>16</td><td>{16, 20, 21}</td></tr>
+<tr><th scope="row">49 × 256<sup>3</sup></th><td>24</td><td>{24, 28, 29}</td></tr>
+<tr><th scope="row">49 × 256<sup>256</sup></th><td>2,048</td><td class="ac-on">{2048, 2052, 2053}</td></tr>
+</tbody></table>
+</div>
+<p>The last product has 619 decimal digits. Its complete value is specified by three occupied places.</p>
+<div class="ac-eq">49 × 256<sup>256</sup> = <b>2<sup>2048</sup> + 2<sup>2052</sup> + 2<sup>2053</sup></b></div>
+<section id="what-if-both-large-numbers-contain-several-parts" class="level3">
+<h3>What if both large numbers contain several parts?</h3>
+<p>Let <em>T</em> stand for 256<sup>256</sup>, or 2<sup>2048</sup>. Add 49 to one copy of <em>T</em> and 515 to another. Each resulting number has 617 decimal digits. Neither is a power of two. Multiply them by pairing their parts, just as we paired the positions of 49 and 515.</p>
+<div class="ac-table ac-compact ac-center">
+<table aria-label="All four partial products">
+<thead>
+<tr><th scope="col">Multiply</th><th scope="col"><i>T</i></th><th scope="col">515</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><i>T</i></th><td><i>T</i>² = 2<sup>4096</sup></td><td>515<i>T</i></td></tr>
+<tr><th scope="row">49</th><td>49<i>T</i></td><td>49 × 515 = 25,235</td></tr>
+</tbody></table>
+</div>
+<p>The middle terms combine to give 564 copies of <em>T</em>. We know that 564 is 512 + 32 + 16 + 4. Its positions {2, 4, 5, 9} therefore move up by 2,048 places. The seven low positions come from the multiplication we just completed. The top position comes from <em>T</em> squared.</p>
+<div class="ac-eq">(<i>T</i> + 49)(<i>T</i> + 515) = <i>T</i>² + 564<i>T</i> + 25,235<br>
+<b>{0, 1, 4, 7, 9, 13, 14, 2050, 2052, 2053, 2057, 4096}</b></div>
+<p>These twelve positions specify <strong>every digit of a 1,234-digit product</strong>. The example is economical because the inputs have few occupied places. A number with many occupied places takes more work. Writing the decimal expansion is a further calculation.</p>
+</section>
+</section>
+<section id="conclusion" class="level2">
+<h2>Conclusion · How could they calculate such large numbers?</h2>
+<p>I began with a question about the 617 digits of 256<sup>256</sup>. How could a calculator reason about a quantity of that size? The example of 49 × 512 changed the question. <strong>Which parts of a number must we keep in order to calculate with it?</strong></p>
+<p>For the factor 512, a count of nine is enough. For 49 we need the three places 0, 4 and 5. Once we keep those places, we can multiply by 512 simply by adding nine to each. We can then use the new places in the next calculation, even before expanding the product as 25,088.</p>
+<section id="my-reading-of-the-indian-procedures" class="level3">
+<h3>My reading of the Indian procedures</h3>
+<p>The logarithmic reading of <em>ardhaccheda</em> explains why multiplication of powers becomes addition of counts. I propose that we also read these counts as instructions for operating on the parts of a number. A power of two tells us how far to move. A selection of powers tells us which contributions to retain. A carry tells us how to combine them.</p>
+<p>The texts give this interpretation a practical basis. Vīrasena uses counts to prescribe repeated doubling and halving. Mahāvīra works with decimal places, recovers metrical patterns from their ranks, and uses a record of zeros and ones to calculate powers. These examples show Indian mathematicians using position and ordered operations to solve numerical problems. [1, 5, 9, 10]</p>
+</section>
+<section id="what-the-reconstruction-establishes" class="level3">
+<h3>What the reconstruction establishes</h3>
+<p><strong>Every nonnegative integer can be represented by a finite selection of doubled weights.</strong> At each division the remainder fixes one place. The quotient gets smaller until it vanishes. Reversing the steps recovers the original number. We can include negative integers by recording a sign separately, a modern convention in this model.</p>
+<p>I believe this offers a practical explanation for how Indian mathematicians could have calculated with very large numbers. The same rules work for any finite number of places. The worked examples establish the mathematical possibility. A surviving calculation that selects binary places of a general multiplier and combines shifted copies would establish the historical use of that particular method.</p>
+<p>The point of the journey down and up is that the record survives. <strong>Going down discovers the places. Going up uses those places to build a value, a product or the next calculation.</strong> That is what I mean by positional computation.</p>
+</section>
+</section>
+<section id="sources" class="level2">
+<h2>Sources and textual notes</h2>
+<p>The references below distinguish the questions in the historical works, the explanations supplied by their editors and translators, and the new calculations in this paper. Links open the relevant pages of the digitised editions.</p>
+<section id="editions-and-passages" class="level3">
+<h3>Editions and passages</h3>
+<p><strong>[1] Vīrasena, <em>Dhavalā</em>, volume III.</strong> Puṣpadanta and Bhūtabali, <em>Ṣaṭkhaṇḍāgama</em>, edited by Hiralal Jain and collaborators, Amraoti, 1941. See the <a href="https://jainqq.org/pagetext/Shatkhandagama_Pustak_03/001397/19">introduction</a>, the example on <a href="https://jainqq.org/explore/001397/114">pp. 21–22</a>, <a href="https://jainqq.org/explore/001397/148">pp. 55–56</a> on successive cuts, and the paired rules on 1.2.22, <a href="https://jainqq.org/explore/001397/295">p. 202</a> and <a href="https://jainqq.org/explore/001397/296">p. 203</a>.</p>
+<p><strong>[2] A. N. Singh, “Mathematics of Dhavalā.”</strong> Introduction to volume IV, 1942, <a href="https://jainqq.org/explore/001398/28">pp. vii–viii</a>. For a discussion of the scope of the logarithmic interpretation, see S. G. Dani, <a href="https://www.mathnet.ru/PresentFiles/35782/jaina_math_stpeters.pdf#page=17"><em>Jaina Mathematics from Ancient and Medieval India</em></a>, slide 17.</p>
+<p><strong>[3] Vīrasena, <em>Dhavalā</em>, volume IV.</strong> Commentary on 1.4.28. Read the circle rule on <a href="https://jainqq.org/explore/001398/322">p. 209</a> alongside the worked Hindi example on <a href="https://jainqq.org/explore/001398/323">p. 210</a>. The latter prints the denominator २५०८८.</p>
+<p><strong>[4] Takao Hayashi,</strong> <a href="https://jainqq.org/explore/524014/66">“Geometric Formulas in the Dhavalā of Vīrasena,”</a> <em>Jinamañjari</em> 14, no. 2 (1996), 53–76, especially p. 59.</p>
+<p><strong>[5] Mahāvīrācārya, <em>Gaṇitasārasaṅgraha</em>.</strong> M. Raṅgācārya, trans., Madras, Government Press, 1912, chapter VI, “Mixed Problems,” verses 333–335. See the <a href="https://jainqq.org/explore/011112/146">Sanskrit text</a> and <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/384">English rules on p. 182</a>.</p>
+<p><strong>[6] Jayant Shah,</strong> <a href="https://sanskrit.uohyd.ac.in/Algorithms_in_Ancient_India/Material/Pingala.pdf">“A History of Piṅgala’s Combinatorics,”</a> <em>Gaṇita Bhāratī</em> 35 (2013), 43–96. See §§2.3, 3.1.5, 3.2.5, 3.3.5 and <a href="https://sanskrit.uohyd.ac.in/Algorithms_in_Ancient_India/Material/Pingala.pdf#page=37">3.5.3</a> on Janāśraya. Shah numbers Mahāvīra’s rules by subject, 5.334–335.</p>
+<p><strong>[7] David Pingree, “Mahāvīra,”</strong> <a href="https://mathshistory.st-andrews.ac.uk/DSB/mahariva.pdf"><em>Complete Dictionary of Scientific Biography</em></a>, hosted by the University of St Andrews. See the opening paragraph for the date and royal setting.</p>
+<p><strong>[8] National Museum, New Delhi.</strong> <a href="https://jainqq.org/pagetext/Manuscripts_from_Indian_Collection/018047/50"><em>Manuscripts from Indian Collection</em>, entry on the <em>Ṣaṭkhaṇḍāgama</em> with <em>Dhavalā</em></a>. The catalogue identifies the Siddhānta Basadi at Moodabidri as the lender of this 777-folio copy.</p>
+<p><strong>[9] Mahāvīrācārya, <em>Gaṇitasārasaṅgraha</em>, chapters I and II.</strong> Raṅgācārya’s edition gives the <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/209">decimal places in I.63–64</a>, the <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/212">lotuses problem in II.5</a>, the <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/213">six-digit problem in II.16</a> and <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/216">place shifting in II.31</a>. See also the <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/48">Sanskrit of II.16</a>.</p>
+<p><strong>[10] Mahāvīrācārya, <em>Gaṇitasārasaṅgraha</em>, II.93–94.</strong> See the <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/59">Sanskrit</a> and the translation on <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/232">p. 30</a> and <a href="https://jainqq.org/pagetext/Ganitasara_Sangraha_of_Mahavira/011112/233">p. 31</a>. The example with twelve terms is in the translator’s note. The parallel calculation of 49 × 12 is our reconstruction.</p>
+</section>
+</section>
+</main>
+</div>
+<script>
+(function(){
+ const heads = Array.from(document.querySelectorAll('section.level2'));
+ const links = Array.from(document.querySelectorAll('nav a'));
+ const update = function() {
+ const sec=heads.filter(s=>s.getBoundingClientRect().top < window.innerHeight*.38).pop() || heads[0];
+ links.forEach(a=>a.setAttribute('aria-current',String(a.hash==='#'+sec.id)));
+ };
+ window.addEventListener('scroll',update,{passive:true});update();
+})();
+</script>
+</body></html>
