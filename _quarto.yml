@@ -20,6 +20,8 @@ website:
             text: "From Two Squares to Square Roots"
           - href: bhadra-ardhaccheda.qmd
             text: "Ardhaccheda — Positional Computation" 
+          - href: bhadra-spiral-cancellation.qmd
+            text: "Spiral Growth and the Geometry of Riemann Zeros"
       - href: about.qmd
         text: About
 
