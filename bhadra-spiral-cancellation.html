@@ -1,0 +1,1339 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.11.9">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Manjunath Gowda">
+<meta name="dcterms.date" content="2026-12-16">
+
+<title>Spiral Growth, Correction and Cancellation – Bhadra - Geometry of Nature</title>
+<style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="site_libs/quarto-nav/quarto-nav.js"></script>
+<script src="site_libs/quarto-nav/headroom.min.js"></script>
+<script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-search/autocomplete.umd.js"></script>
+<script src="site_libs/quarto-search/fuse.min.js"></script>
+<script src="site_libs/quarto-search/quarto-search.js"></script>
+<meta name="quarto:offset" content="./">
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="site_libs/quarto-html/anchor.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="site_libs/bootstrap/bootstrap-d31a0c91b01e363be7b7a36e602e2c70.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "location": "navbar",
+  "copy-button": false,
+  "collapse-after": 3,
+  "panel-placement": "end",
+  "type": "overlay",
+  "limit": 50,
+  "keyboard-shortcut": [
+    "f",
+    "/",
+    "s"
+  ],
+  "show-item-context": false,
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-chtml.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+<link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="nav-fixed quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
+
+<div id="quarto-search-results"></div>
+  <header id="quarto-header" class="headroom fixed-top">
+    <nav class="navbar navbar-expand-lg " data-bs-theme="dark" aria-label="Site">
+      <div class="navbar-container container-fluid">
+      <div class="navbar-brand-container mx-auto">
+    <a class="navbar-brand" href="./index.html">
+    <span class="navbar-title">Bhadra - Geometry of Nature</span>
+    </a>
+  </div>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse" aria-controls="navbarCollapse" aria-expanded="false" aria-label="Toggle navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
+  <span class="navbar-toggler-icon"></span>
+</button>
+          <div class="collapse navbar-collapse" id="navbarCollapse">
+            <ul class="navbar-nav navbar-nav-scroll me-auto">
+  <li class="nav-item">
+    <a class="nav-link" href="./index.html"> 
+<span class="menu-text">Home</span></a>
+  </li>  
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-research" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Research</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="nav-menu-research">    
+        <li>
+    <a class="dropdown-item" href="./triangle-to-circle.html">
+ <span class="dropdown-text">001 - From Triangle to Circle</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bhadra-002.html">
+ <span class="dropdown-text">002 - Proportionality and Transformation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bhadra-rotational-square-toeplitz.html">
+ <span class="dropdown-text">Rotational Square Geometry and Toeplitz Conjecture</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bhadra-square-roots.html">
+ <span class="dropdown-text">From Two Squares to Square Roots</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bhadra-ardhaccheda.html">
+ <span class="dropdown-text">Ardhaccheda — Positional Computation</span></a>
+  </li>  
+        <li>
+    <a class="dropdown-item" href="./bhadra-spiral-cancellation.html">
+ <span class="dropdown-text">Spiral Growth and the Geometry of Riemann Zeros</span></a>
+  </li>  
+    </ul>
+  </li>
+  <li class="nav-item">
+    <a class="nav-link" href="./about.html"> 
+<span class="menu-text">About</span></a>
+  </li>  
+</ul>
+          </div> <!-- /navcollapse -->
+            <div class="quarto-navbar-tools">
+</div>
+            <div id="quarto-search" class="" title="Search"></div>
+      </div> <!-- /container-fluid -->
+    </nav>
+</header>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article page-navbar">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#abstract" id="toc-abstract" class="nav-link active" data-scroll-target="#abstract">Abstract</a></li>
+  <li><a href="#why-begin-with-geometry" id="toc-why-begin-with-geometry" class="nav-link" data-scroll-target="#why-begin-with-geometry">1. Why begin with geometry?</a></li>
+  <li><a href="#the-real-and-imaginary-plane-two-perpendicular-directions" id="toc-the-real-and-imaginary-plane-two-perpendicular-directions" class="nav-link" data-scroll-target="#the-real-and-imaginary-plane-two-perpendicular-directions">2. The real and imaginary plane: two perpendicular directions</a>
+  <ul class="collapse">
+  <li><a href="#rotation-produces-the-square" id="toc-rotation-produces-the-square" class="nav-link" data-scroll-target="#rotation-produces-the-square">Rotation produces the square</a></li>
+  </ul></li>
+  <li><a href="#equalization-and-elongation-what-the-square-actually-measures" id="toc-equalization-and-elongation-what-the-square-actually-measures" class="nav-link" data-scroll-target="#equalization-and-elongation-what-the-square-actually-measures">3. Equalization and elongation: what the square actually measures</a>
+  <ul class="collapse">
+  <li><a href="#why-the-square-is-an-instrument-not-a-restriction" id="toc-why-the-square-is-an-instrument-not-a-restriction" class="nav-link" data-scroll-target="#why-the-square-is-an-instrument-not-a-restriction">Why the square is an instrument, not a restriction</a></li>
+  </ul></li>
+  <li><a href="#eight-directions-refined-to-256" id="toc-eight-directions-refined-to-256" class="nav-link" data-scroll-target="#eight-directions-refined-to-256">4. Eight directions, refined to 256</a></li>
+  <li><a href="#from-the-conch-to-spiral-growth" id="toc-from-the-conch-to-spiral-growth" class="nav-link" data-scroll-target="#from-the-conch-to-spiral-growth">5. From the conch to spiral growth</a>
+  <ul class="collapse">
+  <li><a href="#growth-measured-as-position" id="toc-growth-measured-as-position" class="nav-link" data-scroll-target="#growth-measured-as-position">Growth measured as position</a></li>
+  </ul></li>
+  <li><a href="#moving-reference-where-the-spiral-carries-the-correction" id="toc-moving-reference-where-the-spiral-carries-the-correction" class="nav-link" data-scroll-target="#moving-reference-where-the-spiral-carries-the-correction">6. Moving reference: where the spiral carries the correction</a></li>
+  <li><a href="#the-triangle-correction-on-one-side-equalization-on-the-other" id="toc-the-triangle-correction-on-one-side-equalization-on-the-other" class="nav-link" data-scroll-target="#the-triangle-correction-on-one-side-equalization-on-the-other">7. The triangle: correction on one side, equalization on the other</a></li>
+  <li><a href="#let-the-geometry-determine-the-outcome" id="toc-let-the-geometry-determine-the-outcome" class="nav-link" data-scroll-target="#let-the-geometry-determine-the-outcome">8. Let the geometry determine the outcome</a></li>
+  <li><a href="#a-global-constraint-on-inherited-corrections" id="toc-a-global-constraint-on-inherited-corrections" class="nav-link" data-scroll-target="#a-global-constraint-on-inherited-corrections">9. A global constraint on inherited corrections</a>
+  <ul class="collapse">
+  <li><a href="#the-complete-bhadra-instrument" id="toc-the-complete-bhadra-instrument" class="nav-link" data-scroll-target="#the-complete-bhadra-instrument">The complete Bhadra instrument</a></li>
+  </ul></li>
+  <li><a href="#applying-the-instrument-to-riemann-arithmetic" id="toc-applying-the-instrument-to-riemann-arithmetic" class="nav-link" data-scroll-target="#applying-the-instrument-to-riemann-arithmetic">10. Applying the instrument to Riemann arithmetic</a>
+  <ul class="collapse">
+  <li><a href="#independent-measurement-of-the-two-coordinates" id="toc-independent-measurement-of-the-two-coordinates" class="nav-link" data-scroll-target="#independent-measurement-of-the-two-coordinates">Independent measurement of the two coordinates</a></li>
+  <li><a href="#the-integer-spiral-and-the-moving-reference" id="toc-the-integer-spiral-and-the-moving-reference" class="nav-link" data-scroll-target="#the-integer-spiral-and-the-moving-reference">The integer spiral and the moving reference</a></li>
+  </ul></li>
+  <li><a href="#measure-complete-rotations-before-looking-for-zeros" id="toc-measure-complete-rotations-before-looking-for-zeros" class="nav-link" data-scroll-target="#measure-complete-rotations-before-looking-for-zeros">11. Measure complete rotations before looking for zeros</a></li>
+  <li><a href="#independently-locating-cancellation-points" id="toc-independently-locating-cancellation-points" class="nav-link" data-scroll-target="#independently-locating-cancellation-points">12. Independently locating cancellation points</a></li>
+  <li><a href="#comparison-with-riemann" id="toc-comparison-with-riemann" class="nav-link" data-scroll-target="#comparison-with-riemann">13. Comparison with Riemann</a>
+  <ul class="collapse">
+  <li><a href="#extending-the-measurement-to-larger-rotational-scales" id="toc-extending-the-measurement-to-larger-rotational-scales" class="nav-link" data-scroll-target="#extending-the-measurement-to-larger-rotational-scales">Extending the measurement to larger rotational scales</a></li>
+  </ul></li>
+  <li><a href="#conclusion-geometry-as-a-model-of-cancellation" id="toc-conclusion-geometry-as-a-model-of-cancellation" class="nav-link" data-scroll-target="#conclusion-geometry-as-a-model-of-cancellation">14. Conclusion: geometry as a model of cancellation</a></li>
+  <li><a href="#appendix-reproducible-numerical-measurement" id="toc-appendix-reproducible-numerical-measurement" class="nav-link" data-scroll-target="#appendix-reproducible-numerical-measurement">Appendix: reproducible numerical measurement</a></li>
+  <li><a href="#appendix-b-measurement-at-larger-rotational-scales" id="toc-appendix-b-measurement-at-larger-rotational-scales" class="nav-link" data-scroll-target="#appendix-b-measurement-at-larger-rotational-scales">Appendix B: measurement at larger rotational scales</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content" tabindex="-1">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Spiral Growth, Correction and Cancellation</h1>
+<p class="subtitle lead">A geometry-first model for arithmetic involving spiral growth, with application to Riemann zeros</p>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Manjunath Gowda </p>
+          </div>
+  </div>
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">December 16, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p><a href="bhadra-spiral-assets/Bhadra-Spiral-Growth-Review-Final.pdf">Download the research paper (PDF)</a> · <a href="bhadra-spiral-assets/bhadra_scan.py">Verification program</a> · <a href="bhadra-spiral-assets/bhadra_scale_scan.py">Larger-scale verification</a></p>
+<section id="abstract" class="level2">
+<h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
+<p>We develop a model of cancellation starting from the real and imaginary directions of a plane. The square supplies a measurement instrument, rotation transforms a measurement, and the triangle measures the elongation and remaining displacement. Inspired by our earlier conch construction, we follow successive growth or contraction while carrying the reference point forward. A completed rotation may return to the same angular phase without returning to the initial spatial position. The remaining radial and angular corrections quantify this difference. Cancellation occurs when the accumulated displacement returns to the original reference.</p>
+<p>Only after establishing this geometric framework do we represent it using the alternating integer measurements associated with the Riemann zeta function. A two-coordinate numerical search, with neither the real exponent nor known zero locations fixed, locates six near-closure points in the range of rotational parameters 10 to 40. The measured radial exponents approach one-half, and the rotational measurements agree with the first six zeta zeros to within <span class="math inline">\(6\times10^{-7}\)</span>. Additional independent local searches near rotational parameters 100, 1,000 and 100,000 recover three further closure candidates, with rotational discrepancies below <span class="math inline">\(2.1\times10^{-7}\)</span>. This paper presents a geometric measurement model for arithmetic involving spiral growth, rotation and accumulated correction. The Riemann zeta function serves as a numerical application of the model.</p>
+</section>
+<section id="why-begin-with-geometry" class="level2">
+<h2 class="anchored" data-anchor-id="why-begin-with-geometry">1. Why begin with geometry?</h2>
+<p>The purpose of Bhadra is to understand a mathematical relationship through construction before expressing it through arithmetic. In <a href="https://manjugowda.github.io/bhadra/triangle-to-circle.html">From Triangle to Circle</a>, successively rotated squares supplied measurements of a circle. In <a href="https://manjugowda.github.io/bhadra/bhadra-002.html">Proportionality and Transformation</a>, triangles transferred measurements between different scales. In <a href="https://manjugowda.github.io/bhadra/bhadra-ardhaccheda.html">Ardhaccheda — Positional Computation</a>, powers of two allowed multiplication to be measured through the addition of positions.</p>
+<p>The present investigation brings these ideas together. We ask how a geometric measurement grows, rotates, carries a correction and eventually cancels. The zero is not an input to the construction. It is the outcome we measure. The Riemann comparison is introduced after the reader has developed this instrument.</p>
+</section>
+<section id="the-real-and-imaginary-plane-two-perpendicular-directions" class="level2">
+<h2 class="anchored" data-anchor-id="the-real-and-imaginary-plane-two-perpendicular-directions">2. The real and imaginary plane: two perpendicular directions</h2>
+<p>Draw a horizontal line through an origin <span class="math inline">\(O\)</span>. This is the real direction; positive and negative real measurements extend on either side without bound. Draw a vertical line perpendicular to the first. This is the imaginary direction, where the unit measurement is denoted by <span class="math inline">\(i\)</span>. A point <span class="math inline">\(Z=a+ib\)</span> combines a signed horizontal measurement <span class="math inline">\(a\)</span> and a signed vertical measurement <span class="math inline">\(b\)</span>. The point <span class="math inline">\(1+ik\)</span> lies one unit to the right of the imaginary axis, with height <span class="math inline">\(k\)</span>.</p>
+<p>The triangle formed by the two measurements and the origin determines the length and direction of <span class="math inline">\(Z\)</span>. The diagonal length is <span class="math inline">\(\sqrt{a^2+b^2}\)</span>. When the two perpendicular measurements are equal in magnitude, their triangle is isosceles; for positive equal measurements its diagonal makes a 45-degree angle with each side. The diagonal is elongated by a factor <span class="math inline">\(\sqrt{2}\)</span>. Equalization here means equality of the two measured lengths, not a requirement that every point have equal components.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/plane_square.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>The complex plane supplies perpendicular measurements. Rotating the vector by a right angle supplies the second side of a square.</figcaption>
+</figure>
+</div>
+<section id="rotation-produces-the-square" class="level3">
+<h3 class="anchored" data-anchor-id="rotation-produces-the-square">Rotation produces the square</h3>
+<p>Start with any nonzero <span class="math inline">\(Z\)</span>, not necessarily on a coordinate axis. Turn its measurement through a right angle while preserving its length. The rotated measurement is <span class="math inline">\(iZ\)</span>. Placing the two equal perpendicular measurements at a common starting point, then completing their parallelogram, produces a square. Its vertices are <span class="math inline">\(O\)</span>, <span class="math inline">\(Z\)</span>, <span class="math inline">\(Z+iZ\)</span> and <span class="math inline">\(iZ\)</span>.</p>
+<p>Arithmetic records what the construction has already done: <span class="math inline">\(i(a+ib)=-b+ia\)</span>. The second measurement exchanges the two perpendicular components and reverses one of their signs. The square diagonal is their sum. Repeating a quarter-turn four times returns the original direction; the angular measurement accumulates even though the orientation repeats. This is the first instance of a transformation whose arithmetic records successive geometry.</p>
+</section>
+</section>
+<section id="equalization-and-elongation-what-the-square-actually-measures" class="level2">
+<h2 class="anchored" data-anchor-id="equalization-and-elongation-what-the-square-actually-measures">3. Equalization and elongation: what the square actually measures</h2>
+<p>Consider <span class="math inline">\(Z=2+i\)</span>. Its perpendicular copy is <span class="math inline">\(-1+2i\)</span>. The diagonal of the constructed square is <span class="math inline">\(1+3i\)</span>. The horizontal measurement decreases by one, while the vertical measurement becomes three. The two components of the diagonal therefore record a difference and a sum. This is true even when the original components are unequal.</p>
+<p>Now choose <span class="math inline">\(Z=1+i\)</span>. Its perpendicular copy is <span class="math inline">\(-1+i\)</span>. The horizontal measurements cancel, and the vertical measurements combine to produce <span class="math inline">\(2i\)</span>. The disappearance of the horizontal component is an observable result of equalization. The diagonal itself has not disappeared. This distinction is important: equalization of one component is not yet complete cancellation of the whole displacement.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/equalization.png" class="img-fluid figure-img" style="width:94.0%"></p>
+<figcaption>Difference and sum measured using the same square construction. The red dashed segment marks the horizontal difference.</figcaption>
+</figure>
+</div>
+<p>In arithmetic, both examples are instances of the same geometric instrument:</p>
+<p><span class="math display">\[Z+iZ=(a-b)+i(a+b).\]</span></p>
+<p>The difference measures the imbalance between perpendicular components. The sum measures their combined signed extent. The operation also rotates <span class="math inline">\(Z\)</span> by 45 degrees relative to its own direction and elongates it by <span class="math inline">\(\sqrt2\)</span>. The absolute orientation of that diagonal depends on the initial measurement. We do not prescribe a 45-degree direction for the spiral or its cancellation points.</p>
+<section id="why-the-square-is-an-instrument-not-a-restriction" class="level3">
+<h3 class="anchored" data-anchor-id="why-the-square-is-an-instrument-not-a-restriction">Why the square is an instrument, not a restriction</h3>
+<p>The square supplies equal-length perpendicular sides, diagonals and a transferable scale. A rectangle can retain a square reference inside it while recording extra length along a chosen direction. A triangle measures the displacement between the square’s reference and the extended measurement. These operations let us describe growth without changing the fundamental instrument.</p>
+</section>
+</section>
+<section id="eight-directions-refined-to-256" class="level2">
+<h2 class="anchored" data-anchor-id="eight-directions-refined-to-256">4. Eight directions, refined to 256</h2>
+<p>Place a square of half-side one around its center. From the center, the four perpendicular rays meet the edge midpoints at distance one. The four diagonal rays meet the vertices at distance <span class="math inline">\(\sqrt2\)</span>. Thus the square supplies four edge-midpoint intersections and four corner intersections, forming eight equally spaced angular directions. The triangle provides the relationship between their different radial lengths.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/directions.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Eight directions from the square, and a refined circular scale with 256 measurement directions.</figcaption>
+</figure>
+</div>
+<p>Subdivide the angular intervals successively. The instrument can now measure growth in increasingly fine directions, while the underlying square and triangle relationships remain unchanged.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Directions</th>
+<th style="text-align: right;">Angular interval</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">45 degrees</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">16</td>
+<td style="text-align: right;">22.5 degrees</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">11.25 degrees</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">64</td>
+<td style="text-align: right;">5.625 degrees</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">128</td>
+<td style="text-align: right;">2.8125 degrees</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">256</td>
+<td style="text-align: right;">1.40625 degrees</td>
+</tr>
+</tbody>
+</table>
+<p>A measurement at direction 21 of a zero-indexed 256-division circle has angle 29.53125 degrees. Its opposite is direction 149, exactly half a revolution away. Equal measurements in those two directions cancel. The same is true for any other pair of opposite directions, and for angles between the marked divisions. The grid is a ruler for angles, not a law that limits movement.</p>
+<p>Throughout this paper we retain full angular precision in computation. The 256 directions provide the geometric reference used to interpret the measurements; quantizing each vector to the nearest division would introduce an additional approximation.</p>
+</section>
+<section id="from-the-conch-to-spiral-growth" class="level2">
+<h2 class="anchored" data-anchor-id="from-the-conch-to-spiral-growth">5. From the conch to spiral growth</h2>
+<p>Our earlier conch investigation considered growth through successive curved measurements and displaced references. The important idea was to separate a change of direction from a change of extent, then carry their correction into the next measurement. A growing conch motivates this construction; the following idealized spiral is not a reconstruction of a particular historical shell formula.</p>
+<p>Begin with the square as an instrument at a chosen position. Extend one side along the current growth direction. The rectangle now contains the original square and an additional strip recording the growth. If the original side is two units and the extended side is three, the extra measurement is one unit. In the anchored construction illustrated below, the center of the rectangle moves by one-half unit. This displacement is a consequence of which edge was held fixed, not an independent movement assigned at random.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/elongation.png" class="img-fluid figure-img" style="width:86.0%"></p>
+<figcaption>A square supplies a reference inside an elongated rectangle; repeated rotation and scaling trace a spiral through corresponding corners.</figcaption>
+</figure>
+</div>
+<p>Now rotate the measurement instrument and transfer the growth to the new direction. Each subsequent position inherits the previous geometry. The square does not become the spiral; rather, it measures its direction and extent at each stage. When the angular intervals are refined, the successive positions can describe a smoother curve.</p>
+<section id="growth-measured-as-position" class="level3">
+<h3 class="anchored" data-anchor-id="growth-measured-as-position">Growth measured as position</h3>
+<p>Our Ardhaccheda investigation illustrated how multiplying powers of two becomes addition of their positions: <span class="math inline">\(2^3\cdot2^5=2^8\)</span>. The same principle applies to a repeated growth factor. If a measurement is enlarged by a factor <span class="math inline">\(q\)</span> at each stage, the sequence of lengths is <span class="math inline">\(1,q,q^2,\ldots\)</span>. Its logarithmic positions form an additive progression. Reversing the transformation uses the reciprocal factor. A complex transformation combines the radial change and the change of angular direction.</p>
+<p>This explains why we do not need to choose between additive positional measurement and multiplicative growth. They can describe the same transformation in different coordinates. It does not imply that all curves produced by additive and multiplicative radial rules are identical in ordinary space.</p>
+</section>
+</section>
+<section id="moving-reference-where-the-spiral-carries-the-correction" class="level2">
+<h2 class="anchored" data-anchor-id="moving-reference-where-the-spiral-carries-the-correction">6. Moving reference: where the spiral carries the correction</h2>
+<p>The distinction between a local reference and the global reference is essential. Start a displacement at <span class="math inline">\(O_0\)</span>. Its endpoint is <span class="math inline">\(O_1\)</span>, from which the next measurement begins. After the next displacement the local reference becomes <span class="math inline">\(O_2\)</span>. At no stage do we forget <span class="math inline">\(O_0\)</span>. The position of the current reference relative to <span class="math inline">\(O_0\)</span> is the accumulated displacement.</p>
+<p>For a simple example, choose eight directions separated by 45 degrees and let the length grow by a fixed positive factor at each step. If the lengths were identical, the eight successive displacements would form a closed regular octagon. With growth, the later opposing measurements are longer than the earlier ones. The path does not quite close. Its endpoint becomes the local origin for the next revolution.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/moving_origins.png" class="img-fluid figure-img" style="width:96.0%"></p>
+<figcaption>Four complete revolutions of an eight-direction progression. Each color is one revolution; red points mark the successive local origins. The growth per revolution is 1.57 in A and its reciprocal in B.</figcaption>
+</figure>
+</div>
+<p>In the example, every revolution repeats the same internal geometric pattern at a different scale. The full-turn residuals consequently retain their direction. Their sizes increase in the expansion case and decrease in the contraction case. The local origin moves, even though the original origin remains the reference against which global displacement is measured.</p>
+<p>We distinguish three operations: rotation changes direction, elongation changes scale, and displacement carries the reference forward. Completing a revolution restores the angular phase of the measurement; it need not restore its spatial position. The remaining displacement is the correction we carry into the next revolution.</p>
+<p>This figure uses a constant factor to make the inherited geometry visible. The later integer-vector construction has a varying radial ratio and angular step, both determined by the integer progression. We do not introduce independently selected or random corrections.</p>
+</section>
+<section id="the-triangle-correction-on-one-side-equalization-on-the-other" class="level2">
+<h2 class="anchored" data-anchor-id="the-triangle-correction-on-one-side-equalization-on-the-other">7. The triangle: correction on one side, equalization on the other</h2>
+<p>Take a displacement of length <span class="math inline">\(A\)</span> from the original reference. The next displacement has length <span class="math inline">\(B\)</span> and points nearly opposite to the first. Join its beginning to the previous endpoint. The triangle formed by these two measurements and the line from the original reference to the final point measures the remaining displacement <span class="math inline">\(R\)</span>.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/cancellation_triangle.png" class="img-fluid figure-img" style="width:65.0%"></p>
+<figcaption>The first displacement, the incoming correction and their resultant. The angle between the incoming correction and exact opposition is epsilon.</figcaption>
+</figure>
+</div>
+<p>If the incoming measurement were exactly opposite to the first, only their difference in length would remain. If their lengths were identical but their directions missed opposition, an angular residual would remain. For the general triangle both contributions are present. By the law of cosines, or by resolving the displacement into two perpendicular components, the residual is measured by</p>
+<p><span class="math display">\[R^2=\underbrace{(A-B)^2}_{\text{radial difference}}+\underbrace{4AB\sin^2(\epsilon/2)}_{\text{angular difference}}.\]</span></p>
+<p>Neither term is negative. Two nonzero measurements therefore cancel completely precisely when their lengths equalize and their directions oppose one another. This is a geometric result, independent of the absolute direction of the first measurement.</p>
+<p>For example, take <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=0.8\)</span>, and an angular departure from opposition of 30 degrees. The radial difference is 0.2. The angular contribution expressed as a length is approximately 0.463. The remaining diagonal measurement is approximately 0.504. If we correct only the angle, 0.2 remains. If we equalize only the lengths, an angular residual remains. Correct both, and the two measurements close.</p>
+<p>The same instrument measures the distance between successive accumulated reference points. If their radial distances from <span class="math inline">\(O_0\)</span> are <span class="math inline">\(r_1,r_2\)</span> and their angular separation is <span class="math inline">\(\Delta\theta\)</span>, the distance between them is</p>
+<p><span class="math display">\[D^2=(r_1-r_2)^2+4r_1r_2\sin^2(\Delta\theta/2).\]</span></p>
+<p>The first triangle measures cancellation between two displacements. The second measures correction between two positions. We use both, retaining their directions, rather than adding residual lengths alone.</p>
+</section>
+<section id="let-the-geometry-determine-the-outcome" class="level2">
+<h2 class="anchored" data-anchor-id="let-the-geometry-determine-the-outcome">8. Let the geometry determine the outcome</h2>
+<p>The preceding constructions now form one continuous measurement procedure. Begin with an arbitrary point on the complex plane. Do not select an equalized point merely because it is expected to cancel. Let the chosen growth and rotation rule determine the successive measurements.</p>
+<p><strong>The operational sequence</strong></p>
+<ol type="1">
+<li><strong>Choose the initial measurement <span class="math inline">\(Z\)</span>.</strong> Record its two perpendicular components and the initial reference <span class="math inline">\(O_0\)</span>.</li>
+<li><strong>Rotate and elongate.</strong> Transfer the current measurement to the next angular position and scale according to the inherited growth or contraction rule.</li>
+<li><strong>Measure the triangular correction.</strong> Record the difference in radial extent and the angular offset, preserving the direction of the resultant.</li>
+<li><strong>Carry the reference forward.</strong> Place the next displacement at the current endpoint; retain its position relative to <span class="math inline">\(O_0\)</span>.</li>
+<li><strong>Complete the rotation.</strong> At a corresponding angular phase, compare the new reference with the previous full-turn reference.</li>
+<li><strong>Measure accumulated residual from the initial origin.</strong> If a residual remains, continue the same procedure. If the displacement returns to the initial origin, closure has occurred. For an infinite contracting progression, closure means its endpoint tends to that origin.</li>
+</ol>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/closure.png" class="img-fluid figure-img" style="width:95.0%"></p>
+<figcaption>Two possible limiting outcomes, shown schematically. The same measurement instrument distinguishes a spiral approaching the initial reference from a spiral approaching a displaced point.</figcaption>
+</figure>
+</div>
+<p>The spiral’s growth and rotations determine its accumulated displacement. Its limiting point is an outcome, not another independent input. Contraction of successive corrections does not alone establish closure; the remaining distance must be measured from the original reference, not from the newest local origin. Where closure occurs we measure the coordinates associated with it. We do not impose a direction or require closure at every point.</p>
+</section>
+<section id="a-global-constraint-on-inherited-corrections" class="level2">
+<h2 class="anchored" data-anchor-id="a-global-constraint-on-inherited-corrections">9. A global constraint on inherited corrections</h2>
+<p>Our square instrument allows opposite directions to be paired after a complete revolution. For eight equally spaced directions, compare the first measurement with the fifth, the second with the sixth, and so on. During consistent radial expansion, every later opposing measurement is at least as long as its earlier partner. Their residuals therefore point into a common half-plane. During consistent contraction the signs reverse, but the corresponding residuals still occupy a common half-plane.</p>
+<p>This observation does not depend on choosing a particular absolute direction. Nor does it require a constant growth factor. For 256 directions there are 128 opposing pairs. Provided all paired radial differences have the same sign, every nonzero residual has a positive projection onto the central direction of that half-plane. Adding positive projections cannot produce zero. Therefore complete closure within this ordered family requires equality of all opposing pairs.</p>
+<p>More precisely, for <span class="math inline">\(2m\)</span> equally spaced directions with measured lengths <span class="math inline">\(a_j\)</span>, pairing opposite directions and projecting onto the common central ray gives the bound</p>
+<p><span class="math display">\[R\geq\sin\left(\frac{\pi}{2m}\right)\sum_{j=0}^{m-1}|a_j-a_{j+m}|.\]</span></p>
+<p>The bound is independent of the orientation of the instrument. For any finite number of divisions the sine factor is positive, so the accumulated residual cannot vanish unless all paired differences vanish. This is a global statement over a full rotation under the stated ordering. Across rotations sharing a common projection direction, their positive projected displacements accumulate. The bound applies when the stated ordering holds.</p>
+<section id="the-complete-bhadra-instrument" class="level3">
+<h3 class="anchored" data-anchor-id="the-complete-bhadra-instrument">The complete Bhadra instrument</h3>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Principle</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Initial point on complex plane</td>
+<td>Establishes the measurement coordinates</td>
+</tr>
+<tr class="even">
+<td>Square</td>
+<td>Measures perpendicular relationships and directions</td>
+</tr>
+<tr class="odd">
+<td>Rotation</td>
+<td>Transforms direction</td>
+</tr>
+<tr class="even">
+<td>Elongation</td>
+<td>Measures growth or contraction</td>
+</tr>
+<tr class="odd">
+<td>Triangle</td>
+<td>Measures radial and angular correction</td>
+</tr>
+<tr class="even">
+<td>Moving origin</td>
+<td>Carries accumulated correction</td>
+</tr>
+<tr class="odd">
+<td>Initial origin</td>
+<td>Measures global closure</td>
+</tr>
+<tr class="even">
+<td>Zero residual</td>
+<td>Complete cancellation</td>
+</tr>
+</tbody>
+</table>
+<p>This completes the geometric framework. We now use the same instrument to measure a particular arithmetic progression.</p>
+</section>
+</section>
+<section id="applying-the-instrument-to-riemann-arithmetic" class="level2">
+<h2 class="anchored" data-anchor-id="applying-the-instrument-to-riemann-arithmetic">10. Applying the instrument to Riemann arithmetic</h2>
+<p>Riemann’s zeta function is a function of a complex input <span class="math inline">\(s=\sigma+it\)</span>. Its nontrivial zeros are the inputs in the critical strip <span class="math inline">\(0&lt;\sigma&lt;1\)</span> for which the function vanishes. The Riemann hypothesis states that every such zero has real coordinate <span class="math inline">\(\sigma=1/2\)</span>. We are interested in interpreting the zeros as geometric closure events, and in exploring why the observed closures exhibit equalization.</p>
+<section id="independent-measurement-of-the-two-coordinates" class="level3">
+<h3 class="anchored" data-anchor-id="independent-measurement-of-the-two-coordinates">Independent measurement of the two coordinates</h3>
+<p>Return to the square transformation from Section 3. We choose a coordinate translation and scaling that places the center of the critical strip at zero difference in our square coordinates:</p>
+<p><span class="math display">\[s=\frac{1+Z+iZ}{2},\qquad \sigma=\frac{1+a-b}{2},\qquad t=\frac{a+b}{2}.\]</span></p>
+<p>The difference of the perpendicular measurements determines the radial exponent, and their sum determines the rotational parameter. This is an invertible change of coordinates, not a constraint. In particular <span class="math inline">\(a=b\)</span> corresponds to <span class="math inline">\(\sigma=1/2\)</span> by construction of the coordinate system; whether a closure occurs there must be measured separately. The search below allows both coordinates to vary.</p>
+</section>
+<section id="the-integer-spiral-and-the-moving-reference" class="level3">
+<h3 class="anchored" data-anchor-id="the-integer-spiral-and-the-moving-reference">The integer spiral and the moving reference</h3>
+<p>Each integer <span class="math inline">\(n\)</span> supplies a vector of length <span class="math inline">\(n^{-\sigma}\)</span> with angle <span class="math inline">\(-t\log n\)</span>. Moving from one integer to the next transfers the radial measurement by the factor <span class="math inline">\((n/(n+1))^\sigma\)</span> and the direction by <span class="math inline">\(-t\log((n+1)/n)\)</span>. The two corrections inherit the same logarithmic step. The continuous curve traced by the vector tips is a logarithmic spiral for nonzero <span class="math inline">\(t\)</span>; the accumulated path formed by adding those vectors is a separate geometric object.</p>
+<p>To obtain a convergent displacement in the critical strip we take an additional half-turn for the even integer vectors. Place them head to tail starting at <span class="math inline">\(O_0=0\)</span>. For example, the first displacement is one unit along the real direction; the second is the opposite of the vector at integer two. The third starts from the endpoint of those two, and so on. The local reference after <span class="math inline">\(N\)</span> measurements is</p>
+<p><span class="math display">\[P_N=\sum_{n=1}^{N}(-1)^{n-1}n^{-\sigma}\bigl(\cos(t\log n)-i\sin(t\log n)\bigr).\]</span></p>
+<p>The construction is directly determined by the input coordinates, and the initial origin is never reset. The alternating series converges for <span class="math inline">\(\sigma&gt;0\)</span> (pairing consecutive terms yields a convergent sequence of pair differences). Its limit is the Dirichlet eta function. We will compare this with the zeta function after measuring closure.</p>
+</section>
+</section>
+<section id="measure-complete-rotations-before-looking-for-zeros" class="level2">
+<h2 class="anchored" data-anchor-id="measure-complete-rotations-before-looking-for-zeros">11. Measure complete rotations before looking for zeros</h2>
+<p>On the underlying logarithmic spiral, corresponding angular phases occur when the integer parameter increases by a factor <span class="math inline">\(\exp(2\pi/|t|)\)</span>. These positions are generally not integers. We use the nearest even integer as the measurement boundary so that complete alternating pairs are retained. The triangle measures the actual accumulated reference at each boundary; we do not assume that it has the same direction as the underlying individual vector.</p>
+<p>The following experiment uses the first known rotational value, solely to illustrate the measurement before undertaking the independent search. At <span class="math inline">\(t\approx14.13472514\)</span>, take three radial exponents, 0.4, 0.5 and 0.6. Compute successive accumulated vector positions and measure their distance from the original origin after each of the selected full-turn indices.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/actual_paths.png" class="img-fluid figure-img" style="width:96.0%"></p>
+<figcaption>Computed reference positions and residual lengths at full-turn indices 8, 12, 16, 20, 24 and 28. All paths converge; only the central example approaches the original origin.</figcaption>
+</figure>
+</div>
+<p>The observed difference is fundamental. All three progressions contract, but their accumulated references need not return to the same point. The triangle and the fixed original reference distinguish shrinking corrections from actual cancellation.</p>
+<p>To estimate where the accumulated path is heading without explicitly summing infinitely many vectors, take the last two corresponding references <span class="math inline">\(A=P_{n_1}\)</span> and <span class="math inline">\(B=P_{n_2}\)</span>. If their inherited contraction and rotation is represented by the complex factor <span class="math inline">\(q=(n_2/n_1)^{-\sigma-it}\)</span>, extrapolation of a repeated similar displacement gives the approximate endpoint</p>
+<p><span class="math display">\[C\approx\frac{B-qA}{1-q}.\]</span></p>
+<p>This is a numerical measurement approximation, not an identity for the accumulated integer path. It permits a search for candidates while keeping the same geometric instrument. It is derived from <span class="math inline">\(B-C\approx q(A-C)\)</span>, the similarity of two successive reference displacements from the eventual endpoint. Its accuracy must be checked numerically.</p>
+</section>
+<section id="independently-locating-cancellation-points" class="level2">
+<h2 class="anchored" data-anchor-id="independently-locating-cancellation-points">12. Independently locating cancellation points</h2>
+<p>The main experiment does not supply known zero positions. It scans both radial and rotational coordinates, using the square-coordinate map of Section 10. The starting grid is <span class="math inline">\(\sigma=0.1,0.2,\ldots,0.9\)</span> and <span class="math inline">\(t=10,10.1,\ldots,40\)</span>. This gives 2,709 measurements. At each grid point at most 65,536 integer vectors are accumulated. The last two full-turn boundaries provide the endpoint estimate <span class="math inline">\(C\)</span>. Local minima of the measured distance <span class="math inline">\(|C|\)</span> seed a two-variable numerical refinement of the real and imaginary components of <span class="math inline">\(C\)</span>.</p>
+<p>The two coordinates are permitted to move independently in the refinement. Only after finding candidate closures do we compare them with zeta zeros. The following is the output of a fresh execution of the program on December 16, 2026, reproduced for this expanded review manuscript.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Candidate</th>
+<th style="text-align: right;">Radial measurement</th>
+<th style="text-align: right;">Rotational measurement</th>
+<th style="text-align: right;">Estimated residual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0.499999984566</td>
+<td style="text-align: right;">14.134725733521</td>
+<td style="text-align: right;">2.47e-14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.500000162848</td>
+<td style="text-align: right;">21.022039953438</td>
+<td style="text-align: right;">2.69e-14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">0.499999754550</td>
+<td style="text-align: right;">25.010857911578</td>
+<td style="text-align: right;">1.60e-13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">0.500000003831</td>
+<td style="text-align: right;">30.424876589424</td>
+<td style="text-align: right;">1.62e-13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">0.500000034194</td>
+<td style="text-align: right;">32.935061971528</td>
+<td style="text-align: right;">1.02e-13</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0.500000577196</td>
+<td style="text-align: right;">37.586178412713</td>
+<td style="text-align: right;">1.50e-13</td>
+</tr>
+</tbody>
+</table>
+<p>All six candidates exhibit near-equalization. The maximum deviation of the radial coordinate from one-half is <span class="math inline">\(5.78\times10^{-7}\)</span>. The tiny residuals are those of the approximate endpoint model; they do not certify an equally tiny error in the limiting series. The finite grid and local refinement do not certify that all zeros in the region have been located.</p>
+</section>
+<section id="comparison-with-riemann" class="level2">
+<h2 class="anchored" data-anchor-id="comparison-with-riemann">13. Comparison with Riemann</h2>
+<p>The exact link between the geometric closure and Riemann arithmetic is supplied by the alternating representation:</p>
+<p><span class="math display">\[\eta(s)=(1-2^{1-s})\zeta(s).\]</span></p>
+<p>For <span class="math inline">\(0&lt;\sigma&lt;1\)</span>, the multiplicative factor is nonzero. Consequently, the exact return of the accumulated alternating measurements to the original origin is equivalent to a zero of the zeta function in that strip. The vector construction provides a geometric interpretation of this cancellation. The equality is not a new independent definition of a different function: it uses the same underlying arithmetic, expressed through successive displacements.</p>
+<p>The numerical comparison below evaluates the Riemann zeros only after the geometric candidate search. No known zero locations were supplied to seed the search.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">No.</th>
+<th style="text-align: right;">Bhadra rotational measurement</th>
+<th style="text-align: right;">Riemann zero (imaginary part)</th>
+<th style="text-align: right;">Absolute discrepancy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">14.134725733521</td>
+<td style="text-align: right;">14.134725141735</td>
+<td style="text-align: right;">5.92e-7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">21.022039953438</td>
+<td style="text-align: right;">21.022039638772</td>
+<td style="text-align: right;">3.15e-7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">25.010857911578</td>
+<td style="text-align: right;">25.010857580146</td>
+<td style="text-align: right;">3.31e-7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">30.424876589424</td>
+<td style="text-align: right;">30.424876125860</td>
+<td style="text-align: right;">4.64e-7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">32.935061971528</td>
+<td style="text-align: right;">32.935061587739</td>
+<td style="text-align: right;">3.84e-7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">37.586178412713</td>
+<td style="text-align: right;">37.586178158826</td>
+<td style="text-align: right;">2.54e-7</td>
+</tr>
+</tbody>
+</table>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/comparison.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>The measured closure candidates align with the first six Riemann zeros at the displayed scale.</figcaption>
+</figure>
+</div>
+<p>The result supports the proposed geometric interpretation: the observed cancellation locations can be recovered by following the alternating integer displacements and measuring their eventual closure. Near-equalization emerges numerically without fixing the radial coordinate during the candidate refinement.</p>
+<section id="extending-the-measurement-to-larger-rotational-scales" class="level3">
+<h3 class="anchored" data-anchor-id="extending-the-measurement-to-larger-rotational-scales">Extending the measurement to larger rotational scales</h3>
+<p>The same square and triangle measure the progression at larger rotational parameters; no new geometry is needed. To test this, we selected three search windows independently of the known zero locations: <span class="math inline">\([98,102]\)</span>, <span class="math inline">\([998,1002]\)</span> and <span class="math inline">\([99998,100002]\)</span>. Within each window we varied both radial and rotational coordinates. The initial grid used four radial measurements (0.2, 0.4, 0.6 and 0.8) and 81 rotational measurements spaced by 0.05. We refined local minima in both coordinates and selected the near-closure candidate closest to the center of each window.</p>
+<p>At larger rotational scales, the two reference points are separated by multiple rotations, rather than only one rotation. Their even integer indices are selected at approximately corresponding phases of the window center; the actual complex correction between them retains the radial and angular difference at each tested point. We increase the number of successive alternating integer vectors during refinement. The same geometric endpoint estimate of Section 12 is used throughout.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Target scale</th>
+<th style="text-align: right;">Measured radial coordinate</th>
+<th style="text-align: right;">Bhadra rotational measurement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">0.499999990883</td>
+<td style="text-align: right;">98.831194212192</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">0.499999996443</td>
+<td style="text-align: right;">999.791571639464</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">0.500000163185</td>
+<td style="text-align: right;">99999.700948384880</td>
+</tr>
+</tbody>
+</table>
+<p>Only after the candidate search were the corresponding Riemann values computed, using mpmath’s zeta function for the first two cases and its Riemann–Siegel Z-function for the third.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Target scale</th>
+<th style="text-align: right;">Riemann rotational measurement</th>
+<th style="text-align: right;">Absolute discrepancy</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">98.831194218194</td>
+<td style="text-align: right;"><span class="math inline">\(6.00\times10^{-9}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">999.791571557413</td>
+<td style="text-align: right;"><span class="math inline">\(8.21\times10^{-8}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">99999.700948588188</td>
+<td style="text-align: right;"><span class="math inline">\(2.03\times10^{-7}\)</span></td>
+</tr>
+</tbody>
+</table>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Target scale</th>
+<th style="text-align: right;">Final integer vectors</th>
+<th style="text-align: right;">Approx. endpoint residual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">1,048,576</td>
+<td style="text-align: right;"><span class="math inline">\(1.81\times10^{-13}\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1,000</td>
+<td style="text-align: right;">1,048,576</td>
+<td style="text-align: right;"><span class="math inline">\(2.74\times10^{-12}\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">100,000</td>
+<td style="text-align: right;">4,194,304</td>
+<td style="text-align: right;"><span class="math inline">\(6.67\times10^{-7}\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The three measured radial coordinates approach one-half without fixing that coordinate in the search. The largest rotational discrepancy in these three experiments is approximately <span class="math inline">\(2.03\times10^{-7}\)</span>. At 100,000, the computed endpoint is less precise owing to finite-vector extrapolation and floating-point phase sensitivity; the table reports the actual residual rather than declaring exact closure. These are three selected local searches, not an enumeration of all cancellation points between 40 and 100,000. The comparison illustrates how the same instrument extends across rotational scales.</p>
+</section>
+</section>
+<section id="conclusion-geometry-as-a-model-of-cancellation" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion-geometry-as-a-model-of-cancellation">14. Conclusion: geometry as a model of cancellation</h2>
+<p>Bhadra begins with a perpendicular measurement, uses the square to rotate and elongate it, then uses the triangle to measure differences. The conch-inspired progression carries the correction forward, the spiral records the growth or contraction, and the initial origin supplies the reference for global closure. These are the same operations at every stage. The geometry determines the accumulated displacement; the arithmetic records it.</p>
+<p>The exact correspondence of alternating-vector closure with zeta zeros and the nine measured cancellation candidates motivate a geometric explanation of the observed critical-line equalization. The conditional global constraint in Section 9 identifies a mechanism by which ordered corrections cannot cancel unless their opposing lengths equalize. The purpose of the model is to measure arithmetic progressions that exhibit spiral growth or contraction through the same geometric instrument: the square measures direction and scale, the triangle measures corrections, and the moving reference retains the accumulated displacement. Closure is measured from the initial origin. The numerical comparison with Riemann illustrates this application; the construction and its reproducible measurements are presented for the reader’s interpretation.</p>
+<p><strong>Acknowledgment.</strong> The geometry-first research direction and conceptual development are by Manjunath Gowda. Developed in collaboration with ChatGPT, which assisted with mathematical formulation, numerical computation, illustrations and preparation of the manuscript.</p>
+<p><strong>References.</strong> Bhadra: the three earlier papers linked in Section 1; <a href="https://dlmf.nist.gov/25">NIST DLMF, Chapter 25: Zeta and Related Functions</a>; <a href="https://mpmath.org/doc/current/functions/zeta.html">mpmath zeta function documentation</a>.</p>
+</section>
+<section id="appendix-reproducible-numerical-measurement" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-reproducible-numerical-measurement">Appendix: reproducible numerical measurement</h2>
+<p>Install NumPy, SciPy and mpmath. The program first constructs the vector endpoints, scans the two-coordinate grid and refines the candidates. Only the comparison at the end calls the Riemann zero routine. It uses full angular precision. The endpoint estimate and integer phase boundaries are approximate, as explained in Section 11.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> root</span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mpmath <span class="im">as</span> mp</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="co"># Direct vectors; two complete-phase samples at even integer boundaries.</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>N<span class="op">=</span><span class="dv">65536</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>n<span class="op">=</span>np.arange(<span class="dv">1</span>,N<span class="op">+</span><span class="dv">1</span>,dtype<span class="op">=</span><span class="bu">float</span>)<span class="op">;</span> l<span class="op">=</span>np.log(n)<span class="op">;</span> sign<span class="op">=</span>np.where(n<span class="op">%</span><span class="dv">2</span><span class="op">==</span><span class="dv">1</span>,<span class="fl">1.</span>,<span class="op">-</span><span class="fl">1.</span>)</span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> endpoint(sigma,t):</span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>    <span class="co"># Last two full turns of the underlying logarithmic rotation.</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>    k<span class="op">=</span><span class="bu">int</span>(t<span class="op">*</span>np.log(N)<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi))<span class="op">;</span> k<span class="op">=</span><span class="bu">max</span>(k,<span class="dv">1</span>)</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>    b<span class="op">=</span><span class="bu">min</span>(N,<span class="dv">2</span><span class="op">*</span><span class="bu">round</span>(np.exp(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>k<span class="op">/</span>t)<span class="op">/</span><span class="dv">2</span>))<span class="op">;</span> a<span class="op">=</span><span class="bu">max</span>(<span class="dv">2</span>,<span class="dv">2</span><span class="op">*</span><span class="bu">round</span>(np.exp(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>(k<span class="op">-</span><span class="dv">1</span>)<span class="op">/</span>t)<span class="op">/</span><span class="dv">2</span>))</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> a<span class="op">&gt;=</span>b: a<span class="op">=</span>b<span class="op">//</span><span class="dv">2</span><span class="op">//</span><span class="dv">2</span><span class="op">*</span><span class="dv">2</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>    v<span class="op">=</span>sign[:b]<span class="op">*</span>np.exp((<span class="op">-</span>sigma<span class="op">-</span><span class="ot">1j</span><span class="op">*</span>t)<span class="op">*</span>l[:b])<span class="op">;</span> A<span class="op">=</span>np.<span class="bu">sum</span>(v[:a])<span class="op">;</span> B<span class="op">=</span>np.<span class="bu">sum</span>(v)</span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>    q<span class="op">=</span>np.exp((<span class="op">-</span>sigma<span class="op">-</span><span class="ot">1j</span><span class="op">*</span>t)<span class="op">*</span>np.log(b<span class="op">/</span>a))<span class="op">;</span> <span class="cf">return</span> (B<span class="op">-</span>q<span class="op">*</span>A)<span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>q)</span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(x):</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>    s,t<span class="op">=</span>x</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> (<span class="fl">0.01</span><span class="op">&lt;</span>s<span class="op">&lt;</span><span class="fl">0.99</span> <span class="kw">and</span> <span class="dv">1</span><span class="op">&lt;</span>t<span class="op">&lt;</span><span class="dv">42</span>): <span class="cf">return</span> [<span class="dv">10</span><span class="op">+</span>s,<span class="dv">10</span><span class="op">+</span>t]</span>
+<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a>    z<span class="op">=</span>endpoint(s,t)<span class="op">;</span><span class="cf">return</span> [z.real,z.imag]</span>
+<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="co"># coarse scan; candidates by local minima in 2D, then refine both variables</span></span>
+<span id="cb1-19"><a href="#cb1-19" aria-hidden="true" tabindex="-1"></a>ss<span class="op">=</span>np.arange(<span class="fl">.1</span>,<span class="dv">1</span>,<span class="fl">.1</span>)<span class="op">;</span> ts<span class="op">=</span>np.arange(<span class="dv">10</span>,<span class="fl">40.001</span>,<span class="fl">.1</span>)</span>
+<span id="cb1-20"><a href="#cb1-20" aria-hidden="true" tabindex="-1"></a>V<span class="op">=</span>np.array([[<span class="bu">abs</span>(endpoint(s,t)) <span class="cf">for</span> t <span class="kw">in</span> ts] <span class="cf">for</span> s <span class="kw">in</span> ss])<span class="op">;</span> candidates<span class="op">=</span>[]</span>
+<span id="cb1-21"><a href="#cb1-21" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="bu">len</span>(ss)<span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb1-22"><a href="#cb1-22" aria-hidden="true" tabindex="-1"></a> <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="bu">len</span>(ts)<span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb1-23"><a href="#cb1-23" aria-hidden="true" tabindex="-1"></a>  <span class="cf">if</span> V[i,j]<span class="op">&lt;=</span>V[i<span class="op">-</span><span class="dv">1</span>:i<span class="op">+</span><span class="dv">2</span>,j<span class="op">-</span><span class="dv">1</span>:j<span class="op">+</span><span class="dv">2</span>].<span class="bu">min</span>():</span>
+<span id="cb1-24"><a href="#cb1-24" aria-hidden="true" tabindex="-1"></a>   r<span class="op">=</span>root(f,[ss[i],ts[j]],tol<span class="op">=</span><span class="fl">1e-10</span>)</span>
+<span id="cb1-25"><a href="#cb1-25" aria-hidden="true" tabindex="-1"></a>   <span class="cf">if</span> np.linalg.norm(f(r.x))<span class="op">&lt;</span><span class="fl">1e-6</span> <span class="kw">and</span> <span class="bu">all</span>(np.linalg.norm(r.x<span class="op">-</span>x)<span class="op">&gt;</span><span class="fl">1e-4</span> <span class="cf">for</span> x <span class="kw">in</span> candidates):candidates.append(r.x)</span>
+<span id="cb1-26"><a href="#cb1-26" aria-hidden="true" tabindex="-1"></a>mp.mp.dps<span class="op">=</span><span class="dv">35</span></span>
+<span id="cb1-27"><a href="#cb1-27" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i,(s,t) <span class="kw">in</span> <span class="bu">enumerate</span>(<span class="bu">sorted</span>(candidates,key<span class="op">=</span><span class="kw">lambda</span> x:x[<span class="dv">1</span>]),<span class="dv">1</span>):</span>
+<span id="cb1-28"><a href="#cb1-28" aria-hidden="true" tabindex="-1"></a> z<span class="op">=</span>mp.zetazero(i)<span class="op">;</span> <span class="bu">print</span>(i,<span class="bu">format</span>(s,<span class="st">'.12f'</span>),<span class="bu">format</span>(t,<span class="st">'.12f'</span>),<span class="bu">format</span>(<span class="bu">abs</span>(endpoint(s,t)),<span class="st">'.3g'</span>),mp.nstr(z.imag,<span class="dv">16</span>),<span class="bu">format</span>(<span class="bu">abs</span>(t<span class="op">-</span><span class="bu">float</span>(z.imag)),<span class="st">'.3g'</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="appendix-b-measurement-at-larger-rotational-scales" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-b-measurement-at-larger-rotational-scales">Appendix B: measurement at larger rotational scales</h2>
+<p>The following extension uses the same endpoint construction with fixed reference indices within each search window, preserving the complex correction between the two reference points. The comparison routine runs only after the candidate search.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb2"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> root</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mpmath <span class="im">as</span> mp</span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> instrument(center,N):</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a>    b<span class="op">=</span>N<span class="op">//</span><span class="dv">2</span><span class="op">*</span><span class="dv">2</span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a>    turns<span class="op">=</span><span class="bu">max</span>(<span class="dv">1</span>,<span class="bu">round</span>(center<span class="op">*</span>np.log(<span class="dv">2</span>)<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi)))</span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a>    a<span class="op">=</span><span class="dv">2</span><span class="op">*</span><span class="bu">round</span>(b<span class="op">*</span>np.exp(<span class="op">-</span><span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>turns<span class="op">/</span>center)<span class="op">/</span><span class="dv">2</span>)</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a>    n<span class="op">=</span>np.arange(<span class="dv">1</span>,b<span class="op">+</span><span class="dv">1</span>,dtype<span class="op">=</span><span class="bu">float</span>)<span class="op">;</span> l<span class="op">=</span>np.log(n)<span class="op">;</span> sign<span class="op">=</span>np.ones(b)<span class="op">;</span> sign[<span class="dv">1</span>::<span class="dv">2</span>]<span class="op">=-</span><span class="dv">1</span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> endpoint(s,t):</span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a>        v<span class="op">=</span>sign<span class="op">*</span>np.exp((<span class="op">-</span>s<span class="op">-</span><span class="ot">1j</span><span class="op">*</span>t)<span class="op">*</span>l)</span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>        A<span class="op">=</span>np.<span class="bu">sum</span>(v[:a])<span class="op">;</span> B<span class="op">=</span>np.<span class="bu">sum</span>(v)</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a>        q<span class="op">=</span>np.exp((<span class="op">-</span>s<span class="op">-</span><span class="ot">1j</span><span class="op">*</span>t)<span class="op">*</span>np.log(b<span class="op">/</span>a))</span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a>        <span class="cf">return</span> (B<span class="op">-</span>q<span class="op">*</span>A)<span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>q)</span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> endpoint,a,b,turns</span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> solve(ep,x):</span>
+<span id="cb2-18"><a href="#cb2-18" aria-hidden="true" tabindex="-1"></a>    <span class="kw">def</span> f(v):</span>
+<span id="cb2-19"><a href="#cb2-19" aria-hidden="true" tabindex="-1"></a>        s,t<span class="op">=</span>v</span>
+<span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>        <span class="cf">if</span> <span class="kw">not</span> <span class="fl">0.02</span><span class="op">&lt;</span>s<span class="op">&lt;</span><span class="fl">0.98</span>: <span class="cf">return</span> [<span class="dv">10</span><span class="op">+</span>s,<span class="dv">10</span><span class="op">+</span>s]</span>
+<span id="cb2-21"><a href="#cb2-21" aria-hidden="true" tabindex="-1"></a>        c<span class="op">=</span>ep(s,t)<span class="op">;</span> <span class="cf">return</span> [c.real,c.imag]</span>
+<span id="cb2-22"><a href="#cb2-22" aria-hidden="true" tabindex="-1"></a>    r<span class="op">=</span>root(f,x,tol<span class="op">=</span><span class="fl">1e-10</span>)</span>
+<span id="cb2-23"><a href="#cb2-23" aria-hidden="true" tabindex="-1"></a>    <span class="cf">return</span> r.x,np.linalg.norm(f(r.x))</span>
+<span id="cb2-24"><a href="#cb2-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-25"><a href="#cb2-25" aria-hidden="true" tabindex="-1"></a>results<span class="op">=</span>[]</span>
+<span id="cb2-26"><a href="#cb2-26" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> center <span class="kw">in</span> (<span class="dv">100</span>,<span class="dv">1000</span>,<span class="dv">100000</span>):</span>
+<span id="cb2-27"><a href="#cb2-27" aria-hidden="true" tabindex="-1"></a>    ep,a,b,k<span class="op">=</span>instrument(center,<span class="dv">65536</span> <span class="cf">if</span> center<span class="op">&lt;</span><span class="dv">100000</span> <span class="cf">else</span> <span class="dv">131072</span>)</span>
+<span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>    ts<span class="op">=</span>np.linspace(center<span class="op">-</span><span class="dv">2</span>,center<span class="op">+</span><span class="dv">2</span>,<span class="dv">81</span>)<span class="op">;</span> ss<span class="op">=</span>np.arange(<span class="fl">.2</span>,<span class="fl">.81</span>,<span class="fl">.2</span>)</span>
+<span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>    V<span class="op">=</span>np.array([[<span class="bu">abs</span>(ep(s,t)) <span class="cf">for</span> t <span class="kw">in</span> ts] <span class="cf">for</span> s <span class="kw">in</span> ss])<span class="op">;</span> candidates<span class="op">=</span>[]</span>
+<span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(ss)):</span>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>        <span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="bu">len</span>(ts)<span class="op">-</span><span class="dv">1</span>):</span>
+<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>            <span class="cf">if</span> V[i,j]<span class="op">&lt;=</span>V[<span class="bu">max</span>(<span class="dv">0</span>,i<span class="op">-</span><span class="dv">1</span>):i<span class="op">+</span><span class="dv">2</span>,j<span class="op">-</span><span class="dv">1</span>:j<span class="op">+</span><span class="dv">2</span>].<span class="bu">min</span>():</span>
+<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>                x,r<span class="op">=</span>solve(ep,[ss[i],ts[j]])</span>
+<span id="cb2-34"><a href="#cb2-34" aria-hidden="true" tabindex="-1"></a>                <span class="cf">if</span> r<span class="op">&lt;</span><span class="fl">1e-6</span> <span class="kw">and</span> <span class="bu">abs</span>(x[<span class="dv">1</span>]<span class="op">-</span>center)<span class="op">&lt;=</span><span class="dv">2</span> <span class="kw">and</span> <span class="bu">all</span>(np.linalg.norm(x<span class="op">-</span>y)<span class="op">&gt;</span><span class="fl">1e-4</span> <span class="cf">for</span> y <span class="kw">in</span> candidates): candidates.append(x)</span>
+<span id="cb2-35"><a href="#cb2-35" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> <span class="kw">not</span> candidates: <span class="bu">print</span>(<span class="st">'No candidates'</span>,center,flush<span class="op">=</span><span class="va">True</span>)<span class="op">;</span><span class="cf">continue</span></span>
+<span id="cb2-36"><a href="#cb2-36" aria-hidden="true" tabindex="-1"></a>    x<span class="op">=</span><span class="bu">min</span>(candidates,key<span class="op">=</span><span class="kw">lambda</span> x:<span class="bu">abs</span>(x[<span class="dv">1</span>]<span class="op">-</span>center))<span class="op">;</span><span class="bu">print</span>(<span class="st">'coarse'</span>,center,x,flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-37"><a href="#cb2-37" aria-hidden="true" tabindex="-1"></a>    <span class="cf">for</span> N <span class="kw">in</span> ([<span class="dv">262144</span>,<span class="dv">1048576</span>] <span class="cf">if</span> center<span class="op">&lt;</span><span class="dv">100000</span> <span class="cf">else</span> [<span class="dv">1048576</span>,<span class="dv">4194304</span>]):</span>
+<span id="cb2-38"><a href="#cb2-38" aria-hidden="true" tabindex="-1"></a>        ep,a,b,k<span class="op">=</span>instrument(center,N)<span class="op">;</span> x,r<span class="op">=</span>solve(ep,x)<span class="op">;</span><span class="bu">print</span>(<span class="st">'refined'</span>,center,N,a,k,<span class="bu">repr</span>(x[<span class="dv">0</span>]),<span class="bu">repr</span>(x[<span class="dv">1</span>]),r,flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb2-39"><a href="#cb2-39" aria-hidden="true" tabindex="-1"></a>    results.append((center,<span class="op">*</span>x,r,N,a,k))</span>
+<span id="cb2-40"><a href="#cb2-40" aria-hidden="true" tabindex="-1"></a><span class="co"># Only after all candidates located, compare using zeta.</span></span>
+<span id="cb2-41"><a href="#cb2-41" aria-hidden="true" tabindex="-1"></a>mp.mp.dps<span class="op">=</span><span class="dv">35</span></span>
+<span id="cb2-42"><a href="#cb2-42" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> center,s,t,r,N,a,k <span class="kw">in</span> results:</span>
+<span id="cb2-43"><a href="#cb2-43" aria-hidden="true" tabindex="-1"></a>    <span class="cf">if</span> center <span class="op">&gt;=</span> <span class="dv">100000</span>:</span>
+<span id="cb2-44"><a href="#cb2-44" aria-hidden="true" tabindex="-1"></a>        <span class="cf">with</span> mp.workdps(<span class="dv">20</span>):</span>
+<span id="cb2-45"><a href="#cb2-45" aria-hidden="true" tabindex="-1"></a>            h<span class="op">=</span>mp.findroot(mp.siegelz,(mp.mpf(t),mp.mpf(t)<span class="op">+</span>mp.mpf(<span class="st">'.00001'</span>)),tol<span class="op">=</span>mp.mpf(<span class="st">'1e-18'</span>))</span>
+<span id="cb2-46"><a href="#cb2-46" aria-hidden="true" tabindex="-1"></a>        z<span class="op">=</span>mp.mpc(mp.mpf(<span class="st">'.5'</span>),h)</span>
+<span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
+<span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>        z<span class="op">=</span>mp.findroot(mp.zeta,(mp.mpc(s,t),mp.mpc(s,t<span class="op">+</span><span class="fl">.001</span>)),tol<span class="op">=</span>mp.mpf(<span class="st">'1e-30'</span>))</span>
+<span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'RESULT'</span>,center,<span class="bu">format</span>(s,<span class="st">'.12f'</span>),<span class="bu">format</span>(t,<span class="st">'.12f'</span>),<span class="bu">format</span>(r,<span class="st">'.3g'</span>),mp.nstr(z.imag,<span class="dv">18</span>),mp.nstr(z.real,<span class="dv">15</span>),<span class="bu">format</span>(<span class="bu">abs</span>(t<span class="op">-</span><span class="bu">float</span>(z.imag)),<span class="st">'.3g'</span>),N,a,k,flush<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
+      for (const childEl of codeEl.children) {
+        if (isCodeAnnotation(childEl)) {
+          childEl.remove();
+        }
+      }
+      return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/manjugowda\.github\.io\/bhadra\/");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+          if (!link.classList.contains('no-external-icon')) {
+          }
+        }
+      }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
+          if (lineIds.length > 0) {
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
+            }
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
+            }
+            placeBand(gutterDiv, el, lastEl);
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
