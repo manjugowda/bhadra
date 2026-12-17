@@ -1,212 +1,414 @@
 ---
-title: "From Spiral Growth to Cancellation"
-subtitle: "Bhadra — A geometric interpretation of Riemann zeros"
+title: "Spiral Growth, Correction and Cancellation"
+subtitle: "A geometry-first model for arithmetic involving spiral growth, with application to Riemann zeros"
 author: "Manjunath Gowda"
 date: 2026-12-16
 toc: true
-number-sections: true
+number-sections: false
 ---
+
+[Download the research paper (PDF)](bhadra-spiral-assets/Bhadra-Spiral-Growth-Review-Final.pdf) · [Verification program](bhadra-spiral-assets/bhadra_scan.py) · [Larger-scale verification](bhadra-spiral-assets/bhadra_scale_scan.py)
+
+
+
 
 ## Abstract
 
-Bhadra begins with geometry: the triangle is fundamental, the square is a measurement instrument, and rotation and elongation carry measurements between successive positions. This paper extends the conch-inspired study of expansion and contraction to the geometry of cancellation. A moving reference retains its displacement from the initial origin; the triangle measures the radial and angular corrections at corresponding rotational phases. We represent the resulting construction using complex arithmetic and apply it to the alternating integer vectors associated with the Riemann zeta function.
+We develop a model of cancellation starting from the real and imaginary directions of a plane. The square supplies a measurement instrument, rotation transforms a measurement, and the triangle measures the elongation and remaining displacement. Inspired by our earlier conch construction, we follow successive growth or contraction while carrying the reference point forward. A completed rotation may return to the same angular phase without returning to the initial spatial position. The remaining radial and angular corrections quantify this difference. Cancellation occurs when the accumulated displacement returns to the original reference.
 
-A two-coordinate numerical search, without supplying known zero locations or fixing the real exponent at one-half, yields six near-closure points for rotational parameters between 10 and 40. The real exponents differ from one-half by at most \(5.78\times10^{-7}\), and the rotational parameters agree with the first six Riemann zeros within \(5.92\times10^{-7}\). This is a reproducible geometric interpretation and numerical experiment, not a proof of the Riemann hypothesis.
+Only after establishing this geometric framework do we represent it using the alternating integer measurements associated with the Riemann zeta function. A two-coordinate numerical search, with neither the real exponent nor known zero locations fixed, locates six near-closure points in the range of rotational parameters 10 to 40. The measured radial exponents approach one-half, and the rotational measurements agree with the first six zeta zeros to within $6\times10^{-7}$. Additional independent local searches near rotational parameters 100, 1,000 and 100,000 recover three further closure candidates, with rotational discrepancies below $2.1\times10^{-7}$. This paper presents a geometric measurement model for arithmetic involving spiral growth, rotation and accumulated correction. The Riemann zeta function serves as a numerical application of the model.
 
-## Geometry first
+## 1. Why begin with geometry?
 
-The method continues [From Triangle to Circle](triangle-to-circle.qmd), [Proportionality and Transformation](bhadra-002.qmd), and [Ardhaccheda — Positional Computation](bhadra-ardhaccheda.qmd).
+The purpose of Bhadra is to understand a mathematical relationship through construction before expressing it through arithmetic. In [From Triangle to Circle](https://manjugowda.github.io/bhadra/triangle-to-circle.html), successively rotated squares supplied measurements of a circle. In [Proportionality and Transformation](https://manjugowda.github.io/bhadra/bhadra-002.html), triangles transferred measurements between different scales. In [Ardhaccheda — Positional Computation](https://manjugowda.github.io/bhadra/bhadra-ardhaccheda.html), powers of two allowed multiplication to be measured through the addition of positions.
 
-| Principle | Role in the construction |
-|---|---|
-| Triangle | Measures relationships, elongation and residual displacement |
-| Square | Measures perpendicular directions and equalization |
-| Rotation | Transfers direction |
-| Conch | Motivates successive radial and angular corrections |
-| Ardhaccheda | Motivates measuring multiplicative growth through additive positions |
-| Moving reference | Carries the accumulated displacement |
-| Initial origin | Remains the global reference for cancellation |
+The present investigation brings these ideas together. We ask how a geometric measurement grows, rotates, carries a correction and eventually cancels. The zero is not an input to the construction. It is the outcome we measure. The Riemann comparison is introduced after the reader has developed this instrument.
 
-The conch is a geometric inspiration: expansion and contraction can be studied as reversible transformations with inherited corrections. We do not claim that the historical conch calculation explicitly contains the modern zeta function, or that every conch is an exact logarithmic spiral.
 
-## The square as a measurement instrument
 
-Place a square about a reference point. Its four edge midpoints and four vertices determine eight directions. Repeated subdivision supplies 16, 32, 64, 128 or 256 directions. At 256 divisions the measurement interval is \(360^\circ/256=1.40625^\circ\). The divisions are a reference scale, not a restriction on movement.
+## 2. The real and imaginary plane: two perpendicular directions
 
-<svg viewBox="0 0 440 290" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Square with eight radial directions, edge midpoints and corners">
-<rect x="110" y="35" width="220" height="220" fill="#e9f5f2" stroke="#346b65" stroke-width="2"/>
-<g stroke="#52748f" stroke-width="2"><path d="M110 145H330 M220 35V255 M110 35L330 255 M110 255L330 35"/></g>
-<g fill="#346b65"><circle cx="110" cy="35" r="4"/><circle cx="330" cy="35" r="4"/><circle cx="110" cy="255" r="4"/><circle cx="330" cy="255" r="4"/><circle cx="110" cy="145" r="4"/><circle cx="330" cy="145" r="4"/><circle cx="220" cy="35" r="4"/><circle cx="220" cy="255" r="4"/><circle cx="220" cy="145" r="5"/></g>
-<g font-size="14" fill="#233b4d"><text x="230" y="164">O</text><text x="270" y="139">a</text><text x="269" y="81">a√2</text><text x="340" y="150">0°</text><text x="337" y="30">45°</text></g></svg>
+Draw a horizontal line through an origin $O$. This is the real direction; positive and negative real measurements extend on either side without bound. Draw a vertical line perpendicular to the first. This is the imaginary direction, where the unit measurement is denoted by $i$. A point $Z=a+ib$ combines a signed horizontal measurement $a$ and a signed vertical measurement $b$. The point $1+ik$ lies one unit to the right of the imaginary axis, with height $k$.
 
-For a square of half-side \(a\), the midpoint measurement is \(a\), and the corner measurement is \(a\sqrt2\). Equal perpendicular measurements give the familiar diagonal elongation. A rectangle can accommodate growth in a chosen direction while retaining a square reference; its unequal dimensions measure the departure from that reference.
+The triangle formed by the two measurements and the origin determines the length and direction of $Z$. The diagonal length is $\sqrt{a^2+b^2}$. When the two perpendicular measurements are equal in magnitude, their triangle is isosceles; for positive equal measurements its diagonal makes a 45-degree angle with each side. The diagonal is elongated by a factor $\sqrt{2}$. Equalization here means equality of the two measured lengths, not a requirement that every point have equal components.
 
-For any complex measurement \(Z=a+ib\), rotating by a right angle gives \(iZ=-b+ia\). Combining the two yields
+![The complex plane supplies perpendicular measurements. Rotating the vector by a right angle supplies the second side of a square.](bhadra-spiral-assets/plane_square.png){width=95%}
 
-$$ Z+iZ=(a-b)+i(a+b). $$
+### Rotation produces the square
 
-The square supplies difference and sum without prescribing their values. The 45-degree turn is relative to the square's orientation; cancellation itself has no privileged absolute direction.
+Start with any nonzero $Z$, not necessarily on a coordinate axis. Turn its measurement through a right angle while preserving its length. The rotated measurement is $iZ$. Placing the two equal perpendicular measurements at a common starting point, then completing their parallelogram, produces a square. Its vertices are $O$, $Z$, $Z+iZ$ and $iZ$.
 
-## Conch, spiral and moving reference
+Arithmetic records what the construction has already done: $i(a+ib)=-b+ia$. The second measurement exchanges the two perpendicular components and reverses one of their signs. The square diagonal is their sum. Repeating a quarter-turn four times returns the original direction; the angular measurement accumulates even though the orientation repeats. This is the first instance of a transformation whose arithmetic records successive geometry.
 
-A growing or contracting spiral carries both magnitude and direction. Reversing a transformation reverses the progression. In logarithmic coordinates a multiplicative change of scale becomes an additive change of position, a modern extension of the positional idea studied in our Ardhaccheda paper.
 
-When successive displacements are placed head to tail, the endpoint becomes the next local reference. The initial origin remains unchanged for measuring accumulated displacement. Completing a revolution returns to a corresponding angular phase, not necessarily to the initial spatial point.
 
-<svg viewBox="0 0 500 250" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Successive displacement triangles measured from a fixed initial reference">
-<path d="M42 210 L143 152 L225 174 L313 90 L401 50" fill="none" stroke="#52748f" stroke-width="3"/>
-<path d="M42 210L225 174 M42 210L313 90 M42 210L401 50" fill="none" stroke="#346b65" stroke-dasharray="6 5" stroke-width="2"/>
-<g fill="#346b65"><circle cx="42" cy="210" r="5"/><circle cx="143" cy="152" r="5"/><circle cx="225" cy="174" r="5"/><circle cx="313" cy="90" r="5"/><circle cx="401" cy="50" r="5"/></g>
-<g fill="#233b4d" font-size="14"><text x="25" y="233">O₀</text><text x="148" y="145">O₁</text><text x="228" y="192">O₂</text><text x="317" y="84">O₃</text><text x="407" y="48">O₄</text><text x="85" y="232">Initial reference is retained</text></g></svg>
+## 3. Equalization and elongation: what the square actually measures
 
-*Illustration of the moving-reference measurement; not a reconstruction of a historical conch or computed zeta trajectory.*
+Consider $Z=2+i$. Its perpendicular copy is $-1+2i$. The diagonal of the constructed square is $1+3i$. The horizontal measurement decreases by one, while the vertical measurement becomes three. The two components of the diagonal therefore record a difference and a sum. This is true even when the original components are unequal.
 
-## The triangle measures cancellation
+Now choose $Z=1+i$. Its perpendicular copy is $-1+i$. The horizontal measurements cancel, and the vertical measurements combine to produce $2i$. The disappearance of the horizontal component is an observable result of equalization. The diagonal itself has not disappeared. This distinction is important: equalization of one component is not yet complete cancellation of the whole displacement.
 
-Take two accumulated displacements of lengths \(A\) and \(B\). If their angular separation is \(180^\circ-\epsilon\), the remaining displacement has two nonnegative contributions:
+![Difference and sum measured using the same square construction. The red dashed segment marks the horizontal difference.](bhadra-spiral-assets/equalization.png){width=94%}
 
-$$R^2=(A-B)^2+4AB\sin^2(\epsilon/2).$$
+In arithmetic, both examples are instances of the same geometric instrument:
 
-The first measures radial inequality. The second measures angular departure from opposition. For two nonzero vectors, complete cancellation requires equal lengths and exact opposition. The same triangle can be applied at each moving reference, carrying the resultant vector rather than only its magnitude.
+$$Z+iZ=(a-b)+i(a+b).$$
 
-<svg viewBox="0 0 470 235" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Triangle of original displacement, incoming correction and residual">
-<path d="M50 190L390 190L140 80Z" fill="#e9f5f2" stroke="#b5c9c5"/>
-<path d="M50 190H390" stroke="#52748f" stroke-width="4"/><path d="M390 190L140 80" stroke="#b77a32" stroke-width="4"/><path d="M50 190L140 80" stroke="#346b65" stroke-width="4"/>
-<g font-size="15" fill="#233b4d"><text x="32" y="210">O₀</text><text x="220" y="211">A</text><text x="265" y="116">B</text><text x="65" y="126">R</text><text x="330" y="179">ε</text></g></svg>
+The difference measures the imbalance between perpendicular components. The sum measures their combined signed extent. The operation also rotates $Z$ by 45 degrees relative to its own direction and elongates it by $\sqrt2$. The absolute orientation of that diagonal depends on the initial measurement. We do not prescribe a 45-degree direction for the spiral or its cancellation points.
 
-For successive reference points measured from the initial origin with radial distances \(r_1,r_2\) and angular difference \(\Delta\theta\), the same triangle gives
+### Why the square is an instrument, not a restriction
+
+The square supplies equal-length perpendicular sides, diagonals and a transferable scale. A rectangle can retain a square reference inside it while recording extra length along a chosen direction. A triangle measures the displacement between the square's reference and the extended measurement. These operations let us describe growth without changing the fundamental instrument.
+
+
+
+## 4. Eight directions, refined to 256
+
+Place a square of half-side one around its center. From the center, the four perpendicular rays meet the edge midpoints at distance one. The four diagonal rays meet the vertices at distance $\sqrt2$. Thus the square supplies four edge-midpoint intersections and four corner intersections, forming eight equally spaced angular directions. The triangle provides the relationship between their different radial lengths.
+
+![Eight directions from the square, and a refined circular scale with 256 measurement directions.](bhadra-spiral-assets/directions.png){width=95%}
+
+Subdivide the angular intervals successively. The instrument can now measure growth in increasingly fine directions, while the underlying square and triangle relationships remain unchanged.
+
+| Directions | Angular interval |
+|---:|---:|
+| 8 | 45 degrees |
+| 16 | 22.5 degrees |
+| 32 | 11.25 degrees |
+| 64 | 5.625 degrees |
+| 128 | 2.8125 degrees |
+| 256 | 1.40625 degrees |
+
+A measurement at direction 21 of a zero-indexed 256-division circle has angle 29.53125 degrees. Its opposite is direction 149, exactly half a revolution away. Equal measurements in those two directions cancel. The same is true for any other pair of opposite directions, and for angles between the marked divisions. The grid is a ruler for angles, not a law that limits movement.
+
+Throughout this paper we retain full angular precision in computation. The 256 directions provide the geometric reference used to interpret the measurements; quantizing each vector to the nearest division would introduce an additional approximation.
+
+
+
+## 5. From the conch to spiral growth
+
+Our earlier conch investigation considered growth through successive curved measurements and displaced references. The important idea was to separate a change of direction from a change of extent, then carry their correction into the next measurement. A growing conch motivates this construction; the following idealized spiral is not a reconstruction of a particular historical shell formula.
+
+Begin with the square as an instrument at a chosen position. Extend one side along the current growth direction. The rectangle now contains the original square and an additional strip recording the growth. If the original side is two units and the extended side is three, the extra measurement is one unit. In the anchored construction illustrated below, the center of the rectangle moves by one-half unit. This displacement is a consequence of which edge was held fixed, not an independent movement assigned at random.
+
+![A square supplies a reference inside an elongated rectangle; repeated rotation and scaling trace a spiral through corresponding corners.](bhadra-spiral-assets/elongation.png){width=86%}
+
+Now rotate the measurement instrument and transfer the growth to the new direction. Each subsequent position inherits the previous geometry. The square does not become the spiral; rather, it measures its direction and extent at each stage. When the angular intervals are refined, the successive positions can describe a smoother curve.
+
+### Growth measured as position
+
+Our Ardhaccheda investigation illustrated how multiplying powers of two becomes addition of their positions: $2^3\cdot2^5=2^8$. The same principle applies to a repeated growth factor. If a measurement is enlarged by a factor $q$ at each stage, the sequence of lengths is $1,q,q^2,\ldots$. Its logarithmic positions form an additive progression. Reversing the transformation uses the reciprocal factor. A complex transformation combines the radial change and the change of angular direction.
+
+This explains why we do not need to choose between additive positional measurement and multiplicative growth. They can describe the same transformation in different coordinates. It does not imply that all curves produced by additive and multiplicative radial rules are identical in ordinary space.
+
+
+
+## 6. Moving reference: where the spiral carries the correction
+
+The distinction between a local reference and the global reference is essential. Start a displacement at $O_0$. Its endpoint is $O_1$, from which the next measurement begins. After the next displacement the local reference becomes $O_2$. At no stage do we forget $O_0$. The position of the current reference relative to $O_0$ is the accumulated displacement.
+
+For a simple example, choose eight directions separated by 45 degrees and let the length grow by a fixed positive factor at each step. If the lengths were identical, the eight successive displacements would form a closed regular octagon. With growth, the later opposing measurements are longer than the earlier ones. The path does not quite close. Its endpoint becomes the local origin for the next revolution.
+
+![Four complete revolutions of an eight-direction progression. Each color is one revolution; red points mark the successive local origins. The growth per revolution is 1.57 in A and its reciprocal in B.](bhadra-spiral-assets/moving_origins.png){width=96%}
+
+In the example, every revolution repeats the same internal geometric pattern at a different scale. The full-turn residuals consequently retain their direction. Their sizes increase in the expansion case and decrease in the contraction case. The local origin moves, even though the original origin remains the reference against which global displacement is measured.
+
+We distinguish three operations: rotation changes direction, elongation changes scale, and displacement carries the reference forward. Completing a revolution restores the angular phase of the measurement; it need not restore its spatial position. The remaining displacement is the correction we carry into the next revolution.
+
+This figure uses a constant factor to make the inherited geometry visible. The later integer-vector construction has a varying radial ratio and angular step, both determined by the integer progression. We do not introduce independently selected or random corrections.
+
+
+
+## 7. The triangle: correction on one side, equalization on the other
+
+Take a displacement of length $A$ from the original reference. The next displacement has length $B$ and points nearly opposite to the first. Join its beginning to the previous endpoint. The triangle formed by these two measurements and the line from the original reference to the final point measures the remaining displacement $R$.
+
+![The first displacement, the incoming correction and their resultant. The angle between the incoming correction and exact opposition is epsilon.](bhadra-spiral-assets/cancellation_triangle.png){width=65%}
+
+If the incoming measurement were exactly opposite to the first, only their difference in length would remain. If their lengths were identical but their directions missed opposition, an angular residual would remain. For the general triangle both contributions are present. By the law of cosines, or by resolving the displacement into two perpendicular components, the residual is measured by
+
+$$R^2=\underbrace{(A-B)^2}_{\text{radial difference}}+\underbrace{4AB\sin^2(\epsilon/2)}_{\text{angular difference}}.$$
+
+Neither term is negative. Two nonzero measurements therefore cancel completely precisely when their lengths equalize and their directions oppose one another. This is a geometric result, independent of the absolute direction of the first measurement.
+
+For example, take $A=1$, $B=0.8$, and an angular departure from opposition of 30 degrees. The radial difference is 0.2. The angular contribution expressed as a length is approximately 0.463. The remaining diagonal measurement is approximately 0.504. If we correct only the angle, 0.2 remains. If we equalize only the lengths, an angular residual remains. Correct both, and the two measurements close.
+
+The same instrument measures the distance between successive accumulated reference points. If their radial distances from $O_0$ are $r_1,r_2$ and their angular separation is $\Delta\theta$, the distance between them is
 
 $$D^2=(r_1-r_2)^2+4r_1r_2\sin^2(\Delta\theta/2).$$
 
-These are universal geometric measurement identities. They do not themselves prescribe the growth law or the locations of closure.
+The first triangle measures cancellation between two displacements. The second measures correction between two positions. We use both, retaining their directions, rather than adding residual lengths alone.
 
-### Global constraint within a coherent rotation
 
-For \(2m\) equally spaced directions, group opposite measurements \(a_j,a_{j+m}\). If their differences all have the same sign, the residual vectors occupy a common open half-plane. Projecting them onto its central direction gives
 
-$$R\geq \sin\left(\frac{\pi}{2m}\right)\sum_{j=0}^{m-1}|a_j-a_{j+m}|.$$
+## 8. Let the geometry determine the outcome
 
-Hence closure in this family requires every opposing difference to vanish. This is independent of absolute orientation and holds for 256 directions as well. Across successive revolutions, if the residuals share a common positive projection, that projection accumulates. The result is conditional on this inherited ordering; it is not a claim about unrestricted trajectories or an established global property of the zeta vectors.
+The preceding constructions now form one continuous measurement procedure. Begin with an arbitrary point on the complex plane. Do not select an equalized point merely because it is expected to cancel. Let the chosen growth and rotation rule determine the successive measurements.
 
-## Translating the geometry into Riemann arithmetic
+**The operational sequence**
 
-The centered square transformation gives the two coordinates of measurement:
+1. **Choose the initial measurement $Z$.** Record its two perpendicular components and the initial reference $O_0$.
+2. **Rotate and elongate.** Transfer the current measurement to the next angular position and scale according to the inherited growth or contraction rule.
+3. **Measure the triangular correction.** Record the difference in radial extent and the angular offset, preserving the direction of the resultant.
+4. **Carry the reference forward.** Place the next displacement at the current endpoint; retain its position relative to $O_0$.
+5. **Complete the rotation.** At a corresponding angular phase, compare the new reference with the previous full-turn reference.
+6. **Measure accumulated residual from the initial origin.** If a residual remains, continue the same procedure. If the displacement returns to the initial origin, closure has occurred. For an infinite contracting progression, closure means its endpoint tends to that origin.
 
-$$s=\frac{1+Z+iZ}{2}=\sigma+it,$$
+![Two possible limiting outcomes, shown schematically. The same measurement instrument distinguishes a spiral approaching the initial reference from a spiral approaching a displaced point.](bhadra-spiral-assets/closure.png){width=95%}
 
-$$\sigma=\frac{1+a-b}{2},\qquad t=\frac{a+b}{2}.$$
+The spiral's growth and rotations determine its accumulated displacement. Its limiting point is an outcome, not another independent input. Contraction of successive corrections does not alone establish closure; the remaining distance must be measured from the original reference, not from the newest local origin. Where closure occurs we measure the coordinates associated with it. We do not impose a direction or require closure at every point.
 
-Here \(a-b\) measures departure from the central coordinate and \(a+b\) determines the rotational parameter. Neither is fixed in the two-coordinate experiment.
 
-The integer measurement \(n\) has length \(n^{-\sigma}\) and direction \(-t\log n\). The successive length ratio is \((n/(n+1))^\sigma\) and the angular change is \(-t\log((n+1)/n)\). Both come from the same inherited logarithmic position. The continuous radial spiral returns to its angular phase after an increase of \(2\pi/|t|\) in logarithmic position.
 
-To make accumulated displacement well-defined in the critical strip, use alternating measurements (an additional half-turn for even integers):
+## 9. A global constraint on inherited corrections
 
-$$P_N=\sum_{n=1}^N(-1)^{n-1}n^{-\sigma}\big(\cos(t\log n)-i\sin(t\log n)\big).$$
+Our square instrument allows opposite directions to be paired after a complete revolution. For eight equally spaced directions, compare the first measurement with the fifth, the second with the sixth, and so on. During consistent radial expansion, every later opposing measurement is at least as long as its earlier partner. Their residuals therefore point into a common half-plane. During consistent contraction the signs reverse, but the corresponding residuals still occupy a common half-plane.
 
-This is the endpoint of the successive geometric displacements, not the original nonconvergent zeta series in the critical strip. The alternating sum converges for \(\sigma>0\). Its limit is the Dirichlet eta function and satisfies
+This observation does not depend on choosing a particular absolute direction. Nor does it require a constant growth factor. For 256 directions there are 128 opposing pairs. Provided all paired radial differences have the same sign, every nonzero residual has a positive projection onto the central direction of that half-plane. Adding positive projections cannot produce zero. Therefore complete closure within this ordered family requires equality of all opposing pairs.
+
+More precisely, for $2m$ equally spaced directions with measured lengths $a_j$, pairing opposite directions and projecting onto the common central ray gives the bound
+
+$$R\geq\sin\left(\frac{\pi}{2m}\right)\sum_{j=0}^{m-1}|a_j-a_{j+m}|.$$
+
+The bound is independent of the orientation of the instrument. For any finite number of divisions the sine factor is positive, so the accumulated residual cannot vanish unless all paired differences vanish. This is a global statement over a full rotation under the stated ordering. Across rotations sharing a common projection direction, their positive projected displacements accumulate. The bound applies when the stated ordering holds.
+
+### The complete Bhadra instrument
+
+| Principle | Function |
+|---|---|
+| Initial point on complex plane | Establishes the measurement coordinates |
+| Square | Measures perpendicular relationships and directions |
+| Rotation | Transforms direction |
+| Elongation | Measures growth or contraction |
+| Triangle | Measures radial and angular correction |
+| Moving origin | Carries accumulated correction |
+| Initial origin | Measures global closure |
+| Zero residual | Complete cancellation |
+
+This completes the geometric framework. We now use the same instrument to measure a particular arithmetic progression.
+
+
+
+## 10. Applying the instrument to Riemann arithmetic
+
+Riemann's zeta function is a function of a complex input $s=\sigma+it$. Its nontrivial zeros are the inputs in the critical strip $0<\sigma<1$ for which the function vanishes. The Riemann hypothesis states that every such zero has real coordinate $\sigma=1/2$. We are interested in interpreting the zeros as geometric closure events, and in exploring why the observed closures exhibit equalization.
+
+### Independent measurement of the two coordinates
+
+Return to the square transformation from Section 3. We choose a coordinate translation and scaling that places the center of the critical strip at zero difference in our square coordinates:
+
+$$s=\frac{1+Z+iZ}{2},\qquad \sigma=\frac{1+a-b}{2},\qquad t=\frac{a+b}{2}.$$
+
+The difference of the perpendicular measurements determines the radial exponent, and their sum determines the rotational parameter. This is an invertible change of coordinates, not a constraint. In particular $a=b$ corresponds to $\sigma=1/2$ by construction of the coordinate system; whether a closure occurs there must be measured separately. The search below allows both coordinates to vary.
+
+### The integer spiral and the moving reference
+
+Each integer $n$ supplies a vector of length $n^{-\sigma}$ with angle $-t\log n$. Moving from one integer to the next transfers the radial measurement by the factor $(n/(n+1))^\sigma$ and the direction by $-t\log((n+1)/n)$. The two corrections inherit the same logarithmic step. The continuous curve traced by the vector tips is a logarithmic spiral for nonzero $t$; the accumulated path formed by adding those vectors is a separate geometric object.
+
+To obtain a convergent displacement in the critical strip we take an additional half-turn for the even integer vectors. Place them head to tail starting at $O_0=0$. For example, the first displacement is one unit along the real direction; the second is the opposite of the vector at integer two. The third starts from the endpoint of those two, and so on. The local reference after $N$ measurements is
+
+$$P_N=\sum_{n=1}^{N}(-1)^{n-1}n^{-\sigma}\bigl(\cos(t\log n)-i\sin(t\log n)\bigr).$$
+
+The construction is directly determined by the input coordinates, and the initial origin is never reset. The alternating series converges for $\sigma>0$ (pairing consecutive terms yields a convergent sequence of pair differences). Its limit is the Dirichlet eta function. We will compare this with the zeta function after measuring closure.
+
+
+
+## 11. Measure complete rotations before looking for zeros
+
+On the underlying logarithmic spiral, corresponding angular phases occur when the integer parameter increases by a factor $\exp(2\pi/|t|)$. These positions are generally not integers. We use the nearest even integer as the measurement boundary so that complete alternating pairs are retained. The triangle measures the actual accumulated reference at each boundary; we do not assume that it has the same direction as the underlying individual vector.
+
+The following experiment uses the first known rotational value, solely to illustrate the measurement before undertaking the independent search. At $t\approx14.13472514$, take three radial exponents, 0.4, 0.5 and 0.6. Compute successive accumulated vector positions and measure their distance from the original origin after each of the selected full-turn indices.
+
+![Computed reference positions and residual lengths at full-turn indices 8, 12, 16, 20, 24 and 28. All paths converge; only the central example approaches the original origin.](bhadra-spiral-assets/actual_paths.png){width=96%}
+
+The observed difference is fundamental. All three progressions contract, but their accumulated references need not return to the same point. The triangle and the fixed original reference distinguish shrinking corrections from actual cancellation.
+
+To estimate where the accumulated path is heading without explicitly summing infinitely many vectors, take the last two corresponding references $A=P_{n_1}$ and $B=P_{n_2}$. If their inherited contraction and rotation is represented by the complex factor $q=(n_2/n_1)^{-\sigma-it}$, extrapolation of a repeated similar displacement gives the approximate endpoint
+
+$$C\approx\frac{B-qA}{1-q}.$$
+
+This is a numerical measurement approximation, not an identity for the accumulated integer path. It permits a search for candidates while keeping the same geometric instrument. It is derived from $B-C\approx q(A-C)$, the similarity of two successive reference displacements from the eventual endpoint. Its accuracy must be checked numerically.
+
+
+
+## 12. Independently locating cancellation points
+
+The main experiment does not supply known zero positions. It scans both radial and rotational coordinates, using the square-coordinate map of Section 10. The starting grid is $\sigma=0.1,0.2,\ldots,0.9$ and $t=10,10.1,\ldots,40$. This gives 2,709 measurements. At each grid point at most 65,536 integer vectors are accumulated. The last two full-turn boundaries provide the endpoint estimate $C$. Local minima of the measured distance $|C|$ seed a two-variable numerical refinement of the real and imaginary components of $C$.
+
+The two coordinates are permitted to move independently in the refinement. Only after finding candidate closures do we compare them with zeta zeros. The following is the output of a fresh execution of the program on December 16, 2026, reproduced for this expanded review manuscript.
+
+| Candidate | Radial measurement | Rotational measurement | Estimated residual |
+|---:|---:|---:|---:|
+| 1 | 0.499999984566 | 14.134725733521 | 2.47e-14 |
+| 2 | 0.500000162848 | 21.022039953438 | 2.69e-14 |
+| 3 | 0.499999754550 | 25.010857911578 | 1.60e-13 |
+| 4 | 0.500000003831 | 30.424876589424 | 1.62e-13 |
+| 5 | 0.500000034194 | 32.935061971528 | 1.02e-13 |
+| 6 | 0.500000577196 | 37.586178412713 | 1.50e-13 |
+
+All six candidates exhibit near-equalization. The maximum deviation of the radial coordinate from one-half is $5.78\times10^{-7}$. The tiny residuals are those of the approximate endpoint model; they do not certify an equally tiny error in the limiting series. The finite grid and local refinement do not certify that all zeros in the region have been located.
+
+## 13. Comparison with Riemann
+
+The exact link between the geometric closure and Riemann arithmetic is supplied by the alternating representation:
 
 $$\eta(s)=(1-2^{1-s})\zeta(s).$$
 
-The multiplier is nonzero for \(0<\sigma<1\). Therefore within this strip, exact closure of the limiting displacement is equivalent to a zeta zero. This exact correspondence explains cancellation as vector closure; it does not by itself establish the critical-line restriction.
+For $0<\sigma<1$, the multiplicative factor is nonzero. Consequently, the exact return of the accumulated alternating measurements to the original origin is equivalent to a zero of the zeta function in that strip. The vector construction provides a geometric interpretation of this cancellation. The equality is not a new independent definition of a different function: it uses the same underlying arithmetic, expressed through successive displacements.
 
-## Independent location of closure candidates
 
-The geometric search is independent of known zero positions, not independent of the underlying alternating arithmetic. The experiment performed on December 16, 2026 used a grid of \(\sigma=0.1,0.2,\ldots,0.9\) and \(t=10,10.1,\ldots,40\) (2,709 initial samples). At each point we accumulated at most 65,536 integer vectors. We selected the last two full-phase boundaries of the underlying logarithmic spiral, rounded to even integer positions.
 
-Let \(A=P_{n_1}\) and \(B=P_{n_2}\) be the two measured references. With the inherited complex scale \(q=(n_2/n_1)^{-\sigma-it}\), the endpoint estimate is
+The numerical comparison below evaluates the Riemann zeros only after the geometric candidate search. No known zero locations were supplied to seed the search.
 
-$$C\approx \frac{B-qA}{1-q}.$$
+| No. | Bhadra rotational measurement | Riemann zero (imaginary part) | Absolute discrepancy |
+|---:|---:|---:|---:|
+| 1 | 14.134725733521 | 14.134725141735 | 5.92e-7 |
+| 2 | 21.022039953438 | 21.022039638772 | 3.15e-7 |
+| 3 | 25.010857911578 | 25.010857580146 | 3.31e-7 |
+| 4 | 30.424876589424 | 30.424876125860 | 4.64e-7 |
+| 5 | 32.935061971528 | 32.935061587739 | 3.84e-7 |
+| 6 | 37.586178412713 | 37.586178158826 | 2.54e-7 |
 
-This extrapolates the corresponding reference points; it is an approximation because the accumulated trajectory is not an exact geometric progression. Full angular precision is retained rather than rounding vectors to the 256-ray measurement grid.
+![The measured closure candidates align with the first six Riemann zeros at the displayed scale.](bhadra-spiral-assets/comparison.png){width=90%}
 
-Local minima in the grid of \(|C|\) seed a numerical refinement of both real coordinates. The refinement uses \((\sigma,t)\), which are invertibly related to \((a,b)\); it does not fix \(a=b\). Only after the candidate search do we compare with high-precision zeta zeros.
+The result supports the proposed geometric interpretation: the observed cancellation locations can be recovered by following the alternating integer displacements and measuring their eventual closure. Near-equalization emerges numerically without fixing the radial coordinate during the candidate refinement.
 
-| Candidate | Derived radial exponent | Geometric rotational parameter | Riemann rotational parameter | Absolute difference |
-|---:|---:|---:|---:|---:|
-| 1 | 0.499999984566 | 14.134725733521 | 14.134725141735 | 5.92e-7 |
-| 2 | 0.500000162848 | 21.022039953438 | 21.022039638772 | 3.15e-7 |
-| 3 | 0.499999754550 | 25.010857911578 | 25.010857580146 | 3.31e-7 |
-| 4 | 0.500000003831 | 30.424876589424 | 30.424876125860 | 4.64e-7 |
-| 5 | 0.500000034194 | 32.935061971528 | 32.935061587739 | 3.84e-7 |
-| 6 | 0.500000577196 | 37.586178412713 | 37.586178158826 | 2.54e-7 |
 
-All six estimated endpoints have magnitude below \(1.7\times10^{-13}\). This is a residual of the **approximate endpoint model**, not a certified error bound on the infinite sum. The discrepancies in the coordinates are the more meaningful accuracy comparison.
 
-<svg viewBox="0 0 520 150" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Six geometric closure candidates aligned with six Riemann zeros between 10 and 40">
-<g stroke="#b6c3c8"><path d="M50 47H490 M50 103H490"/></g>
-<g fill="#346b65"><circle cx="110.64" cy="47" r="5"/><circle cx="211.66" cy="47" r="5"/><circle cx="270.16" cy="47" r="5"/><circle cx="349.56" cy="47" r="5"/><circle cx="386.38" cy="47" r="5"/><circle cx="454.60" cy="47" r="5"/></g>
-<g fill="#52748f"><circle cx="110.64" cy="103" r="5"/><circle cx="211.66" cy="103" r="5"/><circle cx="270.16" cy="103" r="5"/><circle cx="349.56" cy="103" r="5"/><circle cx="386.38" cy="103" r="5"/><circle cx="454.60" cy="103" r="5"/></g>
-<g stroke="#9aabad" stroke-dasharray="3 4"><path d="M110.64 52V98 M211.66 52V98 M270.16 52V98 M349.56 52V98 M386.38 52V98 M454.60 52V98"/></g>
-<g font-size="13" fill="#233b4d"><text x="50" y="27">Bhadra endpoint candidates</text><text x="50" y="86">Riemann zeros</text><text x="50" y="134">10</text><text x="193" y="134">20</text><text x="340" y="134">30</text><text x="475" y="134">40</text></g></svg>
+### Extending the measurement to larger rotational scales
 
-The observed equalization is not imposed: the derived radial coordinates are close to one-half even though the search varies them independently. The finite scan is not an exhaustive or certified enumeration of zeros throughout the strip.
+The same square and triangle measure the progression at larger rotational parameters; no new geometry is needed. To test this, we selected three search windows independently of the known zero locations: $[98,102]$, $[998,1002]$ and $[99998,100002]$. Within each window we varied both radial and rotational coordinates. The initial grid used four radial measurements (0.2, 0.4, 0.6 and 0.8) and 81 rotational measurements spaced by 0.05. We refined local minima in both coordinates and selected the near-closure candidate closest to the center of each window.
 
-## Reproducibility
+At larger rotational scales, the two reference points are separated by multiple rotations, rather than only one rotation. Their even integer indices are selected at approximately corresponding phases of the window center; the actual complex correction between them retains the radial and angular difference at each tested point. We increase the number of successive alternating integer vectors during refinement. The same geometric endpoint estimate of Section 12 is used throughout.
 
-The following Python program reproduces the reported two-coordinate experiment. Install NumPy, SciPy and mpmath. The candidate search does not call the zeta function; mpmath is used only in the comparison after the scan.
+| Target scale | Measured radial coordinate | Bhadra rotational measurement |
+|---:|---:|---:|
+| 100 | 0.499999990883 | 98.831194212192 |
+| 1,000 | 0.499999996443 | 999.791571639464 |
+| 100,000 | 0.500000163185 | 99999.700948384880 |
+
+Only after the candidate search were the corresponding Riemann values computed, using mpmath's zeta function for the first two cases and its Riemann--Siegel Z-function for the third.
+
+| Target scale | Riemann rotational measurement | Absolute discrepancy |
+|---:|---:|---:|
+| 100 | 98.831194218194 | $6.00\times10^{-9}$ |
+| 1,000 | 999.791571557413 | $8.21\times10^{-8}$ |
+| 100,000 | 99999.700948588188 | $2.03\times10^{-7}$ |
+
+| Target scale | Final integer vectors | Approx. endpoint residual |
+|---:|---:|---:|
+| 100 | 1,048,576 | $1.81\times10^{-13}$ |
+| 1,000 | 1,048,576 | $2.74\times10^{-12}$ |
+| 100,000 | 4,194,304 | $6.67\times10^{-7}$ |
+
+The three measured radial coordinates approach one-half without fixing that coordinate in the search. The largest rotational discrepancy in these three experiments is approximately $2.03\times10^{-7}$. At 100,000, the computed endpoint is less precise owing to finite-vector extrapolation and floating-point phase sensitivity; the table reports the actual residual rather than declaring exact closure. These are three selected local searches, not an enumeration of all cancellation points between 40 and 100,000. The comparison illustrates how the same instrument extends across rotational scales.
+
+
+
+## 14. Conclusion: geometry as a model of cancellation
+
+Bhadra begins with a perpendicular measurement, uses the square to rotate and elongate it, then uses the triangle to measure differences. The conch-inspired progression carries the correction forward, the spiral records the growth or contraction, and the initial origin supplies the reference for global closure. These are the same operations at every stage. The geometry determines the accumulated displacement; the arithmetic records it.
+
+The exact correspondence of alternating-vector closure with zeta zeros and the nine measured cancellation candidates motivate a geometric explanation of the observed critical-line equalization. The conditional global constraint in Section 9 identifies a mechanism by which ordered corrections cannot cancel unless their opposing lengths equalize. The purpose of the model is to measure arithmetic progressions that exhibit spiral growth or contraction through the same geometric instrument: the square measures direction and scale, the triangle measures corrections, and the moving reference retains the accumulated displacement. Closure is measured from the initial origin. The numerical comparison with Riemann illustrates this application; the construction and its reproducible measurements are presented for the reader’s interpretation.
+
+**Acknowledgment.** The geometry-first research direction and conceptual development are by Manjunath Gowda. Developed in collaboration with ChatGPT, which assisted with mathematical formulation, numerical computation, illustrations and preparation of the manuscript.
+
+**References.** Bhadra: the three earlier papers linked in Section 1; [NIST DLMF, Chapter 25: Zeta and Related Functions](https://dlmf.nist.gov/25); [mpmath zeta function documentation](https://mpmath.org/doc/current/functions/zeta.html).
+
+
+
+## Appendix: reproducible numerical measurement
+
+Install NumPy, SciPy and mpmath. The program first constructs the vector endpoints, scans the two-coordinate grid and refines the candidates. Only the comparison at the end calls the Riemann zero routine. It uses full angular precision. The endpoint estimate and integer phase boundaries are approximate, as explained in Section 11.
+
+
+```python
+import numpy as np
+from scipy.optimize import root
+import mpmath as mp
+# Direct vectors; two complete-phase samples at even integer boundaries.
+N=65536
+n=np.arange(1,N+1,dtype=float); l=np.log(n); sign=np.where(n%2==1,1.,-1.)
+def endpoint(sigma,t):
+    # Last two full turns of the underlying logarithmic rotation.
+    k=int(t*np.log(N)/(2*np.pi)); k=max(k,1)
+    b=min(N,2*round(np.exp(2*np.pi*k/t)/2)); a=max(2,2*round(np.exp(2*np.pi*(k-1)/t)/2))
+    if a>=b: a=b//2//2*2
+    v=sign[:b]*np.exp((-sigma-1j*t)*l[:b]); A=np.sum(v[:a]); B=np.sum(v)
+    q=np.exp((-sigma-1j*t)*np.log(b/a)); return (B-q*A)/(1-q)
+def f(x):
+    s,t=x
+    if not (0.01<s<0.99 and 1<t<42): return [10+s,10+t]
+    z=endpoint(s,t);return [z.real,z.imag]
+# coarse scan; candidates by local minima in 2D, then refine both variables
+ss=np.arange(.1,1,.1); ts=np.arange(10,40.001,.1)
+V=np.array([[abs(endpoint(s,t)) for t in ts] for s in ss]); candidates=[]
+for i in range(1,len(ss)-1):
+ for j in range(1,len(ts)-1):
+  if V[i,j]<=V[i-1:i+2,j-1:j+2].min():
+   r=root(f,[ss[i],ts[j]],tol=1e-10)
+   if np.linalg.norm(f(r.x))<1e-6 and all(np.linalg.norm(r.x-x)>1e-4 for x in candidates):candidates.append(r.x)
+mp.mp.dps=35
+for i,(s,t) in enumerate(sorted(candidates,key=lambda x:x[1]),1):
+ z=mp.zetazero(i); print(i,format(s,'.12f'),format(t,'.12f'),format(abs(endpoint(s,t)),'.3g'),mp.nstr(z.imag,16),format(abs(t-float(z.imag)),'.3g'))
+
+```
+
+
+
+## Appendix B: measurement at larger rotational scales
+
+The following extension uses the same endpoint construction with fixed reference indices within each search window, preserving the complex correction between the two reference points. The comparison routine runs only after the candidate search.
 
 ```python
 import numpy as np
 from scipy.optimize import root
 import mpmath as mp
 
-N = 65536
-n = np.arange(1, N+1, dtype=float)
-l = np.log(n)
-sign = np.where(n % 2 == 1, 1., -1.)
+def instrument(center,N):
+    b=N//2*2
+    turns=max(1,round(center*np.log(2)/(2*np.pi)))
+    a=2*round(b*np.exp(-2*np.pi*turns/center)/2)
+    n=np.arange(1,b+1,dtype=float); l=np.log(n); sign=np.ones(b); sign[1::2]=-1
+    def endpoint(s,t):
+        v=sign*np.exp((-s-1j*t)*l)
+        A=np.sum(v[:a]); B=np.sum(v)
+        q=np.exp((-s-1j*t)*np.log(b/a))
+        return (B-q*A)/(1-q)
+    return endpoint,a,b,turns
 
-def endpoint(sigma, t):
-    k = max(1, int(t*np.log(N)/(2*np.pi)))
-    b = min(N, 2*round(np.exp(2*np.pi*k/t)/2))
-    a = max(2, 2*round(np.exp(2*np.pi*(k-1)/t)/2))
-    if a >= b:
-        a = b//2//2*2
-    v = sign[:b]*np.exp((-sigma-1j*t)*l[:b])
-    A, B = np.sum(v[:a]), np.sum(v)
-    q = np.exp((-sigma-1j*t)*np.log(b/a))
-    return (B-q*A)/(1-q)
+def solve(ep,x):
+    def f(v):
+        s,t=v
+        if not 0.02<s<0.98: return [10+s,10+s]
+        c=ep(s,t); return [c.real,c.imag]
+    r=root(f,x,tol=1e-10)
+    return r.x,np.linalg.norm(f(r.x))
 
-def f(x):
-    s,t = x
-    if not (0.01 < s < 0.99 and 1 < t < 42):
-        return [10+s, 10+t]
-    z = endpoint(s,t)
-    return [z.real, z.imag]
+results=[]
+for center in (100,1000,100000):
+    ep,a,b,k=instrument(center,65536 if center<100000 else 131072)
+    ts=np.linspace(center-2,center+2,81); ss=np.arange(.2,.81,.2)
+    V=np.array([[abs(ep(s,t)) for t in ts] for s in ss]); candidates=[]
+    for i in range(len(ss)):
+        for j in range(1,len(ts)-1):
+            if V[i,j]<=V[max(0,i-1):i+2,j-1:j+2].min():
+                x,r=solve(ep,[ss[i],ts[j]])
+                if r<1e-6 and abs(x[1]-center)<=2 and all(np.linalg.norm(x-y)>1e-4 for y in candidates): candidates.append(x)
+    if not candidates: print('No candidates',center,flush=True);continue
+    x=min(candidates,key=lambda x:abs(x[1]-center));print('coarse',center,x,flush=True)
+    for N in ([262144,1048576] if center<100000 else [1048576,4194304]):
+        ep,a,b,k=instrument(center,N); x,r=solve(ep,x);print('refined',center,N,a,k,repr(x[0]),repr(x[1]),r,flush=True)
+    results.append((center,*x,r,N,a,k))
+# Only after all candidates located, compare using zeta.
+mp.mp.dps=35
+for center,s,t,r,N,a,k in results:
+    if center >= 100000:
+        with mp.workdps(20):
+            h=mp.findroot(mp.siegelz,(mp.mpf(t),mp.mpf(t)+mp.mpf('.00001')),tol=mp.mpf('1e-18'))
+        z=mp.mpc(mp.mpf('.5'),h)
+    else:
+        z=mp.findroot(mp.zeta,(mp.mpc(s,t),mp.mpc(s,t+.001)),tol=mp.mpf('1e-30'))
+    print('RESULT',center,format(s,'.12f'),format(t,'.12f'),format(r,'.3g'),mp.nstr(z.imag,18),mp.nstr(z.real,15),format(abs(t-float(z.imag)),'.3g'),N,a,k,flush=True)
 
-ss = np.arange(.1, 1, .1)
-ts = np.arange(10, 40.001, .1)
-V = np.array([[abs(endpoint(s,t)) for t in ts] for s in ss])
-candidates = []
-for i in range(1,len(ss)-1):
-    for j in range(1,len(ts)-1):
-        if V[i,j] <= V[i-1:i+2,j-1:j+2].min():
-            r = root(f,[ss[i],ts[j]],tol=1e-10)
-            if (np.linalg.norm(f(r.x)) < 1e-6
-                and all(np.linalg.norm(r.x-x)>1e-4
-                        for x in candidates)):
-                candidates.append(r.x)
-
-# Comparison only, after locating candidates.
-mp.mp.dps = 35
-for i,(s,t) in enumerate(sorted(candidates,key=lambda x:x[1]),1):
-    z = mp.zetazero(i)
-    print(i, s, t, abs(endpoint(s,t)), mp.nstr(z.imag,16),
-          abs(t-float(z.imag)))
 ```
-
-## Conclusion
-
-Bhadra interprets a zero as a completed accumulated geometric transformation: the radial and angular corrections cancel, and the moving reference returns to the original point. The square provides the measurement framework; the triangle measures the remaining displacement; the conch and spiral motivate inherited growth and correction.
-
-The exact connection with the alternating zeta representation establishes the closure interpretation. The numerical experiment shows that six measured closure candidates exhibit approximate equalization and align with six known Riemann zeros without prescribing their locations.
-
-We propose that the geometry of inherited spiral corrections may explain why the critical-line equalization occurs. Establishing this as a necessary condition for every nontrivial zero would require a further geometric argument; neither the finite search nor the conditional half-plane constraint establishes that conclusion. A geometric proof, if achieved, would be as valid as an algebraic one.
-
-## Sources and acknowledgment
-
-- Bhadra: [From Triangle to Circle](triangle-to-circle.qmd), [Proportionality and Transformation](bhadra-002.qmd), [Ardhaccheda — Positional Computation](bhadra-ardhaccheda.qmd).
-- NIST Digital Library of Mathematical Functions, [Chapter 25: Zeta and Related Functions](https://dlmf.nist.gov/25).
-- mpmath documentation, [Zeta functions](https://mpmath.org/doc/current/functions/zeta.html).
-
-The geometry-first research direction and conceptual development are by Manjunath Gowda. Developed in collaboration with ChatGPT, which assisted with mathematical formulation, numerical experimentation, reproducibility and preparation of this paper. The interpretations are proposed research, not a claim of a historical derivation of the zeta function or a resolution of the Riemann hypothesis.
