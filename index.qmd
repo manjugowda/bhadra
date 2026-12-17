@@ -105,3 +105,11 @@ How does the corner of a square lead to an approximation? Follow the Śulba cons
 An investigation combining Vīrasena's *Ardhaccheda* and Mahāvīrācārya's positional procedures: repeated halving and doubling, selecting powers of two, and reconstructing whole numbers through positional arithmetic. Worked examples include 49 × 512 = 25,088 and calculations involving hundreds of digits. Historical methods and modern reconstruction are clearly distinguished.
 
 *December 12, 2026*
+
+### Spiral Growth, Correction and Cancellation
+
+**[Read the research paper](bhadra-spiral-cancellation.qmd)** · [Download the illustrated PDF](bhadra-spiral-assets/Bhadra-Spiral-Growth-Review-Final.pdf)
+
+Beginning with the real and imaginary plane, this investigation develops the square as a measurement instrument and the triangle as a means of measuring radial and angular corrections. Conch-inspired spiral growth, rotation, elongation and moving references lead to a geometric model of cancellation. The model is applied to Riemann arithmetic, with numerical comparisons at rotational parameters up to 100,000 and reproducible verification programs.
+
+*December 16, 2026*
