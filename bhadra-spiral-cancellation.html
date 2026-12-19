@@ -250,9 +250,22 @@ window.Quarto = {
   <ul class="collapse">
   <li><a href="#extending-the-measurement-to-larger-rotational-scales" id="toc-extending-the-measurement-to-larger-rotational-scales" class="nav-link" data-scroll-target="#extending-the-measurement-to-larger-rotational-scales">Extending the measurement to larger rotational scales</a></li>
   </ul></li>
-  <li><a href="#conclusion-geometry-as-a-model-of-cancellation" id="toc-conclusion-geometry-as-a-model-of-cancellation" class="nav-link" data-scroll-target="#conclusion-geometry-as-a-model-of-cancellation">14. Conclusion: geometry as a model of cancellation</a></li>
-  <li><a href="#appendix-reproducible-numerical-measurement" id="toc-appendix-reproducible-numerical-measurement" class="nav-link" data-scroll-target="#appendix-reproducible-numerical-measurement">Appendix: reproducible numerical measurement</a></li>
+  <li><a href="#numerical-accuracy-measure-the-endpoint-and-the-limit-separately" id="toc-numerical-accuracy-measure-the-endpoint-and-the-limit-separately" class="nav-link" data-scroll-target="#numerical-accuracy-measure-the-endpoint-and-the-limit-separately">14. Numerical accuracy: measure the endpoint and the limit separately</a>
+  <ul class="collapse">
+  <li><a href="#the-omitted-tail-correction" id="toc-the-omitted-tail-correction" class="nav-link" data-scroll-target="#the-omitted-tail-correction">The omitted tail correction</a></li>
+  <li><a href="#solver-tolerance-at-large-rotational-measurements" id="toc-solver-tolerance-at-large-rotational-measurements" class="nav-link" data-scroll-target="#solver-tolerance-at-large-rotational-measurements">Solver tolerance at large rotational measurements</a></li>
+  </ul></li>
+  <li><a href="#what-determines-closure-three-arithmetic-constructions" id="toc-what-determines-closure-three-arithmetic-constructions" class="nav-link" data-scroll-target="#what-determines-closure-three-arithmetic-constructions">15. What determines closure? Three arithmetic constructions</a>
+  <ul class="collapse">
+  <li><a href="#a.-interior-zeros-of-the-alternating-riemann-series" id="toc-a.-interior-zeros-of-the-alternating-riemann-series" class="nav-link" data-scroll-target="#a.-interior-zeros-of-the-alternating-riemann-series">A. Interior zeros of the alternating Riemann series</a></li>
+  <li><a href="#b.-additional-boundary-closures-of-the-same-path" id="toc-b.-additional-boundary-closures-of-the-same-path" class="nav-link" data-scroll-target="#b.-additional-boundary-closures-of-the-same-path">B. Additional boundary closures of the same path</a></li>
+  <li><a href="#c.-davenportheilbronn-off-line-closure-within-the-strip" id="toc-c.-davenportheilbronn-off-line-closure-within-the-strip" class="nav-link" data-scroll-target="#c.-davenportheilbronn-off-line-closure-within-the-strip">C. Davenport–Heilbronn: off-line closure within the strip</a></li>
+  </ul></li>
+  <li><a href="#relationship-to-earlier-research" id="toc-relationship-to-earlier-research" class="nav-link" data-scroll-target="#relationship-to-earlier-research">16. Relationship to earlier research</a></li>
+  <li><a href="#conclusion-a-reusable-geometry-first-measurement-model" id="toc-conclusion-a-reusable-geometry-first-measurement-model" class="nav-link" data-scroll-target="#conclusion-a-reusable-geometry-first-measurement-model">17. Conclusion: a reusable geometry-first measurement model</a></li>
+  <li><a href="#appendix-a-original-numerical-candidate-search" id="toc-appendix-a-original-numerical-candidate-search" class="nav-link" data-scroll-target="#appendix-a-original-numerical-candidate-search">Appendix A: original numerical candidate search</a></li>
   <li><a href="#appendix-b-measurement-at-larger-rotational-scales" id="toc-appendix-b-measurement-at-larger-rotational-scales" class="nav-link" data-scroll-target="#appendix-b-measurement-at-larger-rotational-scales">Appendix B: measurement at larger rotational scales</a></li>
+  <li><a href="#appendix-c-numerical-audit-of-the-published-candidates" id="toc-appendix-c-numerical-audit-of-the-published-candidates" class="nav-link" data-scroll-target="#appendix-c-numerical-audit-of-the-published-candidates">Appendix C: numerical audit of the published candidates</a></li>
   </ul>
 </nav>
     </div>
@@ -262,7 +275,7 @@ window.Quarto = {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">Spiral Growth, Correction and Cancellation</h1>
-<p class="subtitle lead">A geometry-first model for arithmetic involving spiral growth, with application to Riemann zeros</p>
+<p class="subtitle lead">A geometry-first measurement framework, with applications to Dirichlet series</p>
 </div>
 
 
@@ -283,6 +296,12 @@ window.Quarto = {
     </div>
   </div>
   
+    <div>
+    <div class="quarto-title-meta-heading">Modified</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date-modified">December 19, 2026</p>
+    </div>
+  </div>
     
   </div>
   
@@ -291,11 +310,11 @@ window.Quarto = {
 </header>
 
 
-<p><a href="bhadra-spiral-assets/Bhadra-Spiral-Growth-Review-Final.pdf">Download the research paper (PDF)</a> · <a href="bhadra-spiral-assets/bhadra_scan.py">Verification program</a> · <a href="bhadra-spiral-assets/bhadra_scale_scan.py">Larger-scale verification</a></p>
+<p><a href="bhadra-spiral-assets/Bhadra-Spiral-Growth-Review-Final.pdf">Download the research paper (PDF)</a> · <a href="bhadra-spiral-assets/bhadra_scan.py">Verification program</a> · <a href="bhadra-spiral-assets/bhadra_scale_scan.py">Larger-scale verification</a> · <a href="bhadra-spiral-assets/bhadra_revision_audit.py">Numerical audit</a></p>
 <section id="abstract" class="level2">
 <h2 class="anchored" data-anchor-id="abstract">Abstract</h2>
 <p>We develop a model of cancellation starting from the real and imaginary directions of a plane. The square supplies a measurement instrument, rotation transforms a measurement, and the triangle measures the elongation and remaining displacement. Inspired by our earlier conch construction, we follow successive growth or contraction while carrying the reference point forward. A completed rotation may return to the same angular phase without returning to the initial spatial position. The remaining radial and angular corrections quantify this difference. Cancellation occurs when the accumulated displacement returns to the original reference.</p>
-<p>Only after establishing this geometric framework do we represent it using the alternating integer measurements associated with the Riemann zeta function. A two-coordinate numerical search, with neither the real exponent nor known zero locations fixed, locates six near-closure points in the range of rotational parameters 10 to 40. The measured radial exponents approach one-half, and the rotational measurements agree with the first six zeta zeros to within <span class="math inline">\(6\times10^{-7}\)</span>. Additional independent local searches near rotational parameters 100, 1,000 and 100,000 recover three further closure candidates, with rotational discrepancies below <span class="math inline">\(2.1\times10^{-7}\)</span>. This paper presents a geometric measurement model for arithmetic involving spiral growth, rotation and accumulated correction. The Riemann zeta function serves as a numerical application of the model.</p>
+<p>The framework is applied to the alternating integer vectors of the Dirichlet eta function. A two-coordinate numerical search recovers six candidates between rotational parameters 10 and 40, and three selected candidates near 100, 1,000 and 100,000. Neither coordinate is fixed during refinement. These computations use direct partial sums and a two-reference endpoint extrapolation. We distinguish the extrapolation residual from the actual limiting residual, test the effect of an omitted tail correction, and compare closure in three different settings: zeta zeros inside the critical strip, additional eta zeros on its boundary, and off-line zeros of the Davenport–Heilbronn function. The comparison establishes the scope of the geometric measurement framework and identifies the arithmetic-specific question that remains.</p>
 </section>
 <section id="why-begin-with-geometry" class="level2">
 <h2 class="anchored" data-anchor-id="why-begin-with-geometry">1. Why begin with geometry?</h2>
@@ -412,6 +431,7 @@ window.Quarto = {
 </div>
 <p>In the example, every revolution repeats the same internal geometric pattern at a different scale. The full-turn residuals consequently retain their direction. Their sizes increase in the expansion case and decrease in the contraction case. The local origin moves, even though the original origin remains the reference against which global displacement is measured.</p>
 <p>We distinguish three operations: rotation changes direction, elongation changes scale, and displacement carries the reference forward. Completing a revolution restores the angular phase of the measurement; it need not restore its spatial position. The remaining displacement is the correction we carry into the next revolution.</p>
+<p>The distinction is visible even in this simple deterministic example. With first-step length one and contraction per step <span class="math inline">\(q=1.57^{-1/8}\)</span>, repeated steps turn by 45 degrees. Their limiting displacement is <span class="math inline">\(1/(1-q e^{i\pi/4})\)</span>, with length approximately 1.3403. The spiral converges but does not close at <span class="math inline">\(O_0\)</span>. Shrinking corrections and a returning angular phase are not sufficient for spatial cancellation. This is a consequence of the chosen geometry, not a random disturbance.</p>
 <p>This figure uses a constant factor to make the inherited geometry visible. The later integer-vector construction has a varying radial ratio and angular step, both determined by the integer progression. We do not introduce independently selected or random corrections.</p>
 </section>
 <section id="the-triangle-correction-on-one-side-equalization-on-the-other" class="level2">
@@ -426,7 +446,7 @@ window.Quarto = {
 <p>If the incoming measurement were exactly opposite to the first, only their difference in length would remain. If their lengths were identical but their directions missed opposition, an angular residual would remain. For the general triangle both contributions are present. By the law of cosines, or by resolving the displacement into two perpendicular components, the residual is measured by</p>
 <p><span class="math display">\[R^2=\underbrace{(A-B)^2}_{\text{radial difference}}+\underbrace{4AB\sin^2(\epsilon/2)}_{\text{angular difference}}.\]</span></p>
 <p>Neither term is negative. Two nonzero measurements therefore cancel completely precisely when their lengths equalize and their directions oppose one another. This is a geometric result, independent of the absolute direction of the first measurement.</p>
-<p>For example, take <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=0.8\)</span>, and an angular departure from opposition of 30 degrees. The radial difference is 0.2. The angular contribution expressed as a length is approximately 0.463. The remaining diagonal measurement is approximately 0.504. If we correct only the angle, 0.2 remains. If we equalize only the lengths, an angular residual remains. Correct both, and the two measurements close.</p>
+<p>For example, take <span class="math inline">\(A=1\)</span>, <span class="math inline">\(B=0.8\)</span>, and an angular departure from opposition of 25 degrees (as illustrated). The radial difference is 0.2. The angular contribution expressed as a length is approximately 0.387. The remaining diagonal measurement is approximately 0.436. If we correct only the angle, 0.2 remains. If we equalize only the lengths, an angular residual remains. Correct both, and the two measurements close.</p>
 <p>The same instrument measures the distance between successive accumulated reference points. If their radial distances from <span class="math inline">\(O_0\)</span> are <span class="math inline">\(r_1,r_2\)</span> and their angular separation is <span class="math inline">\(\Delta\theta\)</span>, the distance between them is</p>
 <p><span class="math display">\[D^2=(r_1-r_2)^2+4r_1r_2\sin^2(\Delta\theta/2).\]</span></p>
 <p>The first triangle measures cancellation between two displacements. The second measures correction between two positions. We use both, retaining their directions, rather than adding residual lengths alone.</p>
@@ -455,9 +475,10 @@ window.Quarto = {
 <h2 class="anchored" data-anchor-id="a-global-constraint-on-inherited-corrections">9. A global constraint on inherited corrections</h2>
 <p>Our square instrument allows opposite directions to be paired after a complete revolution. For eight equally spaced directions, compare the first measurement with the fifth, the second with the sixth, and so on. During consistent radial expansion, every later opposing measurement is at least as long as its earlier partner. Their residuals therefore point into a common half-plane. During consistent contraction the signs reverse, but the corresponding residuals still occupy a common half-plane.</p>
 <p>This observation does not depend on choosing a particular absolute direction. Nor does it require a constant growth factor. For 256 directions there are 128 opposing pairs. Provided all paired radial differences have the same sign, every nonzero residual has a positive projection onto the central direction of that half-plane. Adding positive projections cannot produce zero. Therefore complete closure within this ordered family requires equality of all opposing pairs.</p>
-<p>More precisely, for <span class="math inline">\(2m\)</span> equally spaced directions with measured lengths <span class="math inline">\(a_j\)</span>, pairing opposite directions and projecting onto the common central ray gives the bound</p>
+<p>More precisely, for <span class="math inline">\(2m\)</span> equally spaced directions with measured lengths <span class="math inline">\(a_j\)</span>, <strong>provided all the differences <span class="math inline">\(a_j-a_{j+m}\)</span> are nonnegative or all are nonpositive</strong>, pairing opposite directions and projecting onto the common central ray gives the bound</p>
 <p><span class="math display">\[R\geq\sin\left(\frac{\pi}{2m}\right)\sum_{j=0}^{m-1}|a_j-a_{j+m}|.\]</span></p>
-<p>The bound is independent of the orientation of the instrument. For any finite number of divisions the sine factor is positive, so the accumulated residual cannot vanish unless all paired differences vanish. This is a global statement over a full rotation under the stated ordering. Across rotations sharing a common projection direction, their positive projected displacements accumulate. The bound applies when the stated ordering holds.</p>
+<p>The bound is independent of the orientation of the instrument. For any finite number of divisions the sine factor is positive, so the accumulated residual cannot vanish unless all paired differences vanish. This is a global statement over a full rotation under the stated ordering. Across rotations sharing a common projection direction, their positive projected displacements accumulate. The bound applies when the stated ordering holds. At 256 directions the coefficient is about 0.01227; it tends to zero as the number of divisions increases. A uniform limiting bound requires additional control of the projected differences.</p>
+<p>The same-sign condition is essential: six equally spaced vectors with successive lengths 2, 1, 2, 1, 2, 1 form two interleaved equilateral triangles whose vector sums both vanish. Their opposing differences have mixed signs. Thus the bound is not an assertion about every deterministic rotating progression. Nor does equality of opposing displacement lengths imply equality of the input coordinates of a complex function.</p>
 <section id="the-complete-bhadra-instrument" class="level3">
 <h3 class="anchored" data-anchor-id="the-complete-bhadra-instrument">The complete Bhadra instrument</h3>
 <table class="caption-top table">
@@ -511,12 +532,12 @@ window.Quarto = {
 </section>
 <section id="applying-the-instrument-to-riemann-arithmetic" class="level2">
 <h2 class="anchored" data-anchor-id="applying-the-instrument-to-riemann-arithmetic">10. Applying the instrument to Riemann arithmetic</h2>
-<p>Riemann’s zeta function is a function of a complex input <span class="math inline">\(s=\sigma+it\)</span>. Its nontrivial zeros are the inputs in the critical strip <span class="math inline">\(0&lt;\sigma&lt;1\)</span> for which the function vanishes. The Riemann hypothesis states that every such zero has real coordinate <span class="math inline">\(\sigma=1/2\)</span>. We are interested in interpreting the zeros as geometric closure events, and in exploring why the observed closures exhibit equalization.</p>
+<p>Riemann’s zeta function is a function of a complex input <span class="math inline">\(s=\sigma+it\)</span>. Its nontrivial zeros are the inputs in the critical strip <span class="math inline">\(0&lt;\sigma&lt;1\)</span> for which the function vanishes. The Riemann hypothesis states that every such zero has real coordinate <span class="math inline">\(\sigma=1/2\)</span>. We are interested in measuring the zeros as geometric closure events and comparing the observed closures across different arithmetic progressions.</p>
 <section id="independent-measurement-of-the-two-coordinates" class="level3">
 <h3 class="anchored" data-anchor-id="independent-measurement-of-the-two-coordinates">Independent measurement of the two coordinates</h3>
 <p>Return to the square transformation from Section 3. We choose a coordinate translation and scaling that places the center of the critical strip at zero difference in our square coordinates:</p>
 <p><span class="math display">\[s=\frac{1+Z+iZ}{2},\qquad \sigma=\frac{1+a-b}{2},\qquad t=\frac{a+b}{2}.\]</span></p>
-<p>The difference of the perpendicular measurements determines the radial exponent, and their sum determines the rotational parameter. This is an invertible change of coordinates, not a constraint. In particular <span class="math inline">\(a=b\)</span> corresponds to <span class="math inline">\(\sigma=1/2\)</span> by construction of the coordinate system; whether a closure occurs there must be measured separately. The search below allows both coordinates to vary.</p>
+<p>The difference of the perpendicular measurements determines the radial exponent, and their sum determines the rotational parameter. This is an invertible change of coordinates, not a constraint. In particular <span class="math inline">\(a=b\)</span> corresponds to <span class="math inline">\(\sigma=1/2\)</span> by construction of the coordinate system; whether a closure occurs there must be measured separately. The search below allows both coordinates to vary. It implements the equivalent coordinates <span class="math inline">\((\sigma,t)\)</span> directly; the square map is an interpretive coordinate transformation, not an additional root-finding operation.</p>
 </section>
 <section id="the-integer-spiral-and-the-moving-reference" class="level3">
 <h3 class="anchored" data-anchor-id="the-integer-spiral-and-the-moving-reference">The integer spiral and the moving reference</h3>
@@ -524,6 +545,7 @@ window.Quarto = {
 <p>To obtain a convergent displacement in the critical strip we take an additional half-turn for the even integer vectors. Place them head to tail starting at <span class="math inline">\(O_0=0\)</span>. For example, the first displacement is one unit along the real direction; the second is the opposite of the vector at integer two. The third starts from the endpoint of those two, and so on. The local reference after <span class="math inline">\(N\)</span> measurements is</p>
 <p><span class="math display">\[P_N=\sum_{n=1}^{N}(-1)^{n-1}n^{-\sigma}\bigl(\cos(t\log n)-i\sin(t\log n)\bigr).\]</span></p>
 <p>The construction is directly determined by the input coordinates, and the initial origin is never reset. The alternating series converges for <span class="math inline">\(\sigma&gt;0\)</span> (pairing consecutive terms yields a convergent sequence of pair differences). Its limit is the Dirichlet eta function. We will compare this with the zeta function after measuring closure.</p>
+<p>The integer-vector angles are not equally spaced. Even though the unweighted magnitudes decrease for every positive radial exponent, the opposite-ray pairing required by Section 9 is not established for these displacements. In particular the monotonic length ordering holds at 0.4, 0.5 and 0.6; it cannot distinguish these inputs by itself. The square and triangle are measurement instruments applicable to this path, whereas the Section 9 constraint is a theorem about a narrower family.</p>
 </section>
 </section>
 <section id="measure-complete-rotations-before-looking-for-zeros" class="level2">
@@ -539,11 +561,11 @@ window.Quarto = {
 <p>The observed difference is fundamental. All three progressions contract, but their accumulated references need not return to the same point. The triangle and the fixed original reference distinguish shrinking corrections from actual cancellation.</p>
 <p>To estimate where the accumulated path is heading without explicitly summing infinitely many vectors, take the last two corresponding references <span class="math inline">\(A=P_{n_1}\)</span> and <span class="math inline">\(B=P_{n_2}\)</span>. If their inherited contraction and rotation is represented by the complex factor <span class="math inline">\(q=(n_2/n_1)^{-\sigma-it}\)</span>, extrapolation of a repeated similar displacement gives the approximate endpoint</p>
 <p><span class="math display">\[C\approx\frac{B-qA}{1-q}.\]</span></p>
-<p>This is a numerical measurement approximation, not an identity for the accumulated integer path. It permits a search for candidates while keeping the same geometric instrument. It is derived from <span class="math inline">\(B-C\approx q(A-C)\)</span>, the similarity of two successive reference displacements from the eventual endpoint. Its accuracy must be checked numerically.</p>
+<p>This is a numerical measurement approximation, not an identity for the accumulated integer path. It permits a search for candidates using partial-sum geometry. The expression is a two-point extrapolation of the leading tail, and does not implement the Section 9 inequality or a 256-ray discretization. It is derived from <span class="math inline">\(B-C\approx q(A-C)\)</span>, the similarity of two successive reference displacements from the eventual endpoint. Its accuracy must be checked numerically. The full-turn boundary changes discretely as <span class="math inline">\(t\)</span> changes, so this estimator is piecewise defined and can jump at those changes. Full turns are a measurement convention, not a requirement for accurate extrapolation.</p>
 </section>
 <section id="independently-locating-cancellation-points" class="level2">
 <h2 class="anchored" data-anchor-id="independently-locating-cancellation-points">12. Independently locating cancellation points</h2>
-<p>The main experiment does not supply known zero positions. It scans both radial and rotational coordinates, using the square-coordinate map of Section 10. The starting grid is <span class="math inline">\(\sigma=0.1,0.2,\ldots,0.9\)</span> and <span class="math inline">\(t=10,10.1,\ldots,40\)</span>. This gives 2,709 measurements. At each grid point at most 65,536 integer vectors are accumulated. The last two full-turn boundaries provide the endpoint estimate <span class="math inline">\(C\)</span>. Local minima of the measured distance <span class="math inline">\(|C|\)</span> seed a two-variable numerical refinement of the real and imaginary components of <span class="math inline">\(C\)</span>.</p>
+<p>The main experiment does not supply known zero positions. It scans both radial and rotational coordinates, in the equivalent radial and rotational coordinates of Section 10. The starting grid is <span class="math inline">\(\sigma=0.1,0.2,\ldots,0.9\)</span> and <span class="math inline">\(t=10,10.1,\ldots,40\)</span>. This gives 2,709 measurements. At each grid point at most 65,536 integer vectors are accumulated. The last two full-turn boundaries provide the endpoint estimate <span class="math inline">\(C\)</span>. Local minima of the measured distance <span class="math inline">\(|C|\)</span> seed a two-variable numerical refinement of the real and imaginary components of <span class="math inline">\(C\)</span>.</p>
 <p>The two coordinates are permitted to move independently in the refinement. Only after finding candidate closures do we compare them with zeta zeros. The following is the output of a fresh execution of the program on December 16, 2026, reproduced for this expanded review manuscript.</p>
 <table class="caption-top table">
 <colgroup>
@@ -599,7 +621,7 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>All six candidates exhibit near-equalization. The maximum deviation of the radial coordinate from one-half is <span class="math inline">\(5.78\times10^{-7}\)</span>. The tiny residuals are those of the approximate endpoint model; they do not certify an equally tiny error in the limiting series. The finite grid and local refinement do not certify that all zeros in the region have been located.</p>
+<p>All six candidates exhibit near-equalization. The maximum deviation of the radial coordinate from one-half is <span class="math inline">\(5.77\times10^{-7}\)</span>. The tiny residuals are those of the approximate endpoint model; they do not certify an equally tiny error in the limiting series. The finite grid and local refinement do not certify that all zeros in the region have been located.</p>
 </section>
 <section id="comparison-with-riemann" class="level2">
 <h2 class="anchored" data-anchor-id="comparison-with-riemann">13. Comparison with Riemann</h2>
@@ -667,7 +689,7 @@ window.Quarto = {
 <figcaption>The measured closure candidates align with the first six Riemann zeros at the displayed scale.</figcaption>
 </figure>
 </div>
-<p>The result supports the proposed geometric interpretation: the observed cancellation locations can be recovered by following the alternating integer displacements and measuring their eventual closure. Near-equalization emerges numerically without fixing the radial coordinate during the candidate refinement.</p>
+<p>The agreement confirms that the direct summation and approximate endpoint procedure recovers these known zero locations without supplying them as initial guesses. The closure interpretation follows exactly from the eta identity. The computation does not independently derive the critical-line condition from the geometry.</p>
 <section id="extending-the-measurement-to-larger-rotational-scales" class="level3">
 <h3 class="anchored" data-anchor-id="extending-the-measurement-to-larger-rotational-scales">Extending the measurement to larger rotational scales</h3>
 <p>The same square and triangle measure the progression at larger rotational parameters; no new geometry is needed. To test this, we selected three search windows independently of the known zero locations: <span class="math inline">\([98,102]\)</span>, <span class="math inline">\([998,1002]\)</span> and <span class="math inline">\([99998,100002]\)</span>. Within each window we varied both radial and rotational coordinates. The initial grid used four radial measurements (0.2, 0.4, 0.6 and 0.8) and 81 rotational measurements spaced by 0.05. We refined local minima in both coordinates and selected the near-closure candidate closest to the center of each window.</p>
@@ -756,19 +778,279 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>The three measured radial coordinates approach one-half without fixing that coordinate in the search. The largest rotational discrepancy in these three experiments is approximately <span class="math inline">\(2.03\times10^{-7}\)</span>. At 100,000, the computed endpoint is less precise owing to finite-vector extrapolation and floating-point phase sensitivity; the table reports the actual residual rather than declaring exact closure. These are three selected local searches, not an enumeration of all cancellation points between 40 and 100,000. The comparison illustrates how the same instrument extends across rotational scales.</p>
+<p>The three measured radial coordinates approach one-half without fixing that coordinate in the search. The largest rotational discrepancy in these three experiments is approximately <span class="math inline">\(2.03\times10^{-7}\)</span>. At 100,000, the original refinement terminates with a larger endpoint residual. Its solver tolerance is relative to the scale of the coordinates; the original experiment does not isolate the effects of solver termination, floating-point arithmetic and tail approximation. The reported residual should not be attributed to phase sensitivity alone. These are three selected local searches, not an enumeration of all cancellation points between 40 and 100,000. The comparison illustrates how the same instrument extends across rotational scales.</p>
 </section>
 </section>
-<section id="conclusion-geometry-as-a-model-of-cancellation" class="level2">
-<h2 class="anchored" data-anchor-id="conclusion-geometry-as-a-model-of-cancellation">14. Conclusion: geometry as a model of cancellation</h2>
-<p>Bhadra begins with a perpendicular measurement, uses the square to rotate and elongate it, then uses the triangle to measure differences. The conch-inspired progression carries the correction forward, the spiral records the growth or contraction, and the initial origin supplies the reference for global closure. These are the same operations at every stage. The geometry determines the accumulated displacement; the arithmetic records it.</p>
-<p>The exact correspondence of alternating-vector closure with zeta zeros and the nine measured cancellation candidates motivate a geometric explanation of the observed critical-line equalization. The conditional global constraint in Section 9 identifies a mechanism by which ordered corrections cannot cancel unless their opposing lengths equalize. The purpose of the model is to measure arithmetic progressions that exhibit spiral growth or contraction through the same geometric instrument: the square measures direction and scale, the triangle measures corrections, and the moving reference retains the accumulated displacement. Closure is measured from the initial origin. The numerical comparison with Riemann illustrates this application; the construction and its reproducible measurements are presented for the reader’s interpretation.</p>
-<p><strong>Acknowledgment.</strong> The geometry-first research direction and conceptual development are by Manjunath Gowda. Developed in collaboration with ChatGPT, which assisted with mathematical formulation, numerical computation, illustrations and preparation of the manuscript.</p>
-<p><strong>References.</strong> Bhadra: the three earlier papers linked in Section 1; <a href="https://dlmf.nist.gov/25">NIST DLMF, Chapter 25: Zeta and Related Functions</a>; <a href="https://mpmath.org/doc/current/functions/zeta.html">mpmath zeta function documentation</a>.</p>
+<section id="numerical-accuracy-measure-the-endpoint-and-the-limit-separately" class="level2">
+<h2 class="anchored" data-anchor-id="numerical-accuracy-measure-the-endpoint-and-the-limit-separately">14. Numerical accuracy: measure the endpoint and the limit separately</h2>
+<p>The original tables reported the residual of the approximate endpoint <span class="math inline">\(C\)</span>. This measures how closely a numerical candidate solves the extrapolated problem. It is not the residual of the limiting arithmetic path. The following audit independently evaluates the limiting eta function at the published coordinates using 32-digit working precision. This evaluation is a verification step, not a replacement for the original candidate search.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Rotational parameter (rounded)</th>
+<th style="text-align: right;">Original <span class="math inline">\(|C|\)</span></th>
+<th style="text-align: right;">Actual <span class="math inline">\(|\eta(s)|\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">14.134726</td>
+<td style="text-align: right;">2.47e-14</td>
+<td style="text-align: right;">1.115e-6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">21.022040</td>
+<td style="text-align: right;">2.69e-14</td>
+<td style="text-align: right;">8.245e-7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">25.010858</td>
+<td style="text-align: right;">1.60e-13</td>
+<td style="text-align: right;">9.530e-7</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">30.424877</td>
+<td style="text-align: right;">1.62e-13</td>
+<td style="text-align: right;">1.318e-6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">32.935062</td>
+<td style="text-align: right;">1.02e-13</td>
+<td style="text-align: right;">1.178e-6</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">37.586178</td>
+<td style="text-align: right;">1.50e-13</td>
+<td style="text-align: right;">1.385e-6</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">98.831194</td>
+<td style="text-align: right;">1.81e-13</td>
+<td style="text-align: right;">3.170e-8</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">999.791572</td>
+<td style="text-align: right;">2.74e-12</td>
+<td style="text-align: right;">7.330e-7</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">99999.700948</td>
+<td style="text-align: right;">6.67e-7</td>
+<td style="text-align: right;">8.360e-6</td>
+</tr>
+</tbody>
+</table>
+<p>The full coordinate values in the preceding tables are retained for reproducibility, not as a claim of twelve-digit accuracy. The coordinate discrepancies and actual limiting residuals quantify the accuracy achieved. The six low-height estimates have a systematic positive rotational offset.</p>
+<section id="the-omitted-tail-correction" class="level3">
+<h3 class="anchored" data-anchor-id="the-omitted-tail-correction">The omitted tail correction</h3>
+<p>For an even index <span class="math inline">\(N\)</span>, Boole’s summation formula [5] gives the large-<span class="math inline">\(N\)</span> expansion at fixed <span class="math inline">\(s\)</span>,</p>
+<p><span class="math display">\[\eta(s)-P_N=\tfrac12 N^{-s}-\tfrac{s}{4}N^{-s-1}+O(N^{-\sigma-3}).\]</span></p>
+<p>The two-reference extrapolation eliminates the first of these contributions. Substituting the second into the endpoint estimate gives its leading bias:</p>
+<p><span class="math display">\[C-\eta(s)\approx\frac{s}{4}\frac{b^{-s-1}-q a^{-s-1}}{1-q},\qquad q=(b/a)^{-s}.\]</span></p>
+<p>This arithmetic verification explains why the extrapolated closure is slightly displaced. Subtracting the estimated bias gives a corrected endpoint. At the first six <em>known</em> zeros, the following test evaluates the endpoint before and after this correction, without re-solving for the zero. The half-turn comparison uses the same final index and a nearer even reference.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Zero</th>
+<th style="text-align: right;">Full-turn <span class="math inline">\(|C|\)</span></th>
+<th style="text-align: right;">Half-turn <span class="math inline">\(|C|\)</span></th>
+<th style="text-align: right;">Corrected full-turn residual</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.115e-6</td>
+<td style="text-align: right;">5.213e-8</td>
+<td style="text-align: right;">6.523e-14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">8.245e-7</td>
+<td style="text-align: right;">2.747e-8</td>
+<td style="text-align: right;">3.798e-14</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">9.530e-7</td>
+<td style="text-align: right;">2.718e-8</td>
+<td style="text-align: right;">4.199e-14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1.318e-6</td>
+<td style="text-align: right;">3.145e-8</td>
+<td style="text-align: right;">1.252e-13</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">1.178e-6</td>
+<td style="text-align: right;">2.612e-8</td>
+<td style="text-align: right;">9.713e-14</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">1.385e-6</td>
+<td style="text-align: right;">2.716e-8</td>
+<td style="text-align: right;">2.144e-13</td>
+</tr>
+</tbody>
+</table>
+<p>These are double-precision evaluations of partial sums at high-precision reference zeros converted to double precision. They are not certified error bounds or new independently located zeros. The comparison confirms that full-turn sampling is not intrinsically the most accurate numerical choice. A more extensive precision benchmark, including adjacent even indices, remains future work.</p>
 </section>
-<section id="appendix-reproducible-numerical-measurement" class="level2">
-<h2 class="anchored" data-anchor-id="appendix-reproducible-numerical-measurement">Appendix: reproducible numerical measurement</h2>
-<p>Install NumPy, SciPy and mpmath. The program first constructs the vector endpoints, scans the two-coordinate grid and refines the candidates. Only the comparison at the end calls the Riemann zero routine. It uses full angular precision. The endpoint estimate and integer phase boundaries are approximate, as explained in Section 11.</p>
+<section id="solver-tolerance-at-large-rotational-measurements" class="level3">
+<h3 class="anchored" data-anchor-id="solver-tolerance-at-large-rotational-measurements">Solver tolerance at large rotational measurements</h3>
+<p>At the published candidate near 100,000, the original solver operates on a rotational coordinate of order <span class="math inline">\(10^5\)</span>. Retaining the same 4,194,304 vectors and reference indices, we independently repeated the refinement with the rotational coordinate centered at 100,000. This improves the numerical scaling without changing the geometric endpoint approximation.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Measurement</th>
+<th style="text-align: right;">Original candidate</th>
+<th style="text-align: right;">Recentered refinement</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Radial coordinate</td>
+<td style="text-align: right;">0.500000163185</td>
+<td style="text-align: right;">0.500000142576</td>
+</tr>
+<tr class="even">
+<td>Rotational coordinate</td>
+<td style="text-align: right;">99999.700948385</td>
+<td style="text-align: right;">99999.700948382</td>
+</tr>
+<tr class="odd">
+<td>Approximate endpoint residual</td>
+<td style="text-align: right;">6.666e-7</td>
+<td style="text-align: right;">5.042e-11</td>
+</tr>
+<tr class="even">
+<td>Actual limiting eta residual</td>
+<td style="text-align: right;">8.360e-6</td>
+<td style="text-align: right;">8.035e-6</td>
+</tr>
+</tbody>
+</table>
+<p>The recentered solver used 13 function evaluations and a relative tolerance of <span class="math inline">\(10^{-11}\)</span>. The approximate endpoint residual decreases by four orders of magnitude while the limiting eta residual remains of the same order. This confirms that premature solver termination contributed to the original endpoint residual. More accurate solution of the approximate problem does not eliminate its systematic truncation bias. We have not independently compared extended-precision floating-point implementations.</p>
+</section>
+</section>
+<section id="what-determines-closure-three-arithmetic-constructions" class="level2">
+<h2 class="anchored" data-anchor-id="what-determines-closure-three-arithmetic-constructions">15. What determines closure? Three arithmetic constructions</h2>
+<p>The same square, moving reference and triangle measure each of the following paths. The underlying arithmetic progression determines the displacements; the instrument does not restrict their outcomes to a particular input line.</p>
+<section id="a.-interior-zeros-of-the-alternating-riemann-series" class="level3">
+<h3 class="anchored" data-anchor-id="a.-interior-zeros-of-the-alternating-riemann-series">A. Interior zeros of the alternating Riemann series</h3>
+<p>Within <span class="math inline">\(0&lt;\sigma&lt;1\)</span>, the alternating path closes exactly when <span class="math inline">\(\zeta(s)=0\)</span>, because <span class="math inline">\(1-2^{1-s}\)</span> is nonzero there. The six low-height and three selected larger-height measurements reproduce known zeros to the accuracy reported in Sections 12–14. In square coordinates these known zeros have <span class="math inline">\(a=b\)</span>. That equality follows from their real coordinate and the chosen coordinate map, not from equalization of individual integer step lengths.</p>
+</section>
+<section id="b.-additional-boundary-closures-of-the-same-path" class="level3">
+<h3 class="anchored" data-anchor-id="b.-additional-boundary-closures-of-the-same-path">B. Additional boundary closures of the same path</h3>
+<p>The identical alternating path also has zeros at <span class="math inline">\(\sigma=1\)</span> and <span class="math inline">\(t=2\pi k/\log 2\)</span> for nonzero integers <span class="math inline">\(k\)</span>. Here the prefactor of zeta vanishes. At <span class="math inline">\(s=1\)</span> itself the pole of zeta cancels the prefactor and eta is nonzero. The following three boundary closures lie in the original rotational window:</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: right;">Radial coordinate</th>
+<th style="text-align: right;">Rotational coordinate</th>
+<th style="text-align: right;">Square-coordinate difference <span class="math inline">\(a-b\)</span></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">18.129441</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">27.194161</td>
+<td style="text-align: right;">1</td>
+</tr>
+<tr class="odd">
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">36.258881</td>
+<td style="text-align: right;">1</td>
+</tr>
+</tbody>
+</table>
+<p>These closures are excluded from the Riemann-zero comparison by the interior-strip restriction, not by any geometric requirement. They demonstrate that the same measurement instrument detects cancellation outside the equalization line.</p>
+</section>
+<section id="c.-davenportheilbronn-off-line-closure-within-the-strip" class="level3">
+<h3 class="anchored" data-anchor-id="c.-davenportheilbronn-off-line-closure-within-the-strip">C. Davenport–Heilbronn: off-line closure within the strip</h3>
+<p>Consider a second deterministic progression of integer displacements. Retain the integer angular and radial laws but use periodic coefficients</p>
+<p><span class="math display">\[w=(1,\kappa,-\kappa,-1,0),\qquad \kappa=\frac{\sqrt{10-2\sqrt5}-2}{\sqrt5-1}.\]</span></p>
+<p>The moving reference now accumulates <span class="math inline">\(w_n n^{-s}\)</span>, where <span class="math inline">\(w_n\)</span> repeats every five integers. The sign of a coefficient supplies the half-turn and its magnitude scales the step. No randomly selected movement is introduced. The period has zero sum, so the series converges for positive real exponent. The Davenport–Heilbronn function is a classical example of a Dirichlet series with a functional equation and zeros off the critical line [3,4].</p>
+<p>For independent numerical verification we evaluate its equivalent expression through Hurwitz zeta functions,</p>
+<p><span class="math display">\[F(s)=5^{-s}\sum_{j=1}^{5} w_j\,\zeta(s,j/5).\]</span></p>
+<p>Refinement near the reported off-line pair using 32-digit working precision gives the following values. These are reference-function checks, not discoveries from a blind geometric scan.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: right;">Radial coordinate</th>
+<th style="text-align: right;">Rotational coordinate</th>
+<th style="text-align: right;"><span class="math inline">\(a-b\)</span> (rounded)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: right;">0.191482817543</td>
+<td style="text-align: right;">85.699348485378</td>
+<td style="text-align: right;">-0.617034365</td>
+</tr>
+<tr class="even">
+<td style="text-align: right;">0.808517182457</td>
+<td style="text-align: right;">85.699348485378</td>
+<td style="text-align: right;">+0.617034365</td>
+</tr>
+</tbody>
+</table>
+<p>The computed magnitudes of <span class="math inline">\(F\)</span> at the unrounded roots are below <span class="math inline">\(2\times10^{-31}\)</span>. Published off-line zeros establish that such closure is possible within the critical strip. The same instrument therefore measures unequal input coordinates at closure for this progression.</p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="bhadra-spiral-assets/closure_comparison.png" class="img-fluid figure-img" style="width:90.0%"></p>
+<figcaption>Three closure settings, plotted from the numerical coordinates. The vertical line represents equality of the input square coordinates.</figcaption>
+</figure>
+</div>
+<p>The comparison distinguishes the general measurement law from the special arithmetic being measured. A deterministic sequence can grow, contract and carry its reference without satisfying the common-projection condition. The triangle always measures its residual correctly; the zero locations depend on the sequence itself.</p>
+</section>
+</section>
+<section id="relationship-to-earlier-research" class="level2">
+<h2 class="anchored" data-anchor-id="relationship-to-earlier-research">16. Relationship to earlier research</h2>
+<p>The geometric representation of zeta and eta sums has prior art. Nickel [1] studies accumulated zeta vectors and symmetry; Ghislanzoni [2] examines eta partial sums and their convergence. Bhadra develops the presentation from its own sequence of investigations into the square, triangle, conch, positional computation and inherited corrections, but does not claim priority for the geometric representation of Dirichlet series or their zeros.</p>
+<p>The completed zeta function <span class="math inline">\(\xi_R(s)=\tfrac12 s(s-1)\pi^{-s/2}\Gamma(s/2)\zeta(s)\)</span> satisfies <span class="math inline">\(\xi_R(s)=\xi_R(1-s)\)</span>. Together with conjugation this gives reflection symmetry around the critical line. Symmetry alone permits reflected off-line pairs, as the Davenport–Heilbronn example demonstrates for a related functional equation. Explaining the particular zero distribution of zeta requires an arithmetic-specific relationship beyond the general measurement identities used here.</p>
+<p>The numerical comparisons in this paper are demonstrations of the measurement procedure. Platt and Trudgian [6] rigorously verified the critical-line location of all zeta zeros up to height <span class="math inline">\(3\times10^{12}\)</span> using interval arithmetic. Our nine examples are much smaller in scope; their purpose is to illustrate the construction rather than extend that verification.</p>
+</section>
+<section id="conclusion-a-reusable-geometry-first-measurement-model" class="level2">
+<h2 class="anchored" data-anchor-id="conclusion-a-reusable-geometry-first-measurement-model">17. Conclusion: a reusable geometry-first measurement model</h2>
+<p>Bhadra starts from perpendicular directions, uses the square to transfer direction and scale, and uses the triangle to measure radial and angular corrections. The moving reference retains the history of displacement relative to the original origin. This is a general procedure for studying arithmetic progressions that rotate, grow or contract.</p>
+<p>The geometric results distinguish local equalization from global closure. Two opposing nonzero displacements cancel exactly when their lengths coincide and their directions oppose. Within the ordered family in Section 9, a common positive projection prevents collective cancellation. The arithmetic examples show how different deterministic progressions can meet or fail those conditions.</p>
+<p>For the alternating Riemann series, closure is exactly equivalent to a zeta zero inside the critical strip. The numerical implementation recovers selected closure locations through partial sums and endpoint extrapolation; it does not use the conditional projection bound to determine those locations. The boundary and Davenport–Heilbronn examples demonstrate the broader applicability of the measurement procedure and the limits of inferring critical-line equalization from spiral growth alone.</p>
+<p>The resulting framework is intended to carry forward into further Bhadra investigations of arithmetic, rotation, correction, algebra and growth. The next geometric investigation is to identify what arithmetic-specific structure distinguishes these closure patterns, while preserving the initial reference and the measurement instruments developed here.</p>
+<p><strong>Acknowledgment.</strong> The geometry-first research direction and conceptual development are by Manjunath Gowda. Developed in collaboration with ChatGPT, which assisted with mathematical formulation, numerical computation, illustrations and preparation of the manuscript. The author’s son contributed a detailed independent critique and numerical checks that prompted this revision.</p>
+<p><strong>References</strong></p>
+<ol type="1">
+<li>George H. Nickel (2013), <em>Geometry of the Riemann Zeta Function</em>. <a href="https://arxiv.org/abs/1310.6396">arXiv:1310.6396</a>.</li>
+<li>Luca Ghislanzoni (2009; subsequent revisions), <em>Partial Sums of the Series for the Dirichlet Eta Function, their Peculiar Convergence, the Simple Zeros Conjecture, and the RH</em>. <a href="https://arxiv.org/abs/0907.2426">arXiv:0907.2426</a>.</li>
+<li>R. Spira (1994), research on zeros of the Davenport–Heilbronn function. <a href="https://doi.org/10.1090/S0025-5718-1994-1254148-8">DOI</a>. The reported first off-line pair is discussed in [4].</li>
+<li>E. P. Balanzario and J. Sánchez-Ortiz (2007), <em>Zeros of the Davenport–Heilbronn counterexample</em>, Mathematics of Computation 76, 2045–2049. <a href="https://doi.org/10.1090/S0025-5718(07)01999-0">DOI</a>.</li>
+<li>NIST Digital Library of Mathematical Functions, <a href="https://dlmf.nist.gov/24.17.E1">§24.17, Boole summation formula</a>, and <a href="https://dlmf.nist.gov/25">Chapter 25</a>.</li>
+<li>D. Platt and T. Trudgian (2021), <em>The Riemann hypothesis is true up to <span class="math inline">\(3\cdot10^{12}\)</span></em>, Bulletin of the London Mathematical Society 53, 792–797. <a href="https://doi.org/10.1112/blms.12460">DOI</a>.</li>
+<li><a href="https://mpmath.org/doc/current/functions/zeta.html">mpmath zeta function documentation</a>.</li>
+<li>Earlier Bhadra papers linked in Section 1.</li>
+</ol>
+</section>
+<section id="appendix-a-original-numerical-candidate-search" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-a-original-numerical-candidate-search">Appendix A: original numerical candidate search</h2>
+<p>The original programs are retained to reproduce the historical tables, with their limitations explained above. Install NumPy, SciPy and mpmath. The program first constructs the vector endpoints, scans the two-coordinate grid and refines the candidates. Only the comparison at the end calls the Riemann zero routine. It uses full angular precision. The endpoint estimate and integer phase boundaries are approximate, as explained in Section 11.</p>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> root</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mpmath <span class="im">as</span> mp</span>
@@ -850,6 +1132,43 @@ window.Quarto = {
 <span id="cb2-47"><a href="#cb2-47" aria-hidden="true" tabindex="-1"></a>    <span class="cf">else</span>:</span>
 <span id="cb2-48"><a href="#cb2-48" aria-hidden="true" tabindex="-1"></a>        z<span class="op">=</span>mp.findroot(mp.zeta,(mp.mpc(s,t),mp.mpc(s,t<span class="op">+</span><span class="fl">.001</span>)),tol<span class="op">=</span>mp.mpf(<span class="st">'1e-30'</span>))</span>
 <span id="cb2-49"><a href="#cb2-49" aria-hidden="true" tabindex="-1"></a>    <span class="bu">print</span>(<span class="st">'RESULT'</span>,center,<span class="bu">format</span>(s,<span class="st">'.12f'</span>),<span class="bu">format</span>(t,<span class="st">'.12f'</span>),<span class="bu">format</span>(r,<span class="st">'.3g'</span>),mp.nstr(z.imag,<span class="dv">18</span>),mp.nstr(z.real,<span class="dv">15</span>),<span class="bu">format</span>(<span class="bu">abs</span>(t<span class="op">-</span><span class="bu">float</span>(z.imag)),<span class="st">'.3g'</span>),N,a,k,flush<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</section>
+<section id="appendix-c-numerical-audit-of-the-published-candidates" class="level2">
+<h2 class="anchored" data-anchor-id="appendix-c-numerical-audit-of-the-published-candidates">Appendix C: numerical audit of the published candidates</h2>
+<p>The independent verification below evaluates the original coordinates, reproduces the off-line reference zeros, compares full-turn, half-turn and tail-corrected endpoint errors at the first six known zeros, and tests recentered solver refinement at the largest published rotational parameter. It is a post-search check and does not use these known zeros to claim independent discovery.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb3"><pre class="sourceCode python code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="im">import</span> mpmath <span class="im">as</span> mp</span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="im">from</span> scipy.optimize <span class="im">import</span> root</span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>mp.mp.dps<span class="op">=</span><span class="dv">32</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>points<span class="op">=</span>[(<span class="fl">.499999984566</span>,<span class="fl">14.134725733521</span>),(<span class="fl">.500000162848</span>,<span class="fl">21.022039953438</span>),(<span class="fl">.499999754550</span>,<span class="fl">25.010857911578</span>),(<span class="fl">.500000003831</span>,<span class="fl">30.424876589424</span>),(<span class="fl">.500000034194</span>,<span class="fl">32.935061971528</span>),(<span class="fl">.500000577196</span>,<span class="fl">37.586178412713</span>),(<span class="fl">.499999990883</span>,<span class="fl">98.831194212192</span>),(<span class="fl">.499999996443</span>,<span class="fl">999.791571639464</span>),(<span class="fl">.500000163185</span>,<span class="fl">99999.700948384880</span>)]</span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a,b <span class="kw">in</span> points:</span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a> s<span class="op">=</span>mp.mpc(<span class="bu">str</span>(a),<span class="bu">str</span>(b))<span class="op">;</span> <span class="bu">print</span>(<span class="st">'eta'</span>,b,mp.nstr(<span class="bu">abs</span>(mp.altzeta(s)),<span class="dv">8</span>),flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a>k<span class="op">=</span>(mp.sqrt(<span class="dv">10</span><span class="op">-</span><span class="dv">2</span><span class="op">*</span>mp.sqrt(<span class="dv">5</span>))<span class="op">-</span><span class="dv">2</span>)<span class="op">/</span>(mp.sqrt(<span class="dv">5</span>)<span class="op">-</span><span class="dv">1</span>)</span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> dh(s): <span class="cf">return</span> <span class="dv">5</span><span class="op">**</span>(<span class="op">-</span>s)<span class="op">*</span><span class="bu">sum</span>(w<span class="op">*</span>mp.zeta(s,mp.mpf(j)<span class="op">/</span><span class="dv">5</span>) <span class="cf">for</span> j,w <span class="kw">in</span> <span class="bu">enumerate</span>([<span class="dv">1</span>,k,<span class="op">-</span>k,<span class="op">-</span><span class="dv">1</span>],<span class="dv">1</span>))</span>
+<span id="cb3-10"><a href="#cb3-10" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> a <span class="kw">in</span> [<span class="fl">.19</span>,<span class="fl">.81</span>]:</span>
+<span id="cb3-11"><a href="#cb3-11" aria-hidden="true" tabindex="-1"></a> z<span class="op">=</span>mp.findroot(dh,mp.mpc(a,<span class="fl">85.7</span>))<span class="op">;</span> <span class="bu">print</span>(<span class="st">'DH'</span>,mp.nstr(z,<span class="dv">25</span>),mp.nstr(<span class="bu">abs</span>(dh(z)),<span class="dv">5</span>),flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-12"><a href="#cb3-12" aria-hidden="true" tabindex="-1"></a>N<span class="op">=</span><span class="dv">65536</span><span class="op">;</span> n<span class="op">=</span>np.arange(<span class="dv">1</span>,N<span class="op">+</span><span class="dv">1</span>)<span class="op">;</span> l<span class="op">=</span>np.log(n)<span class="op">;</span> sign<span class="op">=</span>np.where(n<span class="op">%</span><span class="dv">2</span>,<span class="fl">1.</span>,<span class="op">-</span><span class="fl">1.</span>)</span>
+<span id="cb3-13"><a href="#cb3-13" aria-hidden="true" tabindex="-1"></a><span class="cf">for</span> i <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">1</span>,<span class="dv">7</span>):</span>
+<span id="cb3-14"><a href="#cb3-14" aria-hidden="true" tabindex="-1"></a> s0<span class="op">=</span><span class="bu">complex</span>(mp.zetazero(i))<span class="op">;</span> t<span class="op">=</span>s0.imag</span>
+<span id="cb3-15"><a href="#cb3-15" aria-hidden="true" tabindex="-1"></a> v<span class="op">=</span>sign<span class="op">*</span>np.exp(<span class="op">-</span>s0<span class="op">*</span>l)<span class="op">;</span> p<span class="op">=</span>np.cumsum(v)</span>
+<span id="cb3-16"><a href="#cb3-16" aria-hidden="true" tabindex="-1"></a> <span class="kw">def</span> end(a,b,s):</span>
+<span id="cb3-17"><a href="#cb3-17" aria-hidden="true" tabindex="-1"></a>  q<span class="op">=</span>np.exp(<span class="op">-</span>s<span class="op">*</span>np.log(b<span class="op">/</span>a))<span class="op">;</span> <span class="cf">return</span> (p[b<span class="op">-</span><span class="dv">1</span>]<span class="op">-</span>q<span class="op">*</span>p[a<span class="op">-</span><span class="dv">1</span>])<span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>q)</span>
+<span id="cb3-18"><a href="#cb3-18" aria-hidden="true" tabindex="-1"></a> b<span class="op">=</span><span class="dv">2</span><span class="op">*</span><span class="bu">round</span>(np.exp(<span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span><span class="bu">int</span>(t<span class="op">*</span>np.log(N)<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi))<span class="op">/</span>t)<span class="op">/</span><span class="dv">2</span>)</span>
+<span id="cb3-19"><a href="#cb3-19" aria-hidden="true" tabindex="-1"></a> a<span class="op">=</span><span class="dv">2</span><span class="op">*</span><span class="bu">round</span>(b<span class="op">*</span>np.exp(<span class="op">-</span><span class="dv">2</span><span class="op">*</span>np.pi<span class="op">/</span>t)<span class="op">/</span><span class="dv">2</span>)<span class="op">;</span> h<span class="op">=</span><span class="dv">2</span><span class="op">*</span><span class="bu">round</span>(b<span class="op">*</span>np.exp(<span class="op">-</span>np.pi<span class="op">/</span>t)<span class="op">/</span><span class="dv">2</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a> e<span class="op">=</span>end(a,b,s0)<span class="op">;</span> e2<span class="op">=</span>end(h,b,s0)</span>
+<span id="cb3-21"><a href="#cb3-21" aria-hidden="true" tabindex="-1"></a> cor<span class="op">=</span>s0<span class="op">/</span><span class="dv">4</span><span class="op">*</span>(np.exp(<span class="op">-</span>s0<span class="op">*</span>np.log(b))<span class="op">/</span>b<span class="op">-</span>np.exp(<span class="op">-</span>s0<span class="op">*</span>np.log(b<span class="op">/</span>a))<span class="op">*</span>np.exp(<span class="op">-</span>s0<span class="op">*</span>np.log(a))<span class="op">/</span>a)<span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>np.exp(<span class="op">-</span>s0<span class="op">*</span>np.log(b<span class="op">/</span>a)))</span>
+<span id="cb3-22"><a href="#cb3-22" aria-hidden="true" tabindex="-1"></a> <span class="bu">print</span>(<span class="st">'error'</span>,i,a,b,<span class="bu">abs</span>(e),<span class="bu">abs</span>(e2),<span class="bu">abs</span>(e<span class="op">-</span>cor),flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-hidden="true" tabindex="-1"></a><span class="co"># High-height solver: recenter the rotational coordinate.</span></span>
+<span id="cb3-25"><a href="#cb3-25" aria-hidden="true" tabindex="-1"></a>center<span class="op">=</span><span class="dv">100000</span><span class="op">;</span> b<span class="op">=</span><span class="dv">4194304</span><span class="op">;</span> turns<span class="op">=</span><span class="bu">round</span>(center<span class="op">*</span>np.log(<span class="dv">2</span>)<span class="op">/</span>(<span class="dv">2</span><span class="op">*</span>np.pi))<span class="op">;</span> a<span class="op">=</span><span class="dv">2</span><span class="op">*</span><span class="bu">round</span>(b<span class="op">*</span>np.exp(<span class="op">-</span><span class="dv">2</span><span class="op">*</span>np.pi<span class="op">*</span>turns<span class="op">/</span>center)<span class="op">/</span><span class="dv">2</span>)</span>
+<span id="cb3-26"><a href="#cb3-26" aria-hidden="true" tabindex="-1"></a>n<span class="op">=</span>np.arange(<span class="dv">1</span>,b<span class="op">+</span><span class="dv">1</span>,dtype<span class="op">=</span><span class="bu">float</span>)<span class="op">;</span> l<span class="op">=</span>np.log(n)<span class="op">;</span> sign<span class="op">=</span>np.ones(b)<span class="op">;</span>sign[<span class="dv">1</span>::<span class="dv">2</span>]<span class="op">=-</span><span class="dv">1</span></span>
+<span id="cb3-27"><a href="#cb3-27" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-28"><a href="#cb3-28" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> ep(s,t):</span>
+<span id="cb3-29"><a href="#cb3-29" aria-hidden="true" tabindex="-1"></a> v<span class="op">=</span>sign<span class="op">*</span>np.exp((<span class="op">-</span>s<span class="op">-</span><span class="ot">1j</span><span class="op">*</span>t)<span class="op">*</span>l)<span class="op">;</span> A<span class="op">=</span>np.<span class="bu">sum</span>(v[:a])<span class="op">;</span> B<span class="op">=</span>np.<span class="bu">sum</span>(v)<span class="op">;</span> q<span class="op">=</span>np.exp((<span class="op">-</span>s<span class="op">-</span><span class="ot">1j</span><span class="op">*</span>t)<span class="op">*</span>np.log(b<span class="op">/</span>a))<span class="op">;</span> <span class="cf">return</span> (B<span class="op">-</span>q<span class="op">*</span>A)<span class="op">/</span>(<span class="dv">1</span><span class="op">-</span>q)</span>
+<span id="cb3-30"><a href="#cb3-30" aria-hidden="true" tabindex="-1"></a><span class="kw">def</span> f(v):</span>
+<span id="cb3-31"><a href="#cb3-31" aria-hidden="true" tabindex="-1"></a> c<span class="op">=</span>ep(v[<span class="dv">0</span>],center<span class="op">+</span>v[<span class="dv">1</span>])<span class="op">;</span><span class="cf">return</span> [c.real,c.imag]</span>
+<span id="cb3-32"><a href="#cb3-32" aria-hidden="true" tabindex="-1"></a>x<span class="op">=</span>[<span class="fl">.500000163185</span>,<span class="fl">99999.70094838488</span><span class="op">-</span>center]<span class="op">;</span><span class="bu">print</span>(<span class="st">'before'</span>,x,<span class="bu">abs</span>(ep(x[<span class="dv">0</span>],center<span class="op">+</span>x[<span class="dv">1</span>])),flush<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb3-33"><a href="#cb3-33" aria-hidden="true" tabindex="-1"></a>r<span class="op">=</span>root(f,x,tol<span class="op">=</span><span class="fl">1e-11</span>)<span class="op">;</span>s<span class="op">=</span>r.x[<span class="dv">0</span>]<span class="op">;</span>t<span class="op">=</span>center<span class="op">+</span>r.x[<span class="dv">1</span>]<span class="op">;</span> <span class="bu">print</span>(<span class="st">'after'</span>,r.success,r.nfev,<span class="bu">format</span>(s,<span class="st">'.15g'</span>),<span class="bu">format</span>(t,<span class="st">'.17g'</span>),<span class="bu">abs</span>(ep(s,t)),flush<span class="op">=</span><span class="va">True</span>)<span class="op">;</span>mp.mp.dps<span class="op">=</span><span class="dv">30</span><span class="op">;</span><span class="bu">print</span>(<span class="st">'eta'</span>,mp.nstr(<span class="bu">abs</span>(mp.altzeta(mp.mpc(<span class="bu">str</span>(s),<span class="bu">str</span>(t)))),<span class="dv">10</span>),flush<span class="op">=</span><span class="va">True</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 
 
 </section>
