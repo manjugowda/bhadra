@@ -1,0 +1,313 @@
+---
+title: "From Square to Bhadra: A Spatial Construction of the 3 × 3 Magic Square"
+author: "Manjunath Aghalaya Gopal Gowda"
+date: "2026-12-21"
+format:
+  html:
+    toc: true
+    toc-depth: 2
+    code-fold: false
+    embed-resources: true
+---
+
+*Bhadra — Geometry of Nature · Research paper*
+
+```{=html}
+<style>
+
+.bhadra-example-grid,.examples-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1rem;margin:1.25rem 0 1.5rem}
+.bhadra-example{padding:.85rem 1rem;border:1px solid #cbd6dd;border-radius:.5rem;background:#f7f9fa;color:#253547;min-width:0}
+.bhadra-example h4{margin:.1rem 0 .4rem;font-size:1rem;color:#253547;letter-spacing:0}
+.bhadra-example p{margin:.25rem 0;font-size:.85rem;color:#4e606f}
+.bhadra-example table{margin:.4rem 0 .5rem;width:100%;border-collapse:collapse;table-layout:fixed;font-variant-numeric:tabular-nums}
+.bhadra-example td{text-align:center;border:1px solid #cbd6dd;font-size:1.2rem;padding:.36rem;color:#253547}
+.bhadra-example td.mid{background:#f4e6c8;font-weight:700}
+.bhadra-widget{border:1px solid #bac9d3;border-radius:.65rem;padding:clamp(1rem,3vw,1.7rem);margin:1.8rem 0 2.2rem;background:#f7f9fa;color:#253547;box-shadow:0 2px 8px #1623310a}
+.bhadra-widget *{box-sizing:border-box}
+.bhadra-widget h3{font-size:1.25rem;color:#253547;margin:0 0 .25rem;letter-spacing:0}
+.bhadra-widget p{margin:.35rem 0 .8rem;line-height:1.45;color:#4e606f;font-size:.95rem}
+.bhadra-widget .bh-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.8rem;margin:1rem 0}
+.bhadra-widget label{display:block;font-weight:650;font-size:.86rem;color:#253547}
+.bhadra-widget input[type=number]{display:block;width:100%;padding:.5rem .65rem;border:1px solid #a9bac5;border-radius:.35rem;background:white;color:#253547;font:inherit;margin:.25rem 0}
+.bhadra-widget button{cursor:pointer;font:inherit;font-size:.83rem;padding:.44rem .65rem;border:1px solid #a9bac5;border-radius:.35rem;background:#fff;color:#253547;min-height:36px}
+.bhadra-widget button:hover,.bhadra-widget button:focus-visible{border-color:#235f91;background:#eaf2f9;outline-offset:2px}
+.bhadra-widget .bh-presets{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1.1rem}
+.bhadra-widget .bh-checks{display:flex;gap:.75rem;flex-wrap:wrap;margin:.5rem 0 .9rem}.bhadra-widget .bh-checks label{font-weight:450}
+.bhadra-widget .bh-display{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.95fr);align-items:start;gap:1.3rem}
+.bhadra-widget svg{width:100%;height:auto;display:block;max-width:510px;margin:auto}
+.bhadra-widget .bh-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.7rem;margin:.3rem 0 1rem}
+.bhadra-widget .bh-metric{padding:.55rem .7rem;border-left:3px solid #a37422;background:#fff}
+.bhadra-widget .bh-metric span{display:block;font-size:.77rem;color:#4e606f}
+.bhadra-widget .bh-metric strong{display:block;font-size:1.35rem;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;color:#253547}
+.bhadra-widget table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums;background:#fff;margin:.4rem 0}
+.bhadra-widget th,.bhadra-widget td{padding:.39rem .4rem;border-bottom:1px solid #d6dee3;text-align:left;color:#253547}
+.bhadra-widget td:nth-child(2){text-align:right}.bhadra-widget td:nth-child(3){text-align:center;color:#267663;font-weight:bold}
+.bhadra-widget .bh-legend{display:flex;flex-wrap:wrap;gap:.65rem;justify-content:center;font-size:.79rem;margin:.4rem 0 .75rem;color:#4e606f}
+.bhadra-widget .bh-key{display:inline-block;width:.7rem;height:.7rem;border-radius:50%;margin-right:.3rem}
+.bhadra-widget .bh-status{font-size:.85rem;font-weight:600;color:#267663;margin-top:.5rem}
+.bhadra-widget .bh-error{color:#9b2d25}
+.matrix-equation{font-family:ui-monospace,monospace;font-size:clamp(.82rem,2vw,1.1rem);overflow-x:auto;padding:1rem;background:#f2f6f8;color:#253547;border-left:3px solid #a37422;white-space:pre;line-height:1.65}
+@media(max-width:680px){.bhadra-widget .bh-display{grid-template-columns:1fr;gap:.6rem}.bhadra-widget .bh-summary{margin-top:.8rem}}
+@media print{.bhadra-widget{box-shadow:none;break-inside:avoid}.bhadra-widget .bh-presets,.bhadra-widget .bh-checks,.bhadra-widget .bh-controls{display:none}.bhadra-widget .bh-display{grid-template-columns:1fr 1fr}}
+
+</style>
+```
+
+## Abstract
+
+This paper presents a spatial construction of the 3 × 3 Bhadra square beginning with two concentric squares, rather than with an arithmetic search for equal sums. An outer square of side 2 and an inner square of side √2, obtained by joining its side midpoints, establish nine positions around a common reference. Two congruent, oppositely oriented isosceles triangles and a diagonal organize those positions into a single spatial structure. Their shared centroid, aligned triangle centres and paired circles provide further geometric measurements. A midpoint-based directional measurement explains how signed displacements cancel along each of the eight principal lines. The numerical interval and central value can then vary independently while the spatial arrangement remains unchanged. Examples and an interactive model demonstrate the construction for arbitrary nine-term arithmetic progressions. The paper begins a study of the three traditional Bhadra families, with the odd-order 3 × 3 case developed here and the even-order 4 × 4 case reserved for subsequent work.
+
+**Keywords:** Bhadra Gaṇita; magic square; spatial construction; midpoint rotation; opposing triangles; Euler line; central reference; directional cancellation.
+
+The 3 × 3 magic square is of course historically well known, and Indian mathematical traditions, including Nārāyaṇa Paṇḍita’s *Bhadragaṇita*, provide algorithmic procedures for odd-order constructions. The present note does not claim historical priority for the existence of the 3 × 3 Bhadra square itself. **Its contribution is to offer a simple geometry-first reconstruction using two concentric squares and opposing triangular placement, highlighting the spatial structure underlying equalization.**
+
+The construction begins without numbers: draw a square, join its side midpoints to obtain a second square rotated by 45°, and establish the two opposing triangles and their common centre. The spatial framework is complete before numerical values are assigned. A signed directional measurement then produces the magic-square arrangement, with arithmetic serving as verification.
+
+**Try the construction yourself:** choose any central value and a numerical interval in the [interactive model below](#bhadra-play). The geometry remains fixed while the values expand, contract or reverse; every row, column and principal diagonal retains the same total of three times the central value.
+
+## 1. Bhadra Gaṇita: the three families
+
+The investigation begins with the observation that a square is an instrument of measurement: its sides, diagonals, midpoints and centre establish directions and proportions. In Bhadra — Geometry of Nature, the triangle is treated as a fundamental geometrical structure, the square as a means of measurement, and arithmetic as a means of verification. The present inquiry asks how a familiar numerical arrangement can be understood through that approach.
+
+Indian mathematical literature distinguishes three families according to the order (number of positions along one side) of the square. Ṭhakkura Pherū discussed such classifications around the early fourteenth century, and Nārāyaṇa Paṇḍita developed the subject extensively in Chapter 14, *Bhadragaṇita*, of his *Gaṇitakaumudī* (1356 CE) [1, 2].
+
+| Family | Order | Examples | Geometrical reference |
+|---|---|---|---|
+| **Samagarbha** — doubly even | 4m | 4, 8, 12, 16 | Four even-order quadrants |
+| **Viṣamagarbha** — singly even | 4m + 2 | 6, 10, 14, 18 | Four odd-order quadrants |
+| **Viṣama** — odd | 2m + 1 | 3, 5, 7, 9 | One central cell |
+
+Here m is a nonnegative integer where the order is meaningful; the 1 × 1 case is trivial and a distinct-entry 2 × 2 magic square does not exist. The 3 × 3 case is therefore the first nontrivial odd-order Bhadra. Unlike an even-order square, it has one spatial position at the centre of the grid. This makes it the natural starting point for examining opposition, displacement and equalization relative to a stationary reference.
+
+A magic square is understood here as an arrangement whose three horizontal lines, three vertical lines and two principal diagonals have a common numerical total. The geometric point arrangement is distinct from the numerical assignment placed on it.
+
+## 2. From the original drawing to the spatial model
+
+The author's earlier handwritten drawing began with an enclosing square and a diagonal. The middle position was assigned 5, motivated by familiarity with traditional nine-position diagrams. The values 4, 5 and 6 occupied the diagonal. Two triangular circuits then organized the remaining values: 1, 2, 3 on one and 7, 8, 9 on the other. The resulting arrangement was a familiar orientation of the 3 × 3 Lo Shu square.
+
+![Figure 1. Author's original handwritten sketch, cropped to emphasize the square and two opposing triangles. The date of the sketch is not recorded here.](bhadra-3x3-assets/original-sketch.jpg){width=60%}
+
+The starting intention was not to find rows summing to fifteen. It was to divide the square geometrically, select a central reference, and locate opposing positions. The numerical arrangement prompted a further question: why does this particular geometry admit equalization along the eight lines, and why does that equalization survive changes in the numerical interval?
+
+## 3. A square and its 45° counterpart
+
+Draw a square of side 2 units. Join the four side midpoints to form a second square. The second square has side √2, half the area of the first, and the same centre. Its orientation differs by 45°. The vertices of the two squares, together with the common centre, form nine equally spaced grid positions.
+
+![Figure 2. The two squares and the opposing triangles, constructed within one fixed reference frame.](bhadra-3x3-assets/two-square-geometry.svg)
+
+| Measurement | Outer square | Inner square |
+|---|---:|---:|
+| Side length | 2 | √2 |
+| Circumradius | √2 | 1 |
+| Diagonal | 2√2 | 2 |
+| Area | 4 | 2 |
+| Orientation | 0° | 45° |
+
+The relationship does not depend on absolute scale. For an outer side length L, the inner side is L/√2 and the area is L²/2. The two squares therefore express a rotation accompanied by proportional contraction. The outer square supplies the corner positions; the inner square supplies the intermediate directions. The centre remains unchanged.
+
+The original diagonal 6–5–4 and its perpendicular 2–5–8 are the two reference axes. The segments 1–3 and 7–9 are parallel to 6–4. Each has length √2, whereas the diagonal 6–4 has length 2√2. Their separation, measured perpendicularly, is also √2. Thus the two triangle bases already belong to the same inner square, and the parallel lengths are in the ratio 1 : 2 : 1.
+
+## 4. Two triangles in one reference frame
+
+Connect the north midpoint, southwest corner and east midpoint (positions 1, 2, 3). Then connect the west midpoint, northeast corner and south midpoint (positions 7, 8, 9). The second triangle is the first turned through 180° about the common centre. Their three-vertex centroids coincide with the centre of the square.
+
+Both triangles have sides √5, √5 and √2. The first triangle has apex at 2 and base 1–3; the second has apex at 8 and base 7–9. The lengths follow from the horizontal and vertical grid intervals: the equal sides traverse one unit in one direction and two in the perpendicular direction, while the bases traverse one unit in each direction.
+
+The altitude bisects the base, producing two congruent right triangles. The half-base is 1/√2 and the altitude is 3/√2. The underlying ratio of half-base to altitude is therefore **1 : 3**. The area of each triangle is 3/2 square units. Its apex angle is 2 arctan(1/3), approximately 36.8699°; it is not exactly 36°.
+
+This geometry is present before numerical magnitudes are assigned. Rotation maps each vertex, side and corresponding triangle centre to its counterpart. Opposing directed displacements relative to the common centre thus cancel in pairs. This spatial observation motivates the numerical measurement rule in the next section; opposition by itself does not determine every entry of a magic square.
+
+## 5. Directional measurement: why the midpoint construction equalizes
+
+The two-square arrangement suggests a particularly direct explanation of the numerical placements. Each vertex of the inner square is precisely the midpoint of a side of the outer square. Consequently, any linear directional measurement of that midpoint is half the combined measurement of the two adjacent outer vertices.
+
+Keep the common centre as the origin. Measure the outer corners in two perpendicular directions, using one unit of signed numerical displacement horizontally and two units vertically. The particular 1 : 2 weighting is a numerical choice that produces the consecutive signed values −4 through +4. It is not a restriction on the physical side lengths of the square.
+
+At the outer vertices retain the measured value. At the inner vertices reverse its sign and double its magnitude. The common centre carries zero displacement. This constructs the two opposing triangular patterns directly from the same spatial measurement, rather than treating them as independent arrangements.
+
+![Figure 3. Directional measurement, reversed midpoint measurement, and translation to centre 5.](bhadra-3x3-assets/directional-measure.svg)
+
+Why reverse and double? Along each outer side, the midpoint's directional measurement is the average of the two endpoints. Doubling gives their combined measurement; reversing its direction cancels that combination. Along each line through the centre, the two endpoints are spatial opposites, so their measurements already cancel. This accounts for all four outer sides and all four lines through the centre. It is the same cancellation rule for the entire arrangement, not a separate adjustment for every row or column.
+
+For the nine-point geometry with unit grid spacing, use coordinates (x, y), with east positive x and north positive y. The directional measurement is f(x, y) = d(x + 2y), where d is a freely chosen numerical interval. Then assign:
+
+- **Outer corners:** retain f(x, y).
+- **Inner corners (outer side midpoints):** assign −2f(x, y).
+- **Centre:** assign zero displacement.
+
+The resulting signed displacement matrix, for d = 1, is:
+
+| Northwest | North | Northeast |
+|---:|---:|---:|
+| +1 | −4 | +3 |
+| +2 | 0 | −2 |
+| −3 | +4 | −1 |
+
+The central diagonal carries +1, 0, −1. The first triangle carries −4, −3, −2, and the opposite triangle carries +2, +3, +4 in the corresponding reflected locations. Adding a central reference value C at all nine positions converts the displacement structure into a numerical Bhadra square.
+
+This is the additional explanatory step offered by the two-square model: the negative factor of two at the inner-square vertices is a consequence of midpoint equalization. The choice of directional weights controls the progression; the midpoint relationship controls cancellation. The geometry is sufficient for this rule, but does not require the particular weights 1 and 2.
+
+## 6. Arithmetic as verification
+
+After the spatial construction, the nine measurements can be expressed compactly as:
+
+<pre class="matrix-equation" aria-label="General Bhadra matrix">⎡ C + d    C − 4d    C + 3d ⎤
+⎢ C + 2d   C         C − 2d ⎥
+⎣ C − 3d   C + 4d    C − d  ⎦</pre>
+
+The eight relevant lines can be checked by removing their common reference contribution, 3C. The remaining signed coefficients are:
+
+| Line | Signed coefficients | Residual |
+|---|---|---:|
+| Upper side | +1, −4, +3 | 0 |
+| Middle row | +2, 0, −2 | 0 |
+| Lower side | −3, +4, −1 | 0 |
+| Left side | +1, +2, −3 | 0 |
+| Middle column | −4, 0, +4 | 0 |
+| Right side | +3, −2, −1 | 0 |
+| Reference diagonal | +1, 0, −1 | 0 |
+| Opposite diagonal | +3, 0, −3 | 0 |
+
+All eight totals therefore equal **3C**, independent of d. The entries are the nine terms C − 4d through C + 4d, with common interval d when read as a progression. For d ≠ 0 they are distinct; for d = 0 every entry equals C. Reversing the sign of d gives the original arrangement rotated through 180°. No change in spatial positions or triangle measurements is required.
+
+More generally, horizontal and vertical directional weights a and b can be chosen independently. With f(x, y) = ax + by, the same midpoint rule gives corner offsets ±a ± b, side-midpoint offsets ±2a and ±2b, and zero at the centre. Equalization is retained for arbitrary real weights, although some choices produce repeated entries or a non-arithmetic set. This is the familiar two-parameter structure of centred 3 × 3 magic squares expressed through the two squares. Choosing a = d and b = 2d recovers the nine-term progression considered in this paper.
+
+## 7. Examples and the interactive model
+
+The same geometry generates the following four examples. Each uses the same order of positions as the handwritten sketch.
+
+```{=html}
+<div class="examples-grid">
+<div class="bhadra-example"><h4>Standard 1–9</h4><p>Centre 5 · interval 1</p><table aria-label="Standard 1–9"><tr><td class="">6</td><td class="">1</td><td class="">8</td></tr><tr><td class="">7</td><td class="mid">5</td><td class="">3</td></tr><tr><td class="">2</td><td class="">9</td><td class="">4</td></tr></table><p><strong>Each line = 15</strong></p></div>
+<div class="bhadra-example"><h4>Odd 1–17</h4><p>Centre 9 · interval 2</p><table aria-label="Odd 1–17"><tr><td class="">11</td><td class="">1</td><td class="">15</td></tr><tr><td class="">13</td><td class="mid">9</td><td class="">5</td></tr><tr><td class="">3</td><td class="">17</td><td class="">7</td></tr></table><p><strong>Each line = 27</strong></p></div>
+<div class="bhadra-example"><h4>Centre 24 · interval 1</h4><p>Centre 24 · interval 1</p><table aria-label="Centre 24 · interval 1"><tr><td class="">25</td><td class="">20</td><td class="">27</td></tr><tr><td class="">26</td><td class="mid">24</td><td class="">22</td></tr><tr><td class="">21</td><td class="">28</td><td class="">23</td></tr></table><p><strong>Each line = 72</strong></p></div>
+<div class="bhadra-example"><h4>Centre 24 · interval 3</h4><p>Centre 24 · interval 3</p><table aria-label="Centre 24 · interval 3"><tr><td class="">27</td><td class="">12</td><td class="">33</td></tr><tr><td class="">30</td><td class="mid">24</td><td class="">18</td></tr><tr><td class="">15</td><td class="">36</td><td class="">21</td></tr></table><p><strong>Each line = 72</strong></p></div>
+</div>
+```
+
+For the centre value 24, several intervals illustrate expansion and contraction about a stationary reference.
+
+| Centre C | Interval d | Smallest entry | Largest entry | All eight line totals |
+|---:|---:|---:|---:|---:|
+| 24 | 1 | 20 | 28 | 72 |
+| 24 | 2 | 16 | 32 | 72 |
+| 24 | 3 | 12 | 36 | 72 |
+| 24 | 6 | 0 | 48 | 72 |
+| 24 | −3 | 12 | 36 | 72 |
+| 24 | 0 | 24 | 24 | 72 (degenerate) |
+
+The interactive model allows a reader to alter C and d, observe the values carried by the same two triangles, and check each of the eight lines independently. The model includes a signed displacement view to make cancellation visible. The numerical interval represents a change in magnitude, not a change in the size of the geometrical square.
+
+```{=html}
+<div id="bhadra-play" class="bhadra-widget">
+<h3>Explore the two-square Bhadra model</h3>
+<p>Change the centre or interval. The spatial geometry remains fixed; the numbers and verification update together.</p>
+<div class="bh-controls"><label for="bh-c">Centre value C<input id="bh-c" type="number" step="any" value="24" inputmode="decimal"></label><label for="bh-d">Numerical interval d<input id="bh-d" type="number" step="any" value="3" inputmode="decimal"></label></div>
+<div class="bh-presets" aria-label="Examples"><button type="button" data-c="5" data-d="1">1–9</button><button type="button" data-c="9" data-d="2">Odd 1–17</button><button type="button" data-c="24" data-d="1">20–28</button><button type="button" data-c="24" data-d="3">24 · interval 3</button><button type="button" data-c="0" data-d="1">Centre zero</button><button type="button" data-c="24" data-d="-3">Reverse</button></div>
+<div class="bh-checks"><label><input id="bh-offset" type="checkbox"> Show signed displacements</label><label><input id="bh-tri" type="checkbox" checked> Show opposing triangles</label></div>
+<div class="bh-display"><div>
+<svg viewBox="0 0 420 420" role="img" aria-label="Two concentric squares with labelled Bhadra numbers" xmlns="http://www.w3.org/2000/svg">
+<rect x="60" y="60" width="300" height="300" fill="white" stroke="#235f91" stroke-width="2.2"/>
+<path d="M210 60 L360 210 L210 360 L60 210 Z" fill="#267663" fill-opacity=".035" stroke="#267663" stroke-width="2"/>
+<path d="M60 60 L360 360" fill="none" stroke="#a37422" stroke-width="2"/>
+<g id="bh-tri-shapes"><path d="M210 60 L60 360 L360 210 Z" stroke="#235f91" fill="#235f91" fill-opacity=".08" stroke-width="2.2"/><path d="M60 210 L360 60 L210 360 Z" stroke="#267663" fill="#267663" fill-opacity=".08" stroke-width="2.2"/></g>
+<circle cx="60" cy="60" r="33" fill="#a37422"/><text id="bh-n0" x="60" y="68" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">27</text>
+<circle cx="210" cy="60" r="33" fill="#235f91"/><text id="bh-n1" x="210" y="68" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">12</text>
+<circle cx="360" cy="60" r="33" fill="#267663"/><text id="bh-n2" x="360" y="68" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">33</text>
+<circle cx="60" cy="210" r="33" fill="#267663"/><text id="bh-n3" x="60" y="218" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">30</text>
+<circle cx="210" cy="210" r="33" fill="#a37422"/><text id="bh-n4" x="210" y="218" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">24</text>
+<circle cx="360" cy="210" r="33" fill="#235f91"/><text id="bh-n5" x="360" y="218" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">18</text>
+<circle cx="60" cy="360" r="33" fill="#235f91"/><text id="bh-n6" x="60" y="368" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">15</text>
+<circle cx="210" cy="360" r="33" fill="#267663"/><text id="bh-n7" x="210" y="368" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">36</text>
+<circle cx="360" cy="360" r="33" fill="#a37422"/><text id="bh-n8" x="360" y="368" text-anchor="middle" fill="white" font-family="system-ui,sans-serif" font-weight="650" font-size="23">21</text>
+</svg><div class="bh-legend"><span><i class="bh-key" style="background:#235f91"></i>Triangle 1–2–3</span><span><i class="bh-key" style="background:#267663"></i>Triangle 7–8–9</span><span><i class="bh-key" style="background:#a37422"></i>Reference diagonal</span></div></div>
+<div><div class="bh-summary"><div class="bh-metric"><span>Centre</span><strong id="bh-center">24</strong></div><div class="bh-metric"><span>Equalization value</span><strong id="bh-total">72</strong></div></div><table aria-label="Computed line sums"><thead><tr><th>Line</th><th>Sum</th><th>Check</th></tr></thead><tbody id="bh-lines"><tr><td>Horizontal 1</td><td id="bh-s0">72</td><td id="bh-k0">✓</td></tr><tr><td>Horizontal 2</td><td id="bh-s1">72</td><td id="bh-k1">✓</td></tr><tr><td>Horizontal 3</td><td id="bh-s2">72</td><td id="bh-k2">✓</td></tr><tr><td>Vertical 1</td><td id="bh-s3">72</td><td id="bh-k3">✓</td></tr><tr><td>Vertical 2</td><td id="bh-s4">72</td><td id="bh-k4">✓</td></tr><tr><td>Vertical 3</td><td id="bh-s5">72</td><td id="bh-k5">✓</td></tr><tr><td>Diagonal 1</td><td id="bh-s6">72</td><td id="bh-k6">✓</td></tr><tr><td>Diagonal 2</td><td id="bh-s7">72</td><td id="bh-k7">✓</td></tr></tbody></table><div id="bh-status" role="status" class="bh-status">All eight lines equal 72.</div><p id="bh-range">Range: 12–36.</p></div></div>
+<p style="font-size:.78rem;margin-top:.9rem">The check uses numerical precision appropriate to the entered magnitudes. Values are rounded only for display. A zero interval produces nine identical entries, not a distinct-entry magic square.</p>
+</div>
+<script>
+(function(){
+ const w=document.getElementById('bhadra-play');if(!w)return;
+ const get=id=>w.querySelector('#'+id), C=get('bh-c'), D=get('bh-d'), offset=get('bh-offset'), tri=get('bh-tri');
+ const coeff=[1,-4,3,2,0,-2,-3,4,-1], lines=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]], names=['Horizontal 1','Horizontal 2','Horizontal 3','Vertical 1','Vertical 2','Vertical 3','Diagonal 1','Diagonal 2'];
+ const fmt=x=>Object.is(x,-0)?'0':String(Number(x.toPrecision(10)));
+ function fail(message){get('bh-status').textContent=message;get('bh-status').className='bh-status bh-error';get('bh-center').textContent='—';get('bh-total').textContent='—';get('bh-range').textContent='';for(let i=0;i<9;i++)get('bh-n'+i).textContent='—';for(let i=0;i<8;i++){get('bh-s'+i).textContent='—';get('bh-k'+i).textContent='—';}}
+ function update(){
+  let c=Number(C.value),d=Number(D.value);if(C.value.trim()===''||D.value.trim()===''||!Number.isFinite(c)||!Number.isFinite(d)){fail('Enter two finite numerical values.');return;}
+  const m=coeff.map(k=>c+k*d),target=3*c;
+  if(m.some(x=>!Number.isFinite(x))||!Number.isFinite(target)){fail('These magnitudes exceed the numerical range of this browser.');return;}
+  const show=offset.checked, display=show?coeff.map(k=>k*d):m;
+  for(let i=0;i<9;i++){let s=(show&&display[i]>0?'+':'')+fmt(display[i]);let e=get('bh-n'+i);e.textContent=s;e.setAttribute('font-size',s.length>10?'10':s.length>7?'13':s.length>5?'17':'23');}
+  get('bh-tri-shapes').style.display=tri.checked?'':'none';get('bh-center').textContent=fmt(c);get('bh-total').textContent=fmt(target);
+  let passed=true;for(let i=0;i<8;i++){const s=lines[i].reduce((sum,j)=>sum+m[j],0),tol=1e-12*Math.max(1,Math.abs(c),Math.abs(4*d),Math.abs(target));const ok=Number.isFinite(s)&&Math.abs(s-target)<=tol;get('bh-s'+i).textContent=fmt(s);get('bh-k'+i).textContent=ok?'✓':'×';passed=passed&&ok;}
+  get('bh-range').textContent='Range: '+fmt(Math.min(...m))+' to '+fmt(Math.max(...m))+'.'+(show?' Diagram shows offsets; checks use C plus offset.':'');
+  let status=passed?'All eight lines equal '+fmt(target)+'.':'Numerical precision check failed. Try smaller values.';if(d===0)status+=' Zero interval: all entries coincide.';else if(new Set(m).size!==9)status+=' Browser precision cannot distinguish all nine entries.';
+  get('bh-status').textContent=status;get('bh-status').className='bh-status'+(passed?'':' bh-error');
+ }
+ [C,D,offset,tri].forEach(el=>el.addEventListener('input',update));w.querySelectorAll('button[data-c]').forEach(b=>b.addEventListener('click',()=>{C.value=b.dataset.c;D.value=b.dataset.d;update();}));update();
+})();
+</script>
+```
+
+## 8. GHIO: triangle centres, circles and the common chord
+
+The centre of the square is simultaneously the centroid of both triangles. The triangles are isosceles, so the circumcentre O, centroid G, orthocentre H and incenter I of each lie on its axis of symmetry. Both symmetry axes coincide with the perpendicular diagonal 2–5–8 of the original square. For these triangles the incenter is therefore on the Euler line, although this is not true for arbitrary triangles.
+
+![Figure 4. Separately calculated triangle centres and circles, using the same square and coordinate reference in both panels.](bhadra-3x3-assets/ghio-centres.svg)
+
+For measurement, set the common centroid to (0,0), use unit grid spacing and take y positive northward. For triangle 1–2–3, the vertices are (0,1), (−1,−1), (1,0). Triangle 7–8–9 contains their opposites. Each centre can be obtained by its conventional geometrical construction: G by intersecting medians, H by intersecting altitudes, I by intersecting internal angle bisectors, and O by intersecting perpendicular bisectors. The following coordinates verify those constructions.
+
+| Centre | Triangle 1–2–3 | Triangle 7–8–9 | Distance from G |
+|---|---|---|---:|
+| G — centroid | (0, 0) | (0, 0) | 0 |
+| H — orthocentre | (1/3, 1/3) | (−1/3, −1/3) | 0.471405 |
+| I — incenter | (t, t) | (−t, −t) | 0.197453 |
+| O — circumcentre | (−1/6, −1/6) | (1/6, 1/6) | 0.235702 |
+
+Here t = (√5 − √2)/(2√5 + √2) ≈ 0.139620390. The two circumradii are identical, R = 5√2/6 ≈ 1.178511302. The two inradii are also identical, r = 3/(2√5 + √2) ≈ 0.509653732. The distances along the Euler line satisfy GH = 2GO, with H and O on opposite sides of G. The 180° correspondence gives exact opposite displacements for each pair of homologous centres, not merely approximate agreement in a diagram.
+
+![Figure 5. The two circumcircles and incircles, their shared perpendicular reference axis, and the order of GHIO centres along the Euler line.](bhadra-3x3-assets/common-chord.svg)
+
+The circumcentres are separated by √2/3. Because the circumcircles have equal radii and their centres are opposite across G, their common chord lies on the perpendicular bisector of the line joining O₁ and O₂. This is exactly the original 6–5–4 reference diagonal. Its endpoints are (−√(2/3), √(2/3)) and (√(2/3), −√(2/3)); they lie along that diagonal but do not coincide with the outer-square vertices 6 and 4.
+
+The chord has length 4/√3. The full diagonal 6–4 has length 2√2, giving a chord-to-diagonal ratio √(2/3). The two incircles also intersect, with their common chord on the same perpendicular axis; its length is 2√(r² − 2t²), approximately 0.939700 units (using the unrounded values of r and t). The different circle radii and centre displacements therefore lead to two separate, centrally symmetric chord segments on the same reference line.
+
+Finally let M₁ and M₂ be the midpoints of the parallel triangle bases 1–3 and 7–9. Their separation is √2. The distances between the circumcentres, between the base midpoints, and across the full reference diagonal are thus in the simple proportion:
+
+**O₁O₂ : M₁M₂ : (6–4) = 1 : 3 : 6.**
+
+These circle and triangle relationships arise from the nine spatial positions. They do not depend on which numerical progression is subsequently assigned. They are related geometric consequences of the construction, rather than independent numerical rules needed to produce its magic constant.
+
+## 9. Relation to historical and modern methods
+
+The standard Lo Shu square uses the integers 1–9, with 5 at the centre, and has eight orientations under the rotations and reflections of the square [3]. Nārāyaṇa's Chapter 14 explicitly connects Bhadra construction to arithmetic progressions and discusses methods suited to the different parity families, including an odd-order construction and superposition, as well as horse-movement and equi-spacing methods for even orders [1, 2]. A familiar diagonal-wrap algorithm for odd squares can generate the same 3 × 3 orientation as the author's sketch: starting at the top midpoint, move one step up and left with boundary wrapping; when the destination is occupied, move down instead. The first and final groups of three trace the two triangles, while the middle group follows the reference diagonal. The endpoint arrangement is the same, but the present exposition begins with the central geometry and derives a directional measurement rather than filling cells sequentially. The 2024 study identifies Nārāyaṇa's odd-order methods in its survey; this note does not present the wrap instructions as a new translation of his original Sanskrit.
+
+There are also modern precedents for geometric treatments of the Lo Shu. Sallows developed geometric magic squares in which shapes combine to a common target instead of merely adding scalar values [4]. Contemporary expositions explicitly discuss the concentric square and diamond arrangement [5]; a 2020 visual exposition also identifies the elongated √5–√5–√2 triangles in Lo Shu patterns [6]. The known general algebraic parametrization of order-three magic squares is consistent with the midpoint formulation above. These precedents are relevant to the paper's scope. A comprehensive priority search for the exact combination of the rotated square, opposing triangle centres and signed midpoint measurement has not been completed, and no claim of exclusive originality or computational superiority is made.
+
+The value of the presentation lies in its construction sequence, its common frame of reference, and the connection between the geometric and numerical measurements. It offers a compact and visually accessible alternative way to understand an established mathematical arrangement.
+
+## 10. Spatial equalization and applied interpretation
+
+The construction provides a small example of a reusable mathematical reference frame: the same coordinates support different numerical magnitudes, including positive and negative displacements. The midpoint rule yields a way to compensate a linear directional measurement by an oppositely signed measurement at an intermediate location. The resulting eight line measurements are invariant under a change of numerical interval.
+
+This has a direct mathematical interpretation as an additive balance model. For example, if three signed quantities are assigned to a side's endpoints and midpoint, the midpoint correction makes their combined deviation zero. Whether these quantities stand for weights, counts or some other additive measurement is an application-dependent decision. Numerical cancellation alone does not determine the physical behaviour of a system with forces, moments or nonlinear interactions; those require their own physical conditions. The present paper develops the spatial and numerical relation itself.
+
+The historical literature also includes practical uses of Bhadra arrangements, notably Varāhamihira's 4 × 4 formulation matrix for perfumes, described in the *Bṛhatsaṃhitā* and discussed in [1]. That case motivates continued examination of why particular arrangements were useful. It is not evidence that the present 3 × 3 construction was used for the same purpose.
+
+## 11. Conclusion and the next Bhadra family
+
+The original construction proceeds from a square to a midpoint square, from the two squares to two opposing triangles, and from the centre-based measurement to Bhadra. Its key feature is not a single magic total, but the persistence of equalization under changes of central reference and numerical interval. The directional midpoint rule explains the placement of the nine terms; the triangle centres and circle intersections expose further proportional relationships inside the same nine-point geometry.
+
+The 3 × 3 construction is the beginning of the study, not its extension to every odd order. For the next paper, the Samagarbha 4 × 4 Bhadra will be examined in its original sixteen-position frame. Its centre lies between four cells, and the familiar Khajuraho Sarvatobhadra offers a historical arrangement for investigating rotation, complementary placement and reversal. How the four-cell central region replaces the single central point, and whether the midpoint-based principle has a useful counterpart there, remain the questions for that study. The Viṣamagarbha family and larger odd-order constructions can then be examined separately, without assuming the same geometry applies unchanged.
+
+## Acknowledgments
+
+The geometric idea and original handwritten sketch are the author's. Computational assistance was used to prepare diagrams, verify the centre measurements, develop the midpoint formulation for review, and implement the interactive numerical model.
+
+## References
+
+1. Reddy, Mandadi Varuneshwar; Sooryanarayan, D. G.; and Ramasubramanian, K. (2024). “Turagagati method for 4 × 4 pandiagonal magic squares by Nārāyaṇa Paṇḍita.” *Indian Journal of History of Science*, 59, 123–142. [doi:10.1007/s43539-024-00127-2](https://doi.org/10.1007/s43539-024-00127-2). Especially pp. 124–126 for the historical examples and overview of Chapter 14.
+2. Ramasubramanian, K. “Magic Squares,” in *Manuscript Heritage on Astronomy*, p. 28 onward. [Digitized volume, p. 50 of PDF](https://www.namami.gov.in/sites/default/files/book_pdf/Samiksika%20Series%2012Manuscript%20heritage%20on%20astronomy%20Book.pdf#page=50). Summary of traditional parity classifications and folding procedure. See also Nārāyaṇa Paṇḍita, *Gaṇitakaumudī* (1356), Chapter 14, [digitized Sanskrit edition](https://vishvasa.github.io/jyotiSham/observation/history/hindu/prakIrNam/nArAyaNa-paNDitaH_gaNitakaumudI/).
+3. Weisstein, Eric W. “Lo Shu.” *MathWorld — A Wolfram Web Resource*. [Reference](https://mathworld.wolfram.com/LoShu.html).
+4. Sallows, Lee C. F. (2013). *Geometric Magic Squares*. Dover Publications. [Mathematical Association of America review](https://old.maa.org/press/maa-reviews/geometric-magic-squares).
+5. *Magisch vierkant*. “Concentric 3x3 magic square.” [Illustrated online exposition](https://www.magischvierkant.com/two-dimensional-eng/3x3/concentric-with-diamond/).
+6. Jain 108 Academy (2020). “Lo Shu Tessellation in Magic Squares Discovery by Jain.” [Video and accompanying description](https://www.youtube.com/watch?v=JuUdUGiGaA8). Related visualization of the elongated triangles; not relied upon for the mathematics derived here.

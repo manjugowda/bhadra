@@ -1,0 +1,28 @@
+project:
+  type: website
+
+website:
+  title: "Bhadra - Geometry of Nature"
+
+  navbar:
+    left:
+      - href: index.qmd
+        text: Home
+      - text: Research
+        menu:
+          - href: triangle-to-circle.qmd
+            text: "001 - From Triangle to Circle"
+          - href: bhadra-002.qmd
+            text: "002 - Proportionality and Transformation"
+          - href: bhadra-rotational-square-toeplitz.qmd
+            text: "Rotational Square Geometry and Toeplitz Conjecture" 
+     - href: about.qmd
+        text: About
+
+format:
+  html:
+    theme:
+      - cosmo
+      - brand
+    css: styles.css
+    toc: true
