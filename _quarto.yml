@@ -22,6 +22,8 @@ website:
             text: "Ardhaccheda — Positional Computation" 
           - href: bhadra-spiral-cancellation.qmd
             text: "Spiral Growth and the Geometry of Riemann Zeros"
+          - href: bhadra-3x3-spatial-construction.qmd
+            text: "From Square to Bhadra — 3 × 3 Magic Square"
       - href: about.qmd
         text: About
 
