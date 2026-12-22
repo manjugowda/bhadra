@@ -126,3 +126,11 @@ An interactive model demonstrates how numerical arrangements
 emerge from spatial relationships and a common central reference.
 
 *December 21, 2026*
+
+### From Triangle to Bhadra: Opposing Rotation, Hidden Squares and the Geometry of the 4 × 4 Magic Square
+
+**[Read the illustrated interactive research paper](bhadra-4x4-spatial-construction.qmd)**
+
+Extending the 3 × 3 construction to sixteen positions through two opposing rotated squares, two fixed squares, and four hidden measurement circles. The investigation compares the Khajuraho and Varāhamihira arrangements, tests complementary cancellation and reversible exchanges, and provides interactive experiments with arbitrary numerical references and measurement intervals. The next research direction is the 8 × 8 Bhadra.
+
+*December 21, 2026*
