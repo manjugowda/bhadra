@@ -134,3 +134,11 @@ emerge from spatial relationships and a common central reference.
 Extending the 3 × 3 construction to sixteen positions through two opposing rotated squares, two fixed squares, and four hidden measurement circles. The investigation compares the Khajuraho and Varāhamihira arrangements, tests complementary cancellation and reversible exchanges, and provides interactive experiments with arbitrary numerical references and measurement intervals. The next research direction is the 8 × 8 Bhadra.
 
 *December 21, 2026*
+
+### Bhadra — From Fixed Diagonals to Rotational Equalization
+
+**[Read the illustrated interactive research paper](bhadra-generalized-equilibrium.qmd)**
+
+A generalized geometrical model of directional displacement and equalization across the 3 × 3, 4 × 4, 6 × 6 and 8 × 8 Bhadra constructions. The paper develops the C, a, b, h and q measurements, compares arithmetic and Ardhaccheda positional analysis, and explores the square and triangular organizations of sixty-four positions (8² = 4³ = 2⁶). It concludes with a research outlook on spatial invariants, rotation, conservation and Varāhamihira’s applied composition model.
+
+*December 30, 2026*

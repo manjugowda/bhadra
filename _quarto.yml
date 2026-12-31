@@ -26,6 +26,8 @@ website:
             text: "From Square to Bhadra — 3 × 3 Magic Square"
           - href: bhadra-4x4-spatial-construction.qmd
             text: "From Triangle to Bhadra — 4 × 4 Magic Square"
+          - href: bhadra-generalized-equilibrium.qmd
+            text: "From Fixed Diagonals to Rotational Equalization"
       - href: about.qmd
         text: About
 
