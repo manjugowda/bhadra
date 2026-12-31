@@ -231,7 +231,10 @@ window.Quarto = {
   <li><a href="#the-three-representations-of-sixty-four" id="toc-the-three-representations-of-sixty-four" class="nav-link" data-scroll-target="#the-three-representations-of-sixty-four">8. The three representations of sixty-four</a></li>
   <li><a href="#generalized-construction-what-can-actually-be-generated" id="toc-generalized-construction-what-can-actually-be-generated" class="nav-link" data-scroll-target="#generalized-construction-what-can-actually-be-generated">9. Generalized construction: what can actually be generated</a></li>
   <li><a href="#interactive-laboratories" id="toc-interactive-laboratories" class="nav-link" data-scroll-target="#interactive-laboratories">10. Interactive laboratories</a></li>
-  <li><a href="#verification-implications-and-boundaries" id="toc-verification-implications-and-boundaries" class="nav-link" data-scroll-target="#verification-implications-and-boundaries">11. Verification, implications and boundaries</a></li>
+  <li><a href="#verification-implications-and-boundaries" id="toc-verification-implications-and-boundaries" class="nav-link" data-scroll-target="#verification-implications-and-boundaries">11. Verification, implications and boundaries</a>
+  <ul class="collapse">
+  <li><a href="#relationship-to-directional-transforms-and-spatial-equalization" id="toc-relationship-to-directional-transforms-and-spatial-equalization" class="nav-link" data-scroll-target="#relationship-to-directional-transforms-and-spatial-equalization">Relationship to directional transforms and spatial equalization</a></li>
+  </ul></li>
   <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion">Conclusion</a>
   <ul class="collapse">
   <li><a href="#from-numerical-balance-to-spatial-invariants" id="toc-from-numerical-balance-to-spatial-invariants" class="nav-link" data-scroll-target="#from-numerical-balance-to-spatial-invariants">From numerical balance to spatial invariants</a></li>
@@ -1425,7 +1428,12 @@ window.Quarto = {
 </tr>
 </tbody>
 </table>
-<p>The internal contrasts are equivalent to the unnormalized two-dimensional Haar sign patterns. The sum-and-difference relation for selected diagonal weights, <span class="math inline">\(h=(D_1-D_2)/2\)</span>, <span class="math inline">\(Q=(D_1+D_2)/2\)</span>, is reversible and represents a 45° rotation and contraction by <span class="math inline">\(1/\sqrt2\)</span> in measurement-coordinate space. This is not the spatial angle of the lattice bridge. Opposing rotated orbits share a radius, so equal and opposite orbit residuals cancel under any radial weighting function. These properties suggest connections to signal decomposition and invariant-preserving spatial redistribution; dynamic stability requires a separate physical model.</p>
+<section id="relationship-to-directional-transforms-and-spatial-equalization" class="level3">
+<h3 class="anchored" data-anchor-id="relationship-to-directional-transforms-and-spatial-equalization">Relationship to directional transforms and spatial equalization</h3>
+<p>At the level of the central 2 × 2 square, the four measurement components <span class="math inline">\(C,a,b,h\)</span> exhibit an algebraic correspondence with the two-dimensional Haar sign basis, subject to normalization and directional sign conventions. This correspondence explains how four independent measurements can reconstruct the original four numerical values while preserving their common reference. It does not, however, characterize the complete Bhadra construction.</p>
+<p>The Bhadra model extends this local measurement framework into a larger spatial geometry through fixed principal diagonals, concentric squares, triangular bridges and opposing rotated squares. The additional rotational correction <span class="math inline">\(q\)</span> measures the displacement between these surrounding structures. In the examined positional constructions, diagonal weights that oppose each other within the fixed square can reinforce each other within a rotated square. This gives the reversible sum-and-difference relationship <span class="math inline">\(h=(D_1-D_2)/2\)</span> and <span class="math inline">\(q=(D_1+D_2)/2\)</span>. In measurement-coordinate space, this operation corresponds to a 45° rotation followed by contraction by <span class="math inline">\(1/\sqrt{2}\)</span>, independently of the physical orientation of the geometrical bridge.</p>
+<p>The spatial organization of these measurements is central to the present investigation. Opposing rotated squares occupy equal radial distances from the common centre while carrying equal and opposite total displacements. Consequently, their combined residual vanishes under any radial weighting function, even though their angular distributions may differ. These relationships motivate further investigation into directional signal decomposition, spatial redistribution, conservation of numerical references and multiscale equalization. The next paper will examine these properties as applied mathematical models, including their extension to six-direction spatial measurement and Varāhamihira’s formulation of material proportions. Physical stability and time-dependent movement will be investigated separately.</p>
+</section>
 </section>
 <section id="conclusion" class="level2">
 <h2 class="anchored" data-anchor-id="conclusion">Conclusion</h2>
@@ -1694,7 +1702,7 @@ window.Quarto = {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp('/' + window.location.host + '/');
+        var filterRegex = new RegExp("https:\/\/manjugowda\.github\.io\/bhadra\/");
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
