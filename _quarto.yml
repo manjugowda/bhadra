@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - bhadra-generalized-equilibrium-assets/interactive.js
 
 website:
   title: "Bhadra - Geometry of Nature"
