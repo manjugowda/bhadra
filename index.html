@@ -140,6 +140,10 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./bhadra-generalized-equilibrium.html">
  <span class="dropdown-text">From Fixed Diagonals to Rotational Equalization</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./bhadra-spatial-energy.html">
+ <span class="dropdown-text">Spatial Energy Distribution — Applied Mathematics 01</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item">
@@ -277,6 +281,13 @@ ul.task-list li input[type="checkbox"] {
 <p><strong><a href="./bhadra-generalized-equilibrium.html">Read the illustrated interactive research paper</a></strong></p>
 <p>A generalized geometrical model of directional displacement and equalization across the 3 × 3, 4 × 4, 6 × 6 and 8 × 8 Bhadra constructions. The paper develops the C, a, b, h and q measurements, compares arithmetic and Ardhaccheda positional analysis, and explores the square and triangular organizations of sixty-four positions (8² = 4³ = 2⁶). It concludes with a research outlook on spatial invariants, rotation, conservation and Varāhamihira’s applied composition model.</p>
 <p><em>December 30, 2026</em></p>
+</section>
+<section id="bhadra-spatial-energy-distribution-reflection-and-rotational-equalization" class="level3">
+<h3 class="anchored" data-anchor-id="bhadra-spatial-energy-distribution-reflection-and-rotational-equalization">Bhadra — Spatial Energy Distribution, Reflection and Rotational Equalization</h3>
+<p><strong>Applied Mathematics · Research Paper 01</strong></p>
+<p><strong><a href="bhadra-spatial-energy.html">Read the illustrated interactive research paper</a></strong> · <a href="Bhadra-Spatial-Energy.pdf">Download the PDF</a></p>
+<p>A geometry-first investigation of squared displacement, spatial energy distribution and rotational equalization in discrete spatial structures. The paper compares Khajuraho and Dürer, examines Samagarbha and Viṣamagarbha, derives the six structural energy states of the 8 × 8 Bhadra from positional weights, and verifies the predictions using MATLAB R2026b and the Wavelet Toolbox. The interactive laboratory demonstrates the effects of generalized positional measurements.</p>
+<p><em>December 31, 2026</em></p>
 
 
 </section>
@@ -356,7 +367,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/manjugowda\.github\.io\/bhadra\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
