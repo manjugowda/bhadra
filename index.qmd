@@ -142,3 +142,13 @@ Extending the 3 × 3 construction to sixteen positions through two opposing rota
 A generalized geometrical model of directional displacement and equalization across the 3 × 3, 4 × 4, 6 × 6 and 8 × 8 Bhadra constructions. The paper develops the C, a, b, h and q measurements, compares arithmetic and Ardhaccheda positional analysis, and explores the square and triangular organizations of sixty-four positions (8² = 4³ = 2⁶). It concludes with a research outlook on spatial invariants, rotation, conservation and Varāhamihira’s applied composition model.
 
 *December 30, 2026*
+
+### Bhadra — Spatial Energy Distribution, Reflection and Rotational Equalization
+
+**Applied Mathematics · Research Paper 01**
+
+**[Read the illustrated interactive research paper](bhadra-spatial-energy.html)** · [Download the PDF](Bhadra-Spatial-Energy.pdf)
+
+A geometry-first investigation of squared displacement, spatial energy distribution and rotational equalization in discrete spatial structures. The paper compares Khajuraho and Dürer, examines Samagarbha and Viṣamagarbha, derives the six structural energy states of the 8 × 8 Bhadra from positional weights, and verifies the predictions using MATLAB R2026b and the Wavelet Toolbox. The interactive laboratory demonstrates the effects of generalized positional measurements.
+
+*December 31, 2026*

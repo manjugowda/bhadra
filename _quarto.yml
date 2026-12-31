@@ -1,6 +1,8 @@
 project:
   type: website
   resources:
+    - bhadra-spatial-energy.html
+    - Bhadra-Spatial-Energy.pdf
     - bhadra-generalized-equilibrium-assets/interactive.js
 
 website:
@@ -30,6 +32,8 @@ website:
             text: "From Triangle to Bhadra — 4 × 4 Magic Square"
           - href: bhadra-generalized-equilibrium.qmd
             text: "From Fixed Diagonals to Rotational Equalization"
+          - href: bhadra-spatial-energy.html
+            text: "Spatial Energy Distribution — Applied Mathematics 01"
       - href: about.qmd
         text: About
 
