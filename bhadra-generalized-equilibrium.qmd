@@ -566,7 +566,13 @@ The following checks use the arrays printed here. Ordinary magic means rows, col
 | 8 × 8 | 260.0 | 2080 | Pass | Pass | 64 |
 | Inner 6 × 6 | 195.0 | 1170 | Fail | No | 36 |
 
-The internal contrasts are equivalent to the unnormalized two-dimensional Haar sign patterns. The sum-and-difference relation for selected diagonal weights, $h=(D_1-D_2)/2$, $Q=(D_1+D_2)/2$, is reversible and represents a 45° rotation and contraction by $1/\sqrt2$ in measurement-coordinate space. This is not the spatial angle of the lattice bridge. Opposing rotated orbits share a radius, so equal and opposite orbit residuals cancel under any radial weighting function. These properties suggest connections to signal decomposition and invariant-preserving spatial redistribution; dynamic stability requires a separate physical model.
+### Relationship to directional transforms and spatial equalization
+
+At the level of the central 2 × 2 square, the four measurement components $C,a,b,h$ exhibit an algebraic correspondence with the two-dimensional Haar sign basis, subject to normalization and directional sign conventions. This correspondence explains how four independent measurements can reconstruct the original four numerical values while preserving their common reference. It does not, however, characterize the complete Bhadra construction.
+
+The Bhadra model extends this local measurement framework into a larger spatial geometry through fixed principal diagonals, concentric squares, triangular bridges and opposing rotated squares. The additional rotational correction $q$ measures the displacement between these surrounding structures. In the examined positional constructions, diagonal weights that oppose each other within the fixed square can reinforce each other within a rotated square. This gives the reversible sum-and-difference relationship $h=(D_1-D_2)/2$ and $q=(D_1+D_2)/2$. In measurement-coordinate space, this operation corresponds to a 45° rotation followed by contraction by $1/\sqrt{2}$, independently of the physical orientation of the geometrical bridge.
+
+The spatial organization of these measurements is central to the present investigation. Opposing rotated squares occupy equal radial distances from the common centre while carrying equal and opposite total displacements. Consequently, their combined residual vanishes under any radial weighting function, even though their angular distributions may differ. These relationships motivate further investigation into directional signal decomposition, spatial redistribution, conservation of numerical references and multiscale equalization. The next paper will examine these properties as applied mathematical models, including their extension to six-direction spatial measurement and Varāhamihira’s formulation of material proportions. Physical stability and time-dependent movement will be investigated separately.
 
 ## Conclusion
 
