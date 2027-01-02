@@ -152,3 +152,15 @@ A generalized geometrical model of directional displacement and equalization acr
 A geometry-first investigation of squared displacement, spatial energy distribution and rotational equalization in discrete spatial structures. The paper compares Khajuraho and Dürer, examines Samagarbha and Viṣamagarbha, derives the six structural energy states of the 8 × 8 Bhadra from positional weights, and verifies the predictions using MATLAB R2026b and the Wavelet Toolbox. The interactive laboratory demonstrates the effects of generalized positional measurements.
 
 *December 31, 2026*
+
+### Bhadra — Geometry of Sound
+
+**Applied Mathematics · Research Paper 02**
+
+*Rotational Harmonics, Directional Equalization and Moving-Reference Propagation*
+
+**[Read the illustrated interactive research paper](bhadra-geometry-of-sound.html)** · [Download the PDF](Bhadra_Geometry_of_Sound.pdf) · [Reproducibility package](Bhadra_Sound_Publication_Package.zip)
+
+A geometry-first investigation of rotational harmonic selection, exact triangular cancellation, acoustic interference and moving-reference propagation. MATLAB verification and exploratory numerical simulations distinguish established mathematical invariants from unresolved physical transfer mechanisms.
+
+*January 1, 2027*

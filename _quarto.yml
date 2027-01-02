@@ -1,6 +1,9 @@
 project:
   type: website
   resources:
+    - bhadra-geometry-of-sound.html
+    - Bhadra_Geometry_of_Sound.pdf
+    - Bhadra_Sound_Publication_Package.zip
     - bhadra-spatial-energy.html
     - Bhadra-Spatial-Energy.pdf
     - bhadra-generalized-equilibrium-assets/interactive.js
@@ -34,6 +37,8 @@ website:
             text: "From Fixed Diagonals to Rotational Equalization"
           - href: bhadra-spatial-energy.html
             text: "Spatial Energy Distribution — Applied Mathematics 01"
+          - href: bhadra-geometry-of-sound.html
+            text: "Geometry of Sound — Applied Mathematics 02"
       - href: about.qmd
         text: About
 
