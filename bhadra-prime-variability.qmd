@@ -1,0 +1,273 @@
+---
+title: "Bhadra — Geometry of Prime Variability"
+subtitle: "Triangular Growth, Angular Displacement, Spatial Equalization and Acoustic Variability"
+author: "Manjunath Aghalaya Gopal Gowda"
+date: "2027-01-01"
+toc: true
+page-layout: article
+---
+
+**Applied Mathematics · Research Paper 03**
+
+*Triangle is fundamental. Square is measurement. Geometry comes first.*
+
+[Paper 01 — Spatial Energy](bhadra-spatial-energy.html) · [Paper 02 — Geometry of Sound](bhadra-geometry-of-sound.html)
+
+## Abstract
+
+This investigation examines prime variability through the original 8 × 8 Bhadra architecture, rather than seeking a formula for the next prime. A consecutive odd-prime transition is represented by an inherited reference and two prime-or-unit corrections. The four fixed-square measurements 1, 3, 5 and 7 give six reflected triangular bridge families. Their sum-and-difference coordinates describe growth, radial magnitude, opposing displacement, geometric arc amplitude and tangent direction. Odd integer squared distances in orthogonal rational-coordinate geometry belong to the residue class 1 modulo 4; a nonorthogonal triangular measurement can also belong to the complementary class 3 modulo 4. Opposing angular corrections preserve the orthogonal reference. The finite 8 × 8 correction dictionary covers 44 of 44 consecutive odd-prime transitions through 200 and 164 of 166 through 1,000. MATLAB records for all 720 bridge permutations reveal strong order-dependent positional cancellation; adjacent-versus-nonadjacent shell grouping identifies the 72 best four-cycle arrangements retrospectively. Acoustic simulations at three frequencies and three spatial resolutions show predominantly contracting versus expanding fourth-order scattered-field harmonics for the two bridge groups. Direct tests of acoustic extrema and phase against the two prime residue families do not establish a physical separation under the tested conditions. The paper distinguishes geometric identities, numerical observations, and open physical and number-theoretic questions.
+
+## 1. Scope and foundations
+
+The investigation continues [Spatial Energy Distribution, Reflection and Rotational Equalization](bhadra-spatial-energy.html) and [Geometry of Sound](bhadra-geometry-of-sound.html), especially Sections 10–13 of the latter. Its purpose is to understand variability in the established geometry and examine its acoustic counterpart. Predicting primes, proving Goldbach's conjecture, or generalizing to larger lattices is not required. Deeper relationships are included wherever they help explain variability.
+
+The methodology is Nature → Observation → Geometry → Measurement → Mathematical Expression → Verification.
+
+The 64 positions admit the numerical organizations $8^2=4^3=2^6$; the equality is a count, not an assertion that planar area equals physical volume. A center-to-corner triangular measurement in an 8-unit square gives $4^2+4^2=32$. Composite measurements such as $9=3^2$, $27=3^3$ and $25=5^2$ are retained as geometric reference structures rather than discarded.
+
+## 2. The inherited three-component prime transition
+
+For consecutive odd primes $P_n,P_{n+1}$, consider
+
+$$P_{n+1}=P_n+x+y,\qquad c=\frac{x+y}{2},\quad d=\frac{y-x}{2},\quad x\leq y.$$
+
+The correction components are primes or the unit 1, which is not a prime in modern terminology. The previous prime remains fixed. Equalized and displaced configurations share the same growth $G=2c$, while $x=c-d$, $y=c+d$. A composite equalized center is permissible as a reference, not as a valid final prime component.
+
+| Transition | Equalized reference | Valid displaced corrections |
+|---|---|---|
+| 17 → 19 | 1+1 | — |
+| 19 → 23 | 2+2 | 1+3 |
+| 23 → 29 | 3+3 | 1+5 |
+| 89 → 97 | 4+4 | 3+5, 1+7 |
+| 113 → 127 | 7+7 | 3+11, 1+13 |
+| 139 → 149 | 5+5 | 3+7 |
+| 523 → 541 | 9+9 | 7+11, 5+13, 1+17 |
+
+For 113 → 127, the intermediate pair 5+9 is not a prime pair, but $9=3^2$ remains an internal square measurement. Similarly, $27+27=54=23+31=17+37$ illustrates cubic-reference equalization. These equalities do not by themselves constitute spatial dissection proofs.
+
+Symmetric expansion $(x,y)\mapsto(x+2,y+2)$ increases growth by four; opposing displacement $(x,y)\mapsto(x-2,y+2)$ preserves growth. This describes an odd-component sublattice, not a claim that all consecutive prime gaps increase by four.
+
+## 3. The original 8 × 8 bridge dictionary
+
+The four fixed-square side measurements are 1, 3, 5 and 7. Each distinct pair generates two reflected rotated-square families. The same sum-and-difference transformation used in the prime correction is present in the bridge geometry of Papers 01–02.
+
+| Fixed pair | c | d | L² | G | Arc height A | Endpoint angle α |
+|---|---:|---:|---:|---:|---:|---:|
+| 1,3 | 2 | 1 | 5 | 4 | 1.2361 | 63.435° |
+| 1,5 | 3 | 2 | 13 | 6 | 1.6056 | 56.310° |
+| 3,5 | 4 | 1 | 17 | 8 | 3.1231 | 75.964° |
+| 1,7 | 4 | 3 | 25 | 8 | 2.0000 | 53.130° |
+| 3,7 | 5 | 2 | 29 | 10 | 3.3852 | 68.199° |
+| 5,7 | 6 | 1 | 37 | 12 | 5.0828 | 80.538° |
+
+The two reflected circles have centers $(c,\pm d)$, radius $L=\sqrt{c^2+d^2}$, and, for $d>0$, intersections $(0,0)$ and $(2c,0)$. For $d=0$ the circles coincide; the two semicircles are chosen using the diameter endpoints. Their inner arcs have height $A=L-d$ and endpoint tangent magnitude $\alpha=\operatorname{atan2}(c,d)$.
+
+$$L^2=\frac{x^2+y^2}{2},\qquad A(A+2d)=c^2,\qquad E=2d^2.$$
+
+Here $E$ is squared component variation, not acoustic energy in joules. The signed residuals $-d,+d$ cancel while their squared variation remains. The same gap can therefore admit several wave envelopes, such as 3+5 and 1+7 at growth eight.
+
+::: {.callout-note}
+## Interactive triangular laboratory
+
+Change the correction pair without changing the inherited reference. The display shows the reflected circular arcs, growth, radial magnitude, geometric amplitude, and tangent angle.
+:::
+
+```{=html}
+<div style="max-width:660px;margin:auto">
+<label for="bp-pair">Correction pair:</label>
+<select id="bp-pair"><option>1,1</option><option>1,3</option><option>3,3</option><option selected>1,5</option><option>3,5</option><option>1,7</option><option>5,5</option><option>3,7</option><option>5,7</option><option>7,7</option></select>
+<svg id="bp-arc" viewBox="0 0 520 290" role="img" aria-label="Reflected circular arcs with two transfer centers" style="width:100%;display:block"></svg>
+<p id="bp-measures" aria-live="polite"></p>
+</div>
+<script>
+(()=>{const sel=document.getElementById('bp-pair'),svg=document.getElementById('bp-arc'),out=document.getElementById('bp-measures');function draw(){const [x,y]=sel.value.split(',').map(Number),c=(x+y)/2,d=(y-x)/2,L=Math.hypot(c,d),A=L-d,k=Math.min(420/(2*c),105/A),X=u=>260+(u-c)*k,Y=v=>145-v*k;let html='<line x1="20" y1="145" x2="500" y2="145" stroke="gray" stroke-dasharray="4 4"/>';for(const s of [-1,1]){let p='';for(let i=0;i<=200;i++){let u=2*c*i/200,v=s*(Math.sqrt(Math.max(0,L*L-(u-c)**2))-d);p+=(i?'L':'M')+X(u)+' '+Y(v)+' ';}html+='<path d="'+p+'" fill="none" stroke="'+(s===1?'#087e8b':'#4267a5')+'" stroke-width="3"/>';}for(const u of [0,2*c])html+='<circle cx="'+X(u)+'" cy="145" r="4" fill="currentColor"/>';svg.innerHTML=html;out.textContent='Growth: '+2*c+' · Radius: '+L.toFixed(4)+' · Arc height: '+A.toFixed(4)+' · Tangent: '+(Math.atan2(c,d)*180/Math.PI).toFixed(3)+'° · Squared variation: '+2*d*d;}sel.addEventListener('change',draw);draw();})();
+</script>
+```
+
+## 4. Two prime residue families and signed geometry
+
+Call odd primes congruent to 1 modulo 4 **Family A**, and those congruent to 3 modulo 4 **Family B**. These names denote numerical classes, not the adjacent/nonadjacent bridge groups introduced later.
+
+For perpendicular integer components of opposite parity,
+
+$$(2a)^2+(2b+1)^2=4(a^2+b^2+b)+1.$$
+
+Hence all six bridge squares 5, 13, 17, 25, 29 and 37 belong to the residue class of Family A (25 is composite). No Family B prime can be expressed as a sum of two integer squares, consistent with Fermat's two-square theorem. More generally no integer congruent to 3 modulo 4 is a sum of two rational squares: clear denominators in lowest terms and reduce modulo 4; an even denominator forces both numerators even, a contradiction, and an odd denominator gives an impossible sum of square residues.
+
+The original straight-edge intersections have rational coordinates, so nonorthogonal angles between those edges alone cannot evade this restriction for integer squared Euclidean distances.
+
+The opposite square placements $(x,y)$ and $(-x,-y)$ preserve magnitude but reverse their position. Under central inversion odd signed moments cancel for matched weights while even moments reinforce. For local bridge coordinates $z=c+id$,
+
+$$z^2=(c^2-d^2)+2icd,\quad (c^2-d^2)^2+(2cd)^2=(c^2+d^2)^2.$$
+
+The six bridges recover the classical Pythagorean triples (3,4,5), (5,12,13), (15,8,17), (7,24,25), (21,20,29), (35,12,37). A squared measurement loses the distinction between $z$ and $-z$. Opposite placement does not by itself produce Family B radial magnitudes.
+
+For consecutive odd primes the arithmetic state $s(P)=+1$ for Family A and $-1$ for Family B satisfies
+
+$$s(P_{n+1})=(-1)^c s(P_n).$$
+
+Even centers preserve the family; odd centers reverse it. This identity holds without a numerical upper limit. The representation $W(p)=\sin(\pi p/2)$ places the families at opposing extrema of a period-four mathematical wave. It is a residue encoding, not a physical wave prediction.
+
+## 5. Internal angular variability and equalization
+
+Rigid rotation of an entire square or triangle leaves its squared distances invariant. Changing the included angle between two fixed lengths is a different operation. Dropping a perpendicular inside an acute triangle (or onto the extended base for an obtuse configuration) recovers the fundamental right-triangle measurements.
+
+$$R(\theta)=c^2+d^2-2cd\cos\theta.$$
+
+The orthogonal reference $R_0=c^2+d^2$ is the mean of the two symmetric angular states,
+
+$$R(90^\circ-\phi)+R(90^\circ+\phi)=2R_0.$$
+
+Two unit circles centered at adjacent lattice points intersect at $(1/2,\pm\sqrt3/2)$ in local coordinates, giving 60° and supplementary 120° directions. This is an additional unit-circle construction on the existing lattice, not a claim that these angles occur among the original six reflected bridges. Applying those directions gives:
+
+| Legs | 60° | 90° | 120° |
+|---|---:|---:|---:|
+| 2,1 | 3 | 5 | 7 |
+| 3,2 | 7 | 13 | 19 |
+| 4,1 | 13 | 17 | 21 |
+| 4,3 | 13 | 25 | 37 |
+| 5,2 | 19 | 29 | 39 |
+| 6,1 | 31 | 37 | 43 |
+
+An even integer angular correction divisible by four preserves the residue family; a correction congruent to two modulo four switches it. At 60° and 120° the correction is $\mp cd$. For example, 7+19=13+13. In the 3,2 triangle the perpendicular height changes from 2 at 90° to $\sqrt3$ at 60°; the new right-triangle measurement $2^2+(\sqrt3)^2=7$ explains why rational-coordinate restrictions no longer apply. Composite results 21 and 39 are retained. These constructions show that both residue classes are geometrically possible, not that angular motion generates every prime of either class.
+
+## 6. Prime variability within the finite dictionary
+
+The set of allowable components is {1,3,5,7}, including equal pairs. The 8 × 8 dictionary covers the even gaps 2 through 14. Enumeration uses consecutive odd primes, excluding the exceptional transition 2 → 3.
+
+| Gap | Available pairs | Through 200 | Through 1,000 |
+|---:|---|---:|---:|
+| 2 | 1+1 | 15 | 35 |
+| 4 | 1+3 | 13 | 40 |
+| 6 | 3+3, 1+5 | 12 | 44 |
+| 8 | 3+5, 1+7 | 1 | 15 |
+| 10 | 5+5, 3+7 | 2 | 16 |
+| 12 | 5+7 | 0 | 7 |
+| 14 | 7+7 | 1 | 7 |
+| 18 | outside dictionary | 0 | 1 |
+| 20 | outside dictionary | 0 | 1 |
+| Total | | 44 | 166 |
+
+Coverage is 100% and 98.795% respectively. The excluded transitions are 523 → 541 and 887 → 907. Coverage is a statement about the finite dictionary and observed gaps, not a universal Goldbach theorem or a prediction mechanism.
+
+## 7. Moving-center geometry and MATLAB permutation verification
+
+Use branch signs $\sigma_j=(-1)^j$ (with the first sign positive), chord-frame angles $\beta_j$, and alternating reflected arcs. Tangent continuity gives
+
+$$\beta_{j+1}=\beta_j-\sigma_j\alpha_j-\sigma_{j+1}\alpha_{j+1},\qquad C_{j+1}=C_j+2c_j e^{i\beta_j}.$$
+
+Fixed-axis, inherited-tangent and mirror controls preserve the six local radii and total scalar chord length 48. Their summed squared radial measure is 126. Tangent continuity is imposed by construction, not inferred as a physical propagation law.
+
+The adjacent fixed-square pairs (1,3), (3,5), (5,7) yield squared bridges {5,17,37}; the nonadjacent pairs (1,5), (1,7), (3,7) yield {13,25,29}. Both groups have growth 24, with summed squared radial measurements 59 and 67, squared component variations 6 and 34, and amplitude sums 9.4419 and 6.9907, respectively. Both are in the same radial residue class. Inner–outer reflection exchanges the first and last shells and preserves membership of each group.
+
+All 720 permutations were evaluated in the author's MATLAB archive. With three positive and three negative branches there are 20 signed angular sums and 10 absolute rotational families. The alternating adjacent/nonadjacent group accounts for 72 arrangements.
+
+| Case | One-cycle net chord displacement | Four-cycle net displacement |
+|---|---:|---:|
+| Original 5,13,17,25,29,37 | 44.590062 | 138.841799 |
+| Best one-cycle 5,37,25,17,13,29 | 39.741587 | 23.186534 |
+| Best four-cycle 5,13,17,25,37,29 | 40.767340 | 11.360316 |
+
+Four cycles have total scalar chord transfer 192. The optimal four-cycle arrangement achieves 94.0832% positional cancellation, with a cycle turn of approximately −84.595516° and a wrapped four-cycle angular residual of 21.617938°. Its reverse has opposite turn and the same displacement. All 72 adjacent/nonadjacent alternating arrangements have four-cycle distances between 11.360316 and 12.698336; the other 648 range from 23.186534 to 190.059500. The grouping and outward interleaving rule were recognized after the optimization, so this is retrospective agreement rather than a prospective prediction. No exact four-cycle closure was observed. Repeated rigid transformations can produce near-closure without any special role for primality.
+
+## 8. Sequence controls
+
+For each covered prime gap select the minimum displacement in the fixed dictionary. Compare the actual ordering, equalized reference (d=0), 10,000 random permutations of supported gaps (seed 20270101), and a matched composite sequence $Q_n=P_n+1000!$. The latter is composite at every sampled reference and retains every gap and modulo-four state. Its local geometry and directional sequence are identical, illustrating the translation invariance of the model.
+
+Through 1,000, reset the directional reference at each unsupported gap: three segments of 97, 54 and 13 transitions, total chord length 956. Through 200 the uninterrupted length is 196. Cancellation is one minus the sum of segment endpoint displacement magnitudes divided by summed chord length. The angular harmonics are weighted chord-frame phasors $H_m=\sum G_j e^{im\beta_j}/\sum G_j$, with segment frames reset as specified; their pooled magnitudes need not equal the segment-based cancellation measure.
+
+| Measurement | Through 200 | Through 1,000 |
+|---|---:|---:|
+| Equalized mean arc height | 2.227273 | 2.914634 |
+| Displaced mean arc height | 1.981636 | 2.608955 |
+| Actual cancellation | 62.4274% | 48.9251% |
+| Shuffled mean cancellation | 41.2220% | 47.6013% |
+| Shuffled central 95% interval | 10.10–87.33% | 22.18–73.80% |
+| Empirical upper-tail p (plus-one correction) | 0.1948 | 0.4577 |
+| Actual fourth-order magnitude | 0.178073 | 0.166503 |
+| Shuffled mean fourth-order magnitude | 0.217540 | 0.122453 |
+
+Equalized arcs have zero chord-direction cancellation under the chosen reflection rule. Matched composites reproduce the actual sequence exactly. The fourth-order upper-tail probability at 1,000 is 0.2300. The controls do not establish a prime-specific cancellation or harmonic advantage. The purpose is to characterize variability, not to optimize a prime predictor.
+
+## 9. Acoustic comparison with Paper 02
+
+The original 8 × 8 material model and observation centers at 0, 4, 10, 18, 26, 36 and 48 cm are retained. The four controls are uniform medium, square, triangle and reflected triangular material configurations. The scalar numerical wave solver uses a reference sound speed of 343 m/s, cell-centered grids at 10, 5 and 2.5 mm, Gaussian pulse excitation at 273, 546 and 819 Hz, and rings of radii 3, 4 and 6 cm. No prime-based forcing is introduced.
+
+The complex harmonic vector consists of the cosine and sine coefficients of the scattered pressure around each ring. For input vector a and output b, the transfer coefficient is $T=a^\dagger b/(a^\dagger a)$ when the denominator is nonzero, norm ratio is $\|b\|/\|a\|$, and directional overlap is $|a^\dagger b|/(\|a\|\|b\|)$. The raw phase is referenced separately to the uniform-medium phase at the observation centers. The positive-exponential Fourier convention is retained. The referenced phase may include scattering, interference and material effects; it is not uniquely attributable to triangular correction.
+
+The MATLAB baseline at 819 Hz, 5 mm grid and 4 cm ring reproduces the six Paper 02 fourth-order reflected transfers within published rounding precision (ratio differences below 0.0005 and phase differences below 0.0005°).
+
+| Bridge | MATLAB norm ratio | Referenced phase |
+|---|---:|---:|
+| √5 | 0.679670 | 44.550101° |
+| √13 | 1.045632 | 56.671877° |
+| √17 | 0.685271 | 149.793190° |
+| √25 | 1.378467 | 57.621608° |
+| √29 | 6.121290 | 176.919860° |
+| √37 | 0.132412 | 104.333817° |
+
+### Expansion and contraction
+
+At 2.5 mm and a 4 cm ring, reflected H4 norm ratios are:
+
+| Bridge | Group | 273 Hz | 546 Hz | 819 Hz |
+|---|---|---:|---:|---:|
+| √5 | Adjacent | 0.108 | 0.789 | 0.649 |
+| √17 | Adjacent | 0.141 | 0.349 | 0.701 |
+| √37 | Adjacent | 0.358 | 0.643 | 0.148 |
+| √13 | Nonadjacent | 6.447 | 2.315 | 1.023 |
+| √25 | Nonadjacent | 5.700 | 2.306 | 1.361 |
+| √29 | Nonadjacent | 5.021 | 8.285 | 6.185 |
+
+Across 27 related conditions per bridge, adjacent contraction occurs in 78/81 records (96.30%), nonadjacent expansion in 69/81 (85.19%); combined 147/162 (90.74%). These are related numerical observations, not independent physical replicates. The two eight-unit transfers √17 and √25 exhibit different norm ratios despite equal growth. They also occupy different locations in the material arrangement, so this is an association rather than an isolated causal effect of displacement. A harmonic norm ratio is not total acoustic energy amplification; the scattered harmonic can remain very small relative to the total field.
+
+### Phase and convergence
+
+Arithmetic reversal is not equivalent to physical phase reversal. At the finest mesh and 4 cm ring, √29 has referenced phases 168.75°, 159.85°, 176.73° across the three frequencies; √13, also an arithmetic reversal, has 27.78°, 131.97°, 50.23°. √17 preserves arithmetic state but has phases 157.66°, 147.72°, 150.78°.
+
+The reflected configuration's total-field relative differences decrease from 2.226%, 2.637%, 4.861% (10→5 mm) to 1.191%, 1.328%, 2.495% (5→2.5 mm) for 273, 546, 819 Hz respectively. The corresponding fine scattered-field differences are 1.979%, 1.846%, 1.506%. These refinement comparisons support numerical stability under the tested conditions, not an exact continuum error bound.
+
+## 10. Direct test of prime-family acoustic extrema
+
+The author's follow-up MATLAB postprocessing tests the mathematical upper/lower state hypothesis against the saved physical-model fields. Prime positions are mapped to the propagation axis using $X_p=(p-3)\,0.01$ m for the 14 odd primes 3 through 47. The family state is compared with source-referenced complex pressure. The interior spatial-extrema test examines 3,600 harmonic phase snapshots with a 5 mm position tolerance (13 eligible prime positions). The field is not modified to force a residue pattern.
+
+At 2.5 mm:
+
+| Frequency | Uniform coherence | Reflected coherence | Best matching interior extrema, each configuration |
+|---|---:|---:|---:|
+| 273 Hz | 0.065290 | 0.065269 | 1/13 |
+| 546 Hz | 0.035099 | 0.034362 | 2/13 |
+| 819 Hz | 0.102931 | 0.104231 | 2/13 |
+
+The four configurations give the same best extrema counts at each frequency. Odd composite controls are also included in the archive. The period-four arithmetic wave corresponds to a 4 cm wavelength at the chosen scale, unlike the tested acoustic wavelengths of about 125.64, 62.82 and 41.88 cm. Deliberately choosing that wavelength would also allow a uniform wave to exhibit the encoded periodicity.
+
+The conclusion is a bounded negative result: prime-family phase and extrema separation is not supported by these numerical acoustic conditions. It does not contradict the exact absence of Family B from the original odd integer squared radial measurements, nor the geometric and acoustic variability established above. The physical-model calculations are simulations, not calibrated laboratory measurements.
+
+## 11. Conclusions and open research outlook
+
+The original 8 × 8 architecture provides a finite dictionary of triangular corrections. Growth and signed equalization are conserved while radial magnitude, arc amplitude and directional organization vary. Orthogonal rational-coordinate measurement selects the 1 modulo 4 class for odd integer squared distances; nonorthogonal internal angular relationships can introduce the 3 modulo 4 class while preserving an opposing equalization reference. The acoustic experiment reveals different fourth-order amplitude behavior for the adjacent and nonadjacent bridge groups, both of which belong to the orthogonal radial class. Direct prime-family acoustic phase and extrema separation is not established.
+
+This is a study of variability, not a conclusion to the study of primes. Deeper questions remain open: the geometry connecting the two prime families; the role of inherited reference measurements; angular displacement and dimensional growth; the internal triangular organization of squares and cubes; the relationship between prime variability, spatial energy, sound and light; and possible additional properties of prime distribution. Where these relationships contribute to variability they are part of this research direction. Prediction, generalization or resolution of an existing conjecture is neither assumed nor required. Further geometric construction, mathematical derivation, computational verification and physical experimentation remain welcome.
+
+## 12. Reproducibility and related work
+
+Author's numerical records dated January 1, 2027 (local research date; archive timestamps may be January 2 UTC):
+
+- `bhadra_720_orderings.m` and `bhadra_720_results.zip`: 720 permutations and selected cases.
+- `bhadra_prime_sequence_experiment.py`: minimum-displacement dictionary, sequence controls and seeded permutation test.
+- `bhadra_prime_sound_validation.m` and `bhadra_prime_sound_results.zip`: MATLAB field, harmonic, transfer and convergence records.
+- `bhadra_prime_extrema_validation.m` and `bhadra_prime_extrema_results.zip`: phase and spatial-extrema postprocessing.
+  
+The original archives are retained by the author; this page reports their key tables. No public download is implied for an archive that is not linked. The sequence experiment uses Python/NumPy and the sound solver uses MATLAB. Numerical tables were checked against the supplied archives and the sequence script was rerun during preparation. This is independent computational research, not peer-reviewed or laboratory-validated.
+
+The additive decomposition is related to Goldbach partitions and the residue classification to Fermat's two-square theorem. The sum-and-difference transformation, Pythagorean triples, rational-coordinate restriction, cosine rule and angular equalization are established mathematics. The contribution investigated here is their organization within the Bhadra architecture and comparative variability measurements, not a priority claim for these identities.
+
+Related literature for context:
+
+- Gowda, M. A. G. (2026). [Bhadra — Spatial Energy Distribution, Reflection and Rotational Equalization](bhadra-spatial-energy.html), Applied Mathematics Research Paper 01.
+- Gowda, M. A. G. (2027). [Bhadra — Geometry of Sound](bhadra-geometry-of-sound.html), Applied Mathematics Research Paper 02.
+- K. K. Nambiar, [Geometrical Equivalents of Goldbach Conjecture and Fermat Like Theorem](https://arxiv.org/abs/math/0211161), 2002.
+- G. G. Szpiro, [Peaks and Gaps: Spectral Analysis of the Intervals Between Prime Numbers](https://doi.org/10.1016/j.physa.2007.05.038), 2007.
+- Petersen et al., [Simple Wave-Optical Superpositions as Prime Number Sieves](https://arxiv.org/abs/1812.04203), 2019.
+
+**Triangle is fundamental. Square is measurement. Geometry comes first.**
