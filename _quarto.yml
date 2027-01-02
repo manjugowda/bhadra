@@ -39,6 +39,8 @@ website:
             text: "Spatial Energy Distribution — Applied Mathematics 01"
           - href: bhadra-geometry-of-sound.html
             text: "Geometry of Sound — Applied Mathematics 02"
+          - href: bhadra-prime-variability.qmd
+            text: "Geometry of Prime Variability — Applied Mathematics 03"
       - href: about.qmd
         text: About
 
